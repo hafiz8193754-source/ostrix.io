@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowLeft, Loader2, Phone, Stethoscope } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Loader2, Stethoscope } from "lucide-react";
 
 import { useRequireSession } from "@/lib/useAuthSession";
 import { OstrixLogo } from "@/components/brand/OstrixLogo";
@@ -21,7 +21,7 @@ type TriageResponse = {
 };
 
 const DISCLAIMER =
-  "This is not a diagnosis. Ostrix's AI only suggests which kind of doctor to see — a licensed doctor makes every medical decision. In an emergency call 1122.";
+  "This is not a diagnosis. Ostrix's AI only suggests which kind of doctor to see — a licensed doctor makes every medical decision. In an emergency, call your local emergency number (999 in the UK, 112 in the EU, 1122 in Pakistan).";
 
 const URGENCY_STYLE: Record<string, string> = {
   urgent: "bg-orange-500/10 text-orange-700",
@@ -35,12 +35,10 @@ function EmergencyCallout({ match, hospitals }: { match?: string | null; hospita
         <AlertTriangle className="h-5 w-5" /> This may be an emergency
       </p>
       <p className="text-sm text-text-primary">
-        Don&apos;t wait for an online appointment. <b>Call 1122 now</b> or go to the nearest hospital emergency department.
+        Don&apos;t wait for an online appointment. Call the local emergency number where you are — 999 in the UK, 112 in the EU, or 1122 in Pakistan — or go to the nearest emergency department.
         {match ? <span className="block text-xs text-text-secondary">Detected: {match}</span> : null}
       </p>
-      <a href="tel:1122" className="flex w-full items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-3 text-sm font-bold text-white sm:w-auto sm:self-start">
-        <Phone className="h-4 w-4" /> Call 1122
-      </a>
+      <p className="text-sm font-semibold text-red-700">Use the emergency number for the country you are in. Do not wait for this app.</p>
       {hospitals?.length ? (
         <ul className="text-xs text-text-secondary">
           {hospitals.map((h) => (
@@ -110,7 +108,7 @@ export default function TriagePage() {
       </div>
       <div>
         <h1 className="font-display text-3xl font-bold text-text-primary sm:text-4xl">Find the right doctor</h1>
-        <p className="text-sm text-text-secondary">Type or speak your symptoms — English, اردو or Roman Urdu all work.</p>
+        <p className="text-sm text-text-secondary">Describe your symptoms in your own words. If this sounds like an emergency, we will say so straight away.</p>
       </div>
 
       <div className="flex flex-col gap-2">
@@ -119,7 +117,7 @@ export default function TriagePage() {
           value={symptoms}
           onChange={(e) => setSymptoms(e.target.value)}
           rows={4}
-          placeholder="e.g. mujhe 3 din se bukhar aur gale mein dard hai"
+          placeholder="e.g. sore throat and a fever for three days"
           className="w-full rounded-2xl border border-border bg-bg-surface p-4 text-[15px] text-text-primary shadow-card outline-none transition-all focus:border-accent focus:ring-4 focus:ring-accent-glow"
         />
         <div className="flex items-center gap-2">
@@ -152,7 +150,7 @@ export default function TriagePage() {
             {t.urgency === "urgent" && <p className="text-xs font-medium text-orange-700">Please try to see a doctor today.</p>}
             {t.red_flags.length > 0 && (
               <div className="text-xs text-text-secondary">
-                <p className="font-medium text-red-600">Go to hospital / call 1122 if you notice:</p>
+                <p className="font-medium text-red-600">Go to hospital or call your local emergency number if you notice:</p>
                 <ul className="ml-4 list-disc">{t.red_flags.map((f) => <li key={f}>{f}</li>)}</ul>
               </div>
             )}

@@ -16,7 +16,7 @@ export async function GET(request: Request) {
   if (q && (!Number.isFinite(lat) || !Number.isFinite(lng) || (!searchParams.get("lat") && !searchParams.get("lng")))) {
     if (q.length > 120) return NextResponse.json({ error: "Location text too long." }, { status: 400 });
     const g = await geocode(q).catch(() => null);
-    if (!g) return NextResponse.json({ error: "Couldn't find that place. Try 'Area, City' e.g. 'Gulberg, Lahore'." }, { status: 404 });
+    if (!g) return NextResponse.json({ error: "Couldn't find that place. Try an area and city." }, { status: 404 });
     ({ lat, lng, label } = g);
   }
   if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || (!searchParams.get("lat") && !q))

@@ -7,7 +7,6 @@ import type { Urgency } from "@/types";
 
 interface SpecialistCardProps {
   specializationDisplay: string;
-  specializationUrdu: string;
   urgency: Urgency;
   reasoning: string;
   redFlags: string[];
@@ -21,7 +20,7 @@ const URGENCY_META: Record<Urgency, { label: string; dot: string }> = {
   emergency: { label: "Immediately", dot: "bg-red-500" },
 };
 
-export function SpecialistCard({ specializationDisplay, specializationUrdu, urgency, reasoning, redFlags, questionsToAskDoctor }: SpecialistCardProps) {
+export function SpecialistCard({ specializationDisplay, urgency, reasoning, redFlags, questionsToAskDoctor }: SpecialistCardProps) {
   // The model sometimes returns an urgency outside the enum (e.g. "Urgent", "moderate"); never crash the page on it.
   const key = String(urgency || "").toLowerCase().trim() as Urgency;
   const meta = URGENCY_META[key] || (/emerg|immediate/.test(key) ? URGENCY_META.emergency : /urgent|today/.test(key) ? URGENCY_META.urgent : URGENCY_META.soon);
@@ -37,7 +36,6 @@ export function SpecialistCard({ specializationDisplay, specializationUrdu, urge
         </div>
         <div>
           <p className="text-base font-semibold text-text-primary">{specializationDisplay}</p>
-          {specializationUrdu && <p className="text-sm text-text-muted">{specializationUrdu}</p>}
         </div>
       </div>
 

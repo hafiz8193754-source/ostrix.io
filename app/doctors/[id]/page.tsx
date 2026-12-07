@@ -9,6 +9,8 @@ import { BookingForm } from "@/components/booking/BookingForm";
 import { createAnonAuthClient } from "@/lib/serverAuth";
 import { doctorPhoto, getApprovedDoctor, getDoctorSlots } from "@/lib/publicDoctors";
 import { doctorName, specialtyLabel } from "@/lib/doctorDisplay";
+import { formatPkr } from "@/lib/fees";
+import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +20,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   if (!doctor) return { title: "Doctor" };
   const title = doctorName(doctor.full_name);
   const description = `${title}, ${specialtyLabel(doctor.specialization)} in ${doctor.city}. Book an online or walk-in visit on Ostrix.`;
-  return { title, description, openGraph: { title, description } };
+  const url = `${siteUrl()}/doctors/${doctor.id}`;
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 }
 
 export default async function DoctorProfilePage({ params }: { params: { id: string } }) {
@@ -46,7 +49,7 @@ export default async function DoctorProfilePage({ params }: { params: { id: stri
           </div>
           <dl className="grid grid-cols-2 gap-3 rounded-2xl border border-border bg-bg-surface p-4 text-sm">
             <div><dt className="text-text-muted">PMDC number</dt><dd className="font-semibold text-text-primary">{doctor.pmdc_number}</dd></div>
-            <div><dt className="text-text-muted">Fee</dt><dd className="font-semibold text-text-primary">{doctor.consultation_fee_pkr > 0 ? `PKR ${doctor.consultation_fee_pkr.toLocaleString()}` : "Not listed"}</dd></div>
+            <div className="col-span-2"><dt className="text-text-muted">Consultation fee</dt><dd className="font-semibold text-text-primary">{doctor.consultation_fee_pkr > 0 ? `${formatPkr(doctor.consultation_fee_pkr)} by bank transfer` : "Not listed"}</dd></div>
             <div><dt className="text-text-muted">Experience</dt><dd className="font-semibold text-text-primary">{doctor.experience_years} years</dd></div>
             <div><dt className="text-text-muted">City</dt><dd className="font-semibold text-text-primary">{doctor.city}</dd></div>
             {doctor.country && <div><dt className="text-text-muted">Country</dt><dd className="font-semibold text-text-primary">{doctor.country}</dd></div>}

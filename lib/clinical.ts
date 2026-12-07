@@ -3,6 +3,7 @@ import { prescriptionHash, newVerifyCode } from "@/lib/signing";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { computePresence, type PresenceResult } from "@/lib/presence";
+import { isPubliclyListable } from "@/lib/publicDoctors";
 import { createNotification } from "@/lib/notifications";
 import { requireServiceClient } from "@/lib/serverAuth";
 
@@ -67,7 +68,10 @@ export async function searchDoctors(
   const { data, error } = await query.order("rating", { ascending: false }).limit(30);
   if (error || !data || !data.length) return [];
 
-  const doctors = data as Doctor[];
+  const doctors = (data as Doctor[]).filter((doctor) =>
+    isPubliclyListable({ full_name: doctor.full_name, bio: doctor.bio, pmdc_number: doctor.pmdc_number })
+  );
+  if (!doctors.length) return [];
   const ids = doctors.map((d) => d.id);
   const today = new Date().toISOString().slice(0, 10);
   const [{ data: schedules }, { data: exceptions }] = await Promise.all([

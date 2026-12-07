@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight, BadgeCheck, Check, FileSignature, Lock, MapPin, MessageSquareText, Mic, PhoneCall,
-  ShieldCheck, Siren, Sparkles, Stethoscope, UserRoundCheck, Video,
+  ArrowRight, Baby, BadgeCheck, Bone, Brain, Check, Eye, FileSignature, Flower2,
+  HeartPulse, Lock, Siren, Smile, Stethoscope, Utensils, Video,
 } from "lucide-react";
 
 import { BRAND } from "@/lib/brand";
+import { EMERGENCY_NOTICE } from "@/lib/emergency";
+import { siteUrl } from "@/lib/site";
 import { OstrixLogo } from "@/components/brand/OstrixLogo";
 import { Button } from "@/components/ui/button";
 import { LICENSING_NOTE } from "@/lib/company";
@@ -13,46 +16,80 @@ import { CompanyInfo } from "@/components/home/CompanyInfo";
 import { HeaderActions, QuickActions } from "@/components/home/QuickActions";
 
 const DESCRIPTION =
-  "Ostrix offers online doctor consultations, anywhere in the world. Describe your symptoms, get matched to the right PMDC-registered specialist, consult by in-app video or audio, and receive a prescription your doctor has reviewed and digitally signed.";
+  "See a doctor online, from home. Describe your symptoms, book a video visit, and receive a prescription your doctor signs.";
 
 export const metadata: Metadata = {
-  title: { absolute: `${BRAND.name} — Online doctor consultations, anywhere in the world` },
+  title: { absolute: `${BRAND.name} — See a doctor online, from home` },
   description: DESCRIPTION,
-  keywords: ["online doctor", "online doctor consultation", "telehealth", "online doctor Pakistan", "PMDC verified doctor", "e-prescription", "video consultation"],
+  keywords: ["online doctor", "video consultation", "telehealth", "signed prescription", "see a doctor from home"],
+  alternates: { canonical: siteUrl() },
   openGraph: {
-    title: `${BRAND.name} — See a PMDC-verified doctor from home`,
+    title: `${BRAND.name} — See a doctor online, from home`,
     description: DESCRIPTION,
+    url: siteUrl(),
     type: "website",
     siteName: BRAND.name,
-    locale: "en_US",
+    locale: "en_GB",
   },
-  twitter: { card: "summary_large_image", title: `${BRAND.name} — Online doctor consultations, anywhere in the world`, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: `${BRAND.name} — See a doctor online, from home`, description: DESCRIPTION },
 };
 
 const STEPS = [
-  { icon: MessageSquareText, title: "Describe your symptoms", body: "Tell us what you're feeling in your own words — English or Roman Urdu. Emergency warning signs are flagged right away." },
-  { icon: UserRoundCheck, title: "Get matched to a specialist", body: "AI suggests the right kind of specialist and shows you available PMDC-verified doctors. You choose and book." },
-  { icon: Video, title: "Consult inside the app", body: "Talk to your doctor by in-app video or audio call — no extra apps — and send voice notes about your appointment." },
-  { icon: FileSignature, title: "Signed prescription & pharmacy", body: "Your doctor reviews and digitally signs your prescription. Find nearby pharmacies with address and phone for home delivery." },
+  {
+    title: "Tell us what is going on",
+    body: "Describe your symptoms in your own words. If something sounds like an emergency, we stop and point you to local emergency care.",
+    src: "/images/stock/laptop-home.webp",
+    width: 1600,
+    height: 1100,
+    alt: "Hands typing on a laptop at a bright table.",
+  },
+  {
+    title: "Book a video visit",
+    body: "We suggest a specialty. You choose a doctor, pick a time, and join by video or audio in your browser.",
+    src: "/images/stock/doctor-video.webp",
+    width: 1600,
+    height: 1060,
+    alt: "A clinician at a desk on a laptop video call.",
+  },
+  {
+    title: "Leave with a signed prescription",
+    body: "Your doctor reviews and digitally signs the prescription. You can download it, and a pharmacy can check the code.",
+    src: "/images/stock/medicine.webp",
+    width: 1400,
+    height: 1000,
+    alt: "A weekly pill organizer filled with tablets and capsules.",
+  },
 ];
 
-const FEATURES = [
-  { icon: BadgeCheck, title: "PMDC-verified doctors", body: "Every doctor's PMDC registration is checked by our team before they can take consultations." },
-  { icon: Lock, title: "Private, anonymized records", body: "Your health records are visible only to you and your doctor. Data shared for AI assistance is anonymized." },
-  { icon: PhoneCall, title: "In-app video & audio calls", body: "Consult securely from your phone or laptop browser, plus voice notes when typing isn't easy." },
-  { icon: ShieldCheck, title: "Verifiable prescriptions", body: "Each signed prescription has a code anyone — like a pharmacist — can check on our verify page." },
+const CARE = [
+  { icon: Stethoscope, title: "Everyday illness", body: "Fever, cough, sore throat, and symptoms that are hard to place." },
+  { icon: HeartPulse, title: "Heart and breathing", body: "Ongoing heart or lung concerns, seen by the matching specialist." },
+  { icon: Baby, title: "Children", body: "When the person who is unwell is a child, we route you to a pediatrician." },
+  { icon: Flower2, title: "Women's health", body: "Periods, pregnancy concerns, and other gynecology visits." },
+  { icon: Utensils, title: "Stomach and digestion", body: "Pain, nausea, diarrhoea, constipation, and acidity." },
+  { icon: Bone, title: "Bones and joints", body: "Joint pain, back pain, sprains, and similar problems." },
+  { icon: Brain, title: "Mental health", body: "Anxiety, low mood, and sleep problems, with a psychiatrist." },
+  { icon: Eye, title: "Eyes and ears", body: "Vision changes, ear pain, sinus trouble, and sore throats." },
+  { icon: Smile, title: "Teeth and skin", body: "Tooth pain, rashes, acne, and other skin concerns." },
+];
+
+const OUTCOMES = [
+  { icon: FileSignature, title: "A signed prescription", body: "Your doctor reviews it and signs it digitally. Each one has a code a pharmacy can check on our verify page." },
+  { icon: Lock, title: "Your record in My care", body: "Appointments and signed prescriptions stay in your account, for you and the doctors you book." },
+  { icon: Video, title: "A follow-up when you need one", body: "Book another video visit if you need to be seen again. There is no separate follow-up plan to join." },
 ];
 
 const FAQS = [
-  { q: "Is the AI my doctor?", a: "No. AI helps organise your symptoms, suggest the right specialist and prepare a draft — but a licensed, PMDC-verified doctor reviews, edits and signs every prescription. No prescription is issued without your doctor's signature." },
-  { q: "How do I pay?", a: "For now, payment is by bank transfer. After booking you'll see the account details; upload your transfer receipt and our team confirms it. Card payments are coming later." },
-  { q: "What if it's an emergency?", a: "Ostrix is not for emergencies. If you have chest pain, difficulty breathing, severe bleeding, signs of stroke or any life-threatening symptoms, call your local emergency number (1122 in Pakistan) or go to the nearest emergency department immediately." },
-  { q: "Where are the doctors licensed? Can I use Ostrix outside Pakistan?", a: LICENSING_NOTE + " You can consult from anywhere with an internet connection." },
-  { q: "Which devices work?", a: "Any modern browser on a phone, tablet or computer. For calls, allow microphone (and camera for video) access when asked." },
-  { q: "How can a pharmacy check my prescription?", a: "Each signed prescription carries a verification code. The pharmacy can open the verify link to confirm it's genuine and unchanged." },
-  { q: "I'm a doctor — can I join?", a: "Yes. Register with your PMDC number and credentials. Our team verifies your details before your profile goes live." },
+  { q: "What is Ostrix?", a: "Ostrix is an online doctor service. You describe your symptoms, book a video visit, and receive a prescription your doctor has signed." },
+  { q: "Is the AI my doctor?", a: "No. AI helps sort what you wrote and suggest a specialty. It does not diagnose, and it does not issue a prescription. A licensed doctor reviews, edits, and signs every prescription." },
+  { q: "What does it cost?", a: "The symptom check is free. You pay the consultation fee shown on that doctor's profile. Ostrix does not add a separate platform fee on top." },
+  { q: "How do I pay?", a: "By bank transfer. After you book, My care shows the account details. Upload your transfer receipt and the team confirms it. Card payments are not available." },
+  { q: "Who are the doctors?", a: LICENSING_NOTE },
+  { q: "What if it is an emergency?", a: EMERGENCY_NOTICE },
+  { q: "Which devices work?", a: "A current browser on a phone, tablet, or computer. For the visit, allow the microphone, and the camera if you want video." },
+  { q: "How can a pharmacy check my prescription?", a: "Each signed prescription has a verification code. The pharmacy opens the verify link to confirm it is genuine and unchanged." },
+  { q: "I am a doctor. Can I join?", a: "Yes. Register with your medical registration. We verify it before your profile goes live." },
 ];
-
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -62,137 +99,85 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-function HeroMock() {
-  return (
-    <div aria-hidden className="relative mx-auto h-[440px] w-full max-w-[460px] sm:h-[480px]">
-      {/* Symptom card */}
-      <div className="home-reveal home-delay-1 absolute left-0 top-0 w-[78%] rounded-2xl border border-border bg-bg-surface p-4 shadow-lift">
-        <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-soft"><Stethoscope className="h-3.5 w-3.5 text-accent" /></span>
-          Symptom check
-        </div>
-        <p className="mt-3 rounded-xl bg-bg-elevated px-3 py-2.5 text-sm text-text-primary">“Bukhar aur gale mein dard, 3 din se.”</p>
-        <div className="mt-2.5 flex items-center gap-2 rounded-xl border border-accent/30 bg-accent-soft px-3 py-2 text-xs text-text-primary">
-          <Sparkles className="h-3.5 w-3.5 shrink-0 text-accent" /> Suggested specialist: <b className="font-semibold">General Physician</b>
-        </div>
-      </div>
-
-      {/* Call card */}
-      <div className="home-reveal home-delay-2 absolute right-0 top-[34%] w-[66%] overflow-hidden rounded-2xl border border-border bg-[#0B2A27] shadow-lift">
-        <div className="relative h-32 bg-[radial-gradient(circle_at_30%_40%,#14b8a6_0%,transparent_55%),radial-gradient(circle_at_80%_70%,#f59e0b55_0%,transparent_50%)]">
-          <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/30 px-2 py-0.5 text-[10px] font-medium text-white">
-            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-red-400" /> In-app video visit
-          </span>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/15 ring-4 ring-white/10"><Video className="h-6 w-6 text-white" /></span>
-          </div>
-        </div>
-        <div className="flex items-center justify-center gap-2 bg-[#0B2A27] p-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10"><Mic className="h-3.5 w-3.5 text-white" /></span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10"><Video className="h-3.5 w-3.5 text-white" /></span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500"><PhoneCall className="h-3.5 w-3.5 rotate-[135deg] text-white" /></span>
-        </div>
-      </div>
-
-      {/* Prescription card */}
-      <div className="home-reveal home-delay-3 absolute bottom-0 left-[6%] w-[72%] rounded-2xl border border-border bg-bg-surface p-4 shadow-lift">
-        <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2 text-xs font-semibold text-text-secondary"><FileSignature className="h-4 w-4 text-accent" /> Prescription</span>
-          <span className="flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold text-accent"><BadgeCheck className="h-3 w-3" /> Signed</span>
-        </div>
-        <div className="mt-3 space-y-1.5">
-          <div className="h-2 w-4/5 rounded-full bg-bg-overlay" />
-          <div className="h-2 w-3/5 rounded-full bg-bg-overlay" />
-          <div className="h-2 w-2/3 rounded-full bg-bg-overlay" />
-        </div>
-        <div className="mt-3 flex items-center justify-between border-t border-border-subtle pt-2.5 text-[10px] text-text-muted">
-          <span className="font-mono">Verify code</span>
-          <span className="flex items-center gap-1 text-warm-strong"><MapPin className="h-3 w-3" /> Nearby pharmacies</span>
-        </div>
-      </div>
-      <div className="home-float absolute -right-2 top-2 hidden rounded-full border border-border bg-bg-surface px-3 py-1.5 text-[11px] font-medium shadow-card sm:flex sm:items-center sm:gap-1.5">
-        <ShieldCheck className="h-3.5 w-3.5 text-accent" /> Reviewed by your doctor
-      </div>
-    </div>
-  );
-}
+const NAV = [
+  { href: "#how-it-works", label: "How it works" },
+  { href: "#care", label: "What we help with" },
+  { href: "#what-you-get", label: "What you get" },
+  { href: "#for-doctors", label: "For doctors" },
+  { href: "#faq", label: "FAQ" },
+];
 
 export default function Landing() {
-  const [f0, f1, f2, f3] = FEATURES;
   return (
-    <div className="min-h-screen text-text-primary">
+    <div className="min-h-screen pb-24 text-text-primary sm:pb-8">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-bg-surface focus:px-3 focus:py-2">Skip to content</a>
 
-      <header className="sticky top-0 z-40 border-b border-border-subtle/70 bg-bg-base/75 backdrop-blur-lg">
+      <header className="sticky top-0 z-40 border-b border-border-subtle/70 bg-bg-base/80 backdrop-blur-lg">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
           <Link href="/" aria-label={`${BRAND.name} home`}><OstrixLogo size="sm" withWordmark /></Link>
-          <nav aria-label="Main" className="hidden items-center gap-7 text-sm font-medium text-text-secondary md:flex">
-            <a href="#how-it-works" className="transition-colors hover:text-accent">How it works</a>
-            <a href="#features" className="transition-colors hover:text-accent">Why Ostrix</a>
-            <a href="#for-doctors" className="transition-colors hover:text-accent">For doctors</a>
-            <a href="#faq" className="transition-colors hover:text-accent">FAQ</a>
+          <nav aria-label="Main" className="hidden items-center gap-6 text-sm font-medium text-text-secondary lg:flex">
+            {NAV.map((item) => (
+              <a key={item.href} href={item.href} className="transition-colors hover:text-accent">{item.label}</a>
+            ))}
           </nav>
           <HeaderActions />
         </div>
+        <nav aria-label="On this page" className="flex flex-wrap gap-x-4 gap-y-1 px-5 pb-3 text-sm font-medium text-text-secondary lg:hidden">
+          {NAV.map((item) => (
+            <a key={item.href} href={item.href} className="shrink-0 py-1 hover:text-accent">{item.label}</a>
+          ))}
+        </nav>
       </header>
 
       <main id="main">
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-mesh px-5 pb-20 pt-12 sm:pb-28 sm:pt-20">
-          <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-70" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
+        <section className="relative overflow-hidden bg-mesh px-5 pb-16 pt-10 sm:pb-24 sm:pt-16">
+          <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="home-reveal">
-              <p className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-bg-surface/80 px-3 py-1.5 text-xs font-semibold text-accent shadow-card backdrop-blur">
-                <BadgeCheck className="h-3.5 w-3.5" aria-hidden /> PMDC-registered doctors · Online, worldwide
-              </p>
-              <h1 className="font-display mt-6 text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl xl:text-[4.25rem]">
-                A real doctor,<br /><span className="text-gradient whitespace-nowrap">right from home.</span>
+              <h1 className="font-display text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+                See a doctor online, <span className="text-gradient">from home.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">
-                Describe your symptoms, get matched to the right specialist, consult by in-app video or audio, and receive a prescription your doctor has digitally signed.
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-secondary">
+                Describe your symptoms, book a video visit, and leave with a prescription your doctor has signed.
               </p>
-              <p lang="ur" dir="rtl" className="mt-2 max-w-xl text-base text-text-muted">{BRAND.urdu}</p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button asChild size="lg">
-                  <Link href="/triage">Check symptoms <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></Link>
+                  <Link href="/triage">Start with symptoms <ArrowRight className="h-4 w-4" aria-hidden /></Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <Link href="/studio">Book a doctor</Link>
+                  <Link href="/doctors">Browse doctors</Link>
                 </Button>
               </div>
-              <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-text-secondary">
-                <li className="flex items-center gap-1.5"><Check className="h-4 w-4 text-accent" aria-hidden /> Doctor signs every prescription</li>
-                <li className="flex items-center gap-1.5"><Check className="h-4 w-4 text-accent" aria-hidden /> English, اردو, Roman Urdu</li>
-              </ul>
-              <p className="mt-5 inline-flex items-center gap-2 rounded-lg bg-warm-soft px-3 py-2 text-xs text-text-secondary">
-                <Siren className="h-3.5 w-3.5 text-warm-strong" aria-hidden /> Emergency? Call your local emergency number (<a href="tel:1122" className="font-semibold text-warm-strong underline">1122</a> in Pakistan). Ostrix is not for emergencies.
-              </p>
-              <p className="mt-3 max-w-xl text-xs leading-relaxed text-text-muted">{LICENSING_NOTE}</p>
+              <p className="mt-6 text-sm text-text-secondary">Licensed doctors · Video visits · Signed prescriptions</p>
               <QuickActions />
             </div>
-            <HeroMock />
+            <div className="home-reveal home-delay-2 relative mx-auto w-full max-w-[560px]">
+              <Image
+                src="/images/stock/hero-consult.webp"
+                alt="A clinician on a laptop video call with someone who is at home, in a bright room."
+                width={1800}
+                height={1350}
+                priority
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift"
+              />
+            </div>
           </div>
         </section>
 
-        {/* How it works — timeline */}
-        <section id="how-it-works" aria-labelledby="hiw-title" className="scroll-mt-20 border-y border-border-subtle bg-bg-surface px-5 py-20 sm:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <Eyebrow>How it works</Eyebrow>
-              <h2 id="hiw-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">From symptoms to a signed prescription</h2>
-              <p className="mt-4 max-w-md text-text-secondary">Four simple steps. AI helps organise things; your doctor makes every medical decision.</p>
-              <Button asChild className="mt-7"><Link href="/triage">Start now <ArrowRight className="h-4 w-4" aria-hidden /></Link></Button>
-            </div>
-            <ol className="relative space-y-5 before:absolute before:bottom-8 before:left-[23px] before:top-8 before:w-px before:bg-gradient-to-b before:from-accent before:via-accent/40 before:to-warm sm:space-y-6">
-              {STEPS.map(({ icon: Icon, title, body }, i) => (
-                <li key={title} className="home-card relative flex gap-5 rounded-2xl border border-border bg-bg-base p-5 sm:p-6">
-                  <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-fg shadow-card">
-                    <Icon className="h-5 w-5" aria-hidden />
-                  </span>
-                  <div>
+        <section id="how-it-works" aria-labelledby="hiw-title" className="scroll-mt-24 border-y border-border-subtle bg-bg-surface px-5 py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl">
+            <Eyebrow>How it works</Eyebrow>
+            <h2 id="hiw-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">Three steps. A real doctor at the end.</h2>
+            <p className="mt-4 max-w-xl text-text-secondary">AI only helps organise what you wrote. The doctor makes every medical decision.</p>
+            <ol className="mt-12 grid gap-6 lg:grid-cols-3">
+              {STEPS.map((step, i) => (
+                <li key={step.title} className="home-card overflow-hidden rounded-3xl border border-border bg-bg-base shadow-card">
+                  <Image src={step.src} alt={step.alt} width={step.width} height={step.height} sizes="(min-width: 1024px) 30vw, 100vw" loading="eager" className="aspect-[3/2] w-full object-cover" />
+                  <div className="p-6">
                     <p className="text-xs font-semibold text-accent">Step {i + 1}</p>
-                    <h3 className="font-display mt-0.5 text-lg font-semibold">{title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">{body}</p>
+                    <h3 className="font-display mt-1 text-xl font-bold">{step.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-text-secondary">{step.body}</p>
                   </div>
                 </li>
               ))}
@@ -200,78 +185,116 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* Features — bento */}
-        <section id="features" aria-labelledby="features-title" className="scroll-mt-20 px-5 py-20 sm:py-28">
+        <section id="care" aria-labelledby="care-title" className="scroll-mt-24 px-5 py-20 sm:py-28">
           <div className="mx-auto max-w-6xl">
-            <div className="max-w-2xl">
-              <Eyebrow>Why Ostrix</Eyebrow>
-              <h2 id="features-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Care you can actually trust</h2>
+            <div className="grid items-end gap-8 lg:grid-cols-[1fr_1fr]">
+              <div>
+                <Eyebrow>What we can help with</Eyebrow>
+                <h2 id="care-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">The kinds of visit people book</h2>
+                <p className="mt-4 max-w-xl text-text-secondary">Tell us the problem and we suggest a specialty. You still choose the doctor. This is not a diagnosis.</p>
+              </div>
+              <div className="overflow-hidden rounded-3xl border border-border shadow-card">
+                <Image src="/images/stock/family-care.webp" alt="An older woman and her adult daughter smiling together outdoors." width={1800} height={1200} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" className="aspect-[16/9] w-full object-cover" />
+              </div>
             </div>
-            <ul className="mt-12 grid gap-5 md:grid-cols-3 md:grid-rows-2">
-              <li className="home-card relative overflow-hidden rounded-3xl bg-accent p-7 text-accent-fg shadow-lift md:col-span-2 md:row-span-1">
-                <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
-                <f0.icon className="h-8 w-8" aria-hidden />
-                <h3 className="font-display mt-6 text-2xl font-bold">{f0.title}</h3>
-                <p className="mt-2 max-w-md text-[15px] leading-relaxed opacity-90">{f0.body}</p>
-              </li>
-              <li className="home-card rounded-3xl border border-border bg-bg-surface p-7 shadow-card md:row-span-2">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-warm-soft"><f1.icon className="h-6 w-6 text-warm-strong" aria-hidden /></span>
-                <h3 className="font-display mt-6 text-xl font-bold">{f1.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-text-secondary">{f1.body}</p>
-                <div aria-hidden className="mt-8 space-y-2 rounded-2xl bg-bg-elevated p-4">
-                  {["Name", "Phone", "CNIC"].map((k) => (
-                    <div key={k} className="flex items-center justify-between text-xs">
-                      <span className="text-text-muted">{k}</span>
-                      <span className="rounded bg-bg-overlay px-2 py-0.5 font-mono text-text-secondary">••••••</span>
-                    </div>
-                  ))}
-                  <p className="pt-1 text-[11px] text-text-muted">Personal details are removed before AI assistance.</p>
-                </div>
-              </li>
-              {[f2, f3].map((f) => (
-                <li key={f.title} className="home-card rounded-3xl border border-border bg-bg-surface p-7 shadow-card">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft"><f.icon className="h-6 w-6 text-accent" aria-hidden /></span>
-                  <h3 className="font-display mt-6 text-xl font-bold">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-text-secondary">{f.body}</p>
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {CARE.map(({ icon: Icon, title, body }) => (
+                <li key={title} className="home-card rounded-2xl border border-border bg-bg-surface p-5 shadow-card">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent"><Icon className="h-5 w-5" aria-hidden /></span>
+                  <h3 className="font-display mt-4 text-lg font-semibold">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">{body}</p>
                 </li>
               ))}
+            </ul>
+            <p className="mt-6 text-sm text-text-muted">
+              Other specialties are on the doctor list too, including neurology, endocrinology, urology, and oncology.{" "}
+              <Link href="/doctors" className="font-semibold text-accent">Browse doctors</Link>
+            </p>
+          </div>
+        </section>
+
+        <section id="what-you-get" aria-labelledby="get-title" className="scroll-mt-24 bg-bg-surface px-5 py-20 sm:py-28">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="overflow-hidden rounded-3xl border border-border shadow-card">
+              <Image src="/images/stock/stethoscope.webp" alt="Close-up of a stethoscope on teal medical scrubs." width={1400} height={1000} sizes="(min-width: 1024px) 36vw, 100vw" loading="eager" className="aspect-[4/3] w-full object-cover" />
+            </div>
+            <div>
+              <Eyebrow>What you get</Eyebrow>
+              <h2 id="get-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">A visit you can take with you</h2>
+              <ul className="mt-8 space-y-5">
+                {OUTCOMES.map(({ icon: Icon, title, body }) => (
+                  <li key={title} className="flex gap-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent"><Icon className="h-5 w-5" aria-hidden /></span>
+                    <div>
+                      <h3 className="font-display text-lg font-semibold">{title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-text-secondary">{body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="trust" aria-labelledby="trust-title" className="scroll-mt-24 px-5 py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl">
+            <Eyebrow>Why you can trust it</Eyebrow>
+            <h2 id="trust-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">Clear about who the doctors are</h2>
+            <ul className="mt-10 grid gap-4 md:grid-cols-3">
+              <li className="home-card rounded-3xl border border-border bg-bg-surface p-6 shadow-card">
+                <BadgeCheck className="h-6 w-6 text-accent" aria-hidden />
+                <h3 className="font-display mt-4 text-xl font-bold">Checked before they consult</h3>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">We check each doctor&apos;s registration before their profile goes live. Your visits and prescriptions stay in your account.</p>
+              </li>
+              <li className="home-card rounded-3xl border border-border bg-bg-surface p-6 shadow-card">
+                <Lock className="h-6 w-6 text-accent" aria-hidden />
+                <h3 className="font-display mt-4 text-xl font-bold">A UK company</h3>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">Ostrix is based in the United Kingdom. Your visits and prescriptions stay in your account.</p>
+                <CompanyInfo className="mt-4" />
+              </li>
+              <li className="home-card rounded-3xl border border-border bg-warm-soft p-6">
+                <Siren className="h-6 w-6 text-warm-strong" aria-hidden />
+                <h3 className="font-display mt-4 text-xl font-bold">Not an emergency service</h3>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">{EMERGENCY_NOTICE}</p>
+              </li>
             </ul>
           </div>
         </section>
 
-        {/* For doctors */}
-        <section id="for-doctors" aria-labelledby="for-doctors-title" className="scroll-mt-20 px-5 pb-20 sm:pb-28">
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-3xl bg-[#0B2A27] p-8 text-white shadow-lift sm:p-14 lg:grid-cols-[1.3fr_1fr]">
-            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_80%_at_100%_0%,rgba(20,184,166,0.35),transparent_60%),radial-gradient(40%_60%_at_0%_100%,rgba(245,158,11,0.18),transparent_60%)]" />
-            <div className="relative">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">For doctors</p>
-              <h2 id="for-doctors-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Consult patients online, on your schedule</h2>
-              <ul className="mt-6 space-y-3 text-[15px] text-white/80">
-                {["Register with your PMDC number, verified by our team", "In-app calls with optional transcription and AI-drafted notes you edit", "Sign prescriptions digitally; patients and pharmacies can verify them"].map((t) => (
-                  <li key={t} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-teal-300" aria-hidden /> {t}</li>
+        <section id="for-doctors" aria-labelledby="for-doctors-title" className="scroll-mt-24 px-5 pb-20 sm:pb-28">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-3xl bg-accent p-8 text-accent-fg shadow-lift sm:p-14 lg:grid-cols-[1.3fr_0.7fr]">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-80">For doctors</p>
+              <h2 id="for-doctors-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">See patients by video, on the hours you set</h2>
+              <ul className="mt-6 space-y-3 text-[15px] leading-relaxed opacity-90">
+                {[
+                  "Register with your medical registration. We verify it before you go live.",
+                  "Take the visit in the browser, with notes you write and a prescription you sign.",
+                  "Patients pay the consultation fee you set, shown on your profile.",
+                ].map((t) => (
+                  <li key={t} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0" aria-hidden /> {t}</li>
                 ))}
               </ul>
             </div>
-            <div className="relative flex flex-col gap-4 lg:items-end">
-              <Link href="/doctor/register" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-7 text-[15px] font-semibold text-[#0B2A27] shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B2A27]">
+            <div className="flex flex-col gap-4 lg:items-end">
+              <Link href="/doctor/register" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-bg-surface px-7 text-[15px] font-semibold text-text-primary shadow-card transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bg-surface">
                 Register as a doctor <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-              <Link href="/doctor/dashboard" className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline">Already registered? Doctor dashboard</Link>
+              <Link href="/doctor/dashboard" className="text-sm underline-offset-4 opacity-80 hover:underline">Already registered? Doctor dashboard</Link>
             </div>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 border-t border-border-subtle bg-bg-surface px-5 py-20 sm:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 border-t border-border-subtle bg-bg-surface px-5 py-20 sm:py-28">
+          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.7fr_1.3fr]">
             <div>
               <Eyebrow>FAQ</Eyebrow>
-              <h2 id="faq-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Questions, answered</h2>
-              <p className="mt-4 text-text-secondary">Still unsure? Start with a free symptom check, with no commitment.</p>
+              <h2 id="faq-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Questions, before you book</h2>
+              <p className="mt-4 text-text-secondary">Written for patients wherever they are.</p>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-3 md:pr-36">
               {FAQS.map(({ q, a }) => (
-                <details key={q} className="group rounded-2xl border border-border bg-bg-base p-5 transition-colors open:border-accent/40 open:bg-accent-soft/40">
+                <details key={q} className="group rounded-2xl border border-border bg-bg-base p-5 open:border-accent/40 open:bg-accent-soft/40">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden">
                     {q}
                     <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-bg-surface text-lg leading-none text-accent shadow-card transition-transform group-open:rotate-45">+</span>
@@ -283,19 +306,18 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* CTA band */}
         <section className="px-5 py-20">
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-gradient-to-br from-accent via-[#0E8A7F] to-[#0B5E57] px-6 py-14 text-center text-white shadow-lift sm:py-20">
+          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-accent px-6 py-16 text-center text-accent-fg shadow-lift sm:py-20">
             <div aria-hidden className="bg-grid absolute inset-0 opacity-20" />
             <div className="relative">
-              <h2 className="font-display text-3xl font-bold sm:text-5xl">Not feeling well?</h2>
-              <p className="mx-auto mt-4 max-w-md text-white/85">Start with a quick symptom check. It takes a couple of minutes.</p>
+              <h2 className="font-display text-3xl font-bold sm:text-5xl">Ready to talk to a doctor?</h2>
+              <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed opacity-90">Start with your symptoms. It does not book a visit until you choose a doctor, and the symptom check is free.</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <Link href="/triage" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-7 text-[15px] font-semibold text-[#0B5E57] shadow-card transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-accent">
-                  Check symptoms <ArrowRight className="h-4 w-4" aria-hidden />
+                <Link href="/triage" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-bg-surface px-7 text-[15px] font-semibold text-text-primary shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bg-surface">
+                  Start with symptoms <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
-                <Link href="/studio" className="inline-flex h-12 items-center justify-center rounded-xl border border-white/40 px-7 text-[15px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-                  Book a doctor
+                <Link href="/doctors" className="inline-flex h-12 items-center justify-center rounded-xl border border-current/30 px-7 text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bg-surface">
+                  Browse doctors
                 </Link>
               </div>
             </div>
@@ -307,14 +329,13 @@ export default function Landing() {
         <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <OstrixLogo size="sm" withWordmark />
-            <p className="mt-3 max-w-xs text-sm text-text-muted">Online doctor consultations, anywhere in the world. Not for emergencies: call your local emergency number (1122 in Pakistan).</p>
-            <p className="mt-2 max-w-xs text-xs text-text-muted">Doctors are PMDC-registered and licensed in Pakistan.</p>
-            <CompanyInfo className="mt-4 max-w-xs" />
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-text-muted">Online doctor visits, from home. {EMERGENCY_NOTICE}</p>
+            <CompanyInfo className="mt-4 max-w-sm" />
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-2.5 text-sm text-text-secondary sm:grid-cols-3">
             <Link href="/triage" className="hover:text-accent">Check symptoms</Link>
-            <Link href="/studio" className="hover:text-accent">Book a doctor</Link>
             <Link href="/doctors" className="hover:text-accent">Browse doctors</Link>
+            <Link href="/studio" className="hover:text-accent">Book a doctor</Link>
             <Link href="/my-care" className="hover:text-accent">My care</Link>
             <Link href="/login" className="hover:text-accent">Sign in</Link>
             <Link href="/doctor/register" className="hover:text-accent">For doctors</Link>
@@ -325,7 +346,8 @@ export default function Landing() {
             <Link href="/refund" className="hover:text-accent">Refunds</Link>
           </nav>
         </div>
-        <p className="mx-auto mt-10 max-w-6xl border-t border-border-subtle pt-6 text-xs text-text-muted">© {new Date().getFullYear()} {BRAND.name}</p>
+        <p className="mx-auto mt-10 max-w-6xl border-t border-border-subtle pt-6 text-xs text-text-muted">Photos are illustrative and do not show Ostrix doctors or patients.</p>
+        <p className="mx-auto mt-2 max-w-6xl text-xs text-text-muted">© {new Date().getFullYear()} {BRAND.name}. United Kingdom.</p>
       </footer>
     </div>
   );

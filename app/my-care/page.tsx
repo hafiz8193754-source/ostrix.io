@@ -12,6 +12,7 @@ import { CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
 import { BankTransferPanel } from "@/components/payments/BankTransferPanel";
 import type { Appointment, BankDetails, Doctor, Patient, Payment, Prescription } from "@/types";
 import { doctorName } from "@/lib/doctorDisplay";
+import { formatClinicDateTimeLocal } from "@/lib/slots";
 
 type Care = { patient: Patient | null; appointments: Appointment[]; prescriptions: Prescription[]; doctors: Doctor[] };
 
@@ -39,6 +40,7 @@ export default function MyCarePage() {
   const [cancelling, setCancelling] = useState<string | null>(null);
   const [bank, setBank] = useState<BankDetails | null>(null);
   const [payments, setPayments] = useState<Payment[]>([]);
+  const [mounted, setMounted] = useState(false);
 
   async function load(s: SupabaseSession) {
     const res = await fetch("/api/patient/care", { headers: { authorization: `Bearer ${s.access_token}` } });
@@ -54,6 +56,7 @@ export default function MyCarePage() {
   }
 
   useEffect(() => {
+    setMounted(true);
     if (session) load(session);
   }, [session]);
 
@@ -111,7 +114,7 @@ export default function MyCarePage() {
                       <div>
                         <p className="font-medium text-text-primary">{d ? doctorName(d.full_name) : "Doctor"}</p>
                         <p className="text-xs text-text-muted">
-                          {a.appointment_date} · {a.appointment_time.slice(0, 5)} · {a.type === "online" ? "Online" : "Walk-in"}
+                          {mounted ? formatClinicDateTimeLocal(a.appointment_date, a.appointment_time) : `${a.appointment_date} ${a.appointment_time.slice(0, 5)}`} · {a.type === "online" ? "Online" : "Walk-in"}
                           {d?.clinic_name ? ` · ${d.clinic_name}, ${d.city}` : ""}
                         </p>
                       </div>

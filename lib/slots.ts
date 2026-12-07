@@ -15,6 +15,45 @@ export interface BookedSlot {
 
 export const PK_TZ = "Asia/Karachi";
 
+/** A stored slot is a wall-clock time in the clinic zone (Asia/Karachi, UTC+5, no daylight saving). */
+export function clinicInstant(date: string, time: string): Date {
+  const [y, mo, d] = date.split("-").map(Number);
+  const [h, mi] = time.slice(0, 5).split(":").map(Number);
+  return new Date(Date.UTC(y, mo - 1, d, (h || 0) - 5, mi || 0));
+}
+
+export function localZoneLabel(instant: Date = new Date()): string {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "local";
+  const short = new Intl.DateTimeFormat(undefined, { timeZoneName: "short", hour: "numeric" })
+    .formatToParts(instant)
+    .find((part) => part.type === "timeZoneName")?.value;
+  return short ? `${zone} (${short})` : zone;
+}
+
+export function formatClinicTimeLocal(date: string, time: string): string {
+  const instant = clinicInstant(date, time);
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const localDate = zone ? new Intl.DateTimeFormat("en-CA", { timeZone: zone }).format(instant) : "";
+  const clock = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(instant);
+  if (localDate && localDate !== date) {
+    const day = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" }).format(instant);
+    return `${day}, ${clock}`;
+  }
+  return clock;
+}
+
+export function formatClinicDateTimeLocal(date: string, time: string): string {
+  const instant = clinicInstant(date, time);
+  const when = new Intl.DateTimeFormat(undefined, {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(instant);
+  return `${when} ${localZoneLabel(instant)}`;
+}
+
 export function pkNowParts(now: Date = new Date()): { date: string; minutes: number } {
   const date = new Intl.DateTimeFormat("en-CA", { timeZone: PK_TZ }).format(now);
   const hm = new Intl.DateTimeFormat("en-GB", { timeZone: PK_TZ, hour: "2-digit", minute: "2-digit", hour12: false }).format(now);

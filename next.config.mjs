@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   // Old admin URLs live on as tabs of the /admin hub. Sent as real 307s with
   // a Location header (the page-level redirects stay as a fallback).
   async redirects() {

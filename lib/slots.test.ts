@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { generateSlots, isSlotAvailable, normalizePhone } from "@/lib/slots";
+import { clinicInstant, generateSlots, isSlotAvailable, normalizePhone } from "@/lib/slots";
 
 // 2026-11-02 is a Monday. 04:00Z = 09:00 PKT.
 const now = new Date("2026-11-02T04:00:00Z");
@@ -22,6 +22,12 @@ describe("generateSlots", () => {
     expect(generateSlots({ schedules: [mon], now: late, days: 1 })).toEqual([]);
     const off = generateSlots({ schedules: [mon], now, days: 1, exceptions: [{ exception_date: "2026-11-02", is_available: false, start_time: null, end_time: null }] });
     expect(off).toEqual([]);
+  });
+});
+
+describe("clinicInstant", () => {
+  it("reads a slot as Asia/Karachi wall time", () => {
+    expect(clinicInstant("2026-11-02", "10:00").toISOString()).toBe("2026-11-02T05:00:00.000Z");
   });
 });
 

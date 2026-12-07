@@ -377,7 +377,7 @@ export default function VisitRoomPage() {
                   <Mic className="h-4 w-4" /> Audio only
                 </button>
               </div>
-              <p className="text-[11px] text-text-muted">Works in Chrome, Safari and Edge on phone or computer. No app or account needed. In an emergency call 1122.</p>
+              <p className="text-[11px] text-text-muted">Works in Chrome, Safari and Edge on phone or computer. No app or account needed. In an emergency, call the local emergency number where you are.</p>
             </div>
           ) : null}
 

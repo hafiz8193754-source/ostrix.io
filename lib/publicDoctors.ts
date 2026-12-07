@@ -27,10 +27,23 @@ export interface PublicDoctor {
   languages: string[] | null;
 }
 
+const NON_IMAGE = /\.(pdf|docx?|zip|txt|html?)($|\?)/i;
+
 export function doctorPhoto(d: Pick<PublicDoctor, "avatar_url" | "profile_photo_url">): string | null {
-  // profile_photo_url from registration may be a private-bucket path; only use real URLs.
+  // Registration can store a private path or a PDF. Only a real image URL is shown.
   const url = d.avatar_url || d.profile_photo_url;
-  return url && /^https?:\/\//.test(url) ? url : null;
+  if (!url || !/^https?:\/\//i.test(url) || NON_IMAGE.test(url)) return null;
+  return url;
+}
+
+export function isPubliclyListable(d: Pick<PublicDoctor, "full_name" | "bio" | "pmdc_number">): boolean {
+  const name = d.full_name.toLowerCase();
+  const bio = (d.bio || "").toLowerCase();
+  const pmdc = d.pmdc_number.toLowerCase().replace(/\s+/g, "");
+  if (/\b(test|sample|placeholder|fake)\b/.test(name) || name.includes("ostrix qa")) return false;
+  if (/not a real doctor|let me in|test doctor|sample bio|placeholder/.test(bio)) return false;
+  if (pmdc === "12345-p" || pmdc === "99999-t") return false;
+  return true;
 }
 
 export async function listApprovedDoctors(db: SupabaseClient, filters: { specialization?: string; city?: string; q?: string } = {}): Promise<PublicDoctor[]> {
@@ -40,12 +53,13 @@ export async function listApprovedDoctors(db: SupabaseClient, filters: { special
   if (filters.q) query = query.ilike("full_name", `%${filters.q.replace(/[%_,()]/g, "")}%`);
   const { data, error } = await query.order("full_name").limit(100);
   if (error || !data) return [];
-  return data as unknown as PublicDoctor[];
+  return (data as unknown as PublicDoctor[]).filter(isPubliclyListable);
 }
 
 export async function getApprovedDoctor(db: SupabaseClient, id: string): Promise<PublicDoctor | null> {
   const { data } = await db.from("public_doctors").select(PUBLIC_DOCTOR_COLUMNS).eq("id", id).maybeSingle();
-  return (data as unknown as PublicDoctor) || null;
+  const doctor = (data as unknown as PublicDoctor) || null;
+  return doctor && isPubliclyListable(doctor) ? doctor : null;
 }
 
 export async function getDoctorSlots(db: SupabaseClient, doctorId: string, days = 14, now = new Date()): Promise<DaySlots[]> {

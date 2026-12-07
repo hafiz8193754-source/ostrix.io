@@ -18,7 +18,6 @@ type AnalyzeResponse = {
   matched_keyword?: string | null;
   suggested_specialization?: string;
   suggested_specialization_display?: string;
-  suggested_specialization_urdu?: string;
   urgency?: "routine" | "soon" | "urgent" | "emergency";
   reasoning?: string;
   questions_to_ask_doctor?: string[];
@@ -60,7 +59,7 @@ export function DoctorHealthAssistant({ api, accessToken, sessionId, onSymptomsS
     if (clientCheck.isEmergency) {
       setMatchedKeyword(clientCheck.matchedKeyword);
       setStep("emergency");
-      onResult?.({ role: "agent", text: "🚨 Emergency detected — call 1122 immediately or go to the nearest ER." });
+      onResult?.({ role: "agent", text: "Emergency detected. Call the local emergency number where you are — 999 in the UK, 112 in the EU, or 1122 in Pakistan — or go to the nearest emergency department. Do not wait for an online visit." });
       api("/api/doctor/analyze", { symptoms: text, patientAge, patientAgeMonths }).catch(() => {});
       return;
     }
@@ -71,7 +70,7 @@ export function DoctorHealthAssistant({ api, accessToken, sessionId, onSymptomsS
       if (result.emergency) {
         setMatchedKeyword(result.matched_keyword ?? null);
         setStep("emergency");
-        onResult?.({ role: "agent", text: "🚨 Emergency detected — call 1122 immediately or go to the nearest ER." });
+        onResult?.({ role: "agent", text: "Emergency detected. Call the local emergency number where you are — 999 in the UK, 112 in the EU, or 1122 in Pakistan — or go to the nearest emergency department. Do not wait for an online visit." });
         return;
       }
       setAnalysis(result);
@@ -106,7 +105,6 @@ export function DoctorHealthAssistant({ api, accessToken, sessionId, onSymptomsS
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-3">
           <SpecialistCard
             specializationDisplay={analysis.suggested_specialization_display || ""}
-            specializationUrdu={analysis.suggested_specialization_urdu || ""}
             urgency={analysis.urgency || "routine"}
             reasoning={analysis.reasoning || ""}
             redFlags={analysis.red_flags || []}

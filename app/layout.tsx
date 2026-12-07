@@ -5,6 +5,7 @@ import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
+import { organizationJsonLd } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -33,6 +34,10 @@ export const metadata: Metadata = {
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description: DESCRIPTION,
   },
+  alternates: { canonical: siteUrl() },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 // Reads the theme-preference cookie (not chat data — a small UI preference,
@@ -63,6 +68,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: WHATSAPP_SCRIPT }} />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }} />
         <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
         <WhatsAppButton />
       </body>

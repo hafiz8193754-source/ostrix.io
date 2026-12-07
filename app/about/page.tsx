@@ -3,15 +3,18 @@ import Link from "next/link";
 import { ArrowLeft, BadgeCheck, Globe, Siren } from "lucide-react";
 
 import { BRAND } from "@/lib/brand";
+import { EMERGENCY_NOTICE } from "@/lib/emergency";
+import { publicPageMetadata } from "@/lib/seo";
 import { LICENSING_NOTE } from "@/lib/company";
 import { OstrixLogo } from "@/components/brand/OstrixLogo";
 import { Button } from "@/components/ui/button";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "About",
   description: `${BRAND.name} offers online doctor consultations anywhere in the world with PMDC-registered doctors licensed in Pakistan.`,
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -37,7 +40,7 @@ export default function AboutPage() {
         </div>
         <div className="flex gap-4 rounded-2xl border border-border bg-warm-soft p-5">
           <Siren className="h-6 w-6 shrink-0 text-warm-strong" aria-hidden />
-          <div><h2 className="font-semibold">Not for emergencies</h2><p className="mt-1 text-sm text-text-secondary">In an emergency, call your local emergency number (1122 in Pakistan) or go to the nearest emergency department.</p></div>
+          <div><h2 className="font-semibold">Not for emergencies</h2><p className="mt-1 text-sm text-text-secondary">{EMERGENCY_NOTICE}</p></div>
         </div>
       </section>
       <CompanyInfo className="rounded-2xl border border-border bg-bg-surface p-5 text-sm" />

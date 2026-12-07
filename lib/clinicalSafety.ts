@@ -73,9 +73,9 @@ const FIRST_AID: Record<string, string> = {
 };
 
 export function firstAidFor(matchedKeyword: string | null): string {
-  if (!matchedKeyword) return "Stay with the person, keep them calm, and follow the dispatcher's instructions when you call 1122.";
-  return FIRST_AID[matchedKeyword] || "Stay with the person, keep them calm, and follow the dispatcher's instructions when you call 1122.";
+  if (!matchedKeyword) return "Stay with the person, keep them calm, and follow the dispatcher's instructions when you call your local emergency number.";
+  return FIRST_AID[matchedKeyword] || "Stay with the person, keep them calm, and follow the dispatcher's instructions when you call your local emergency number.";
 }
 
 export const CLINICAL_DISCLAIMER =
-  "Ostrix Clinical is an AI-assisted decision support tool. It does not diagnose or prescribe. All medical decisions are made by PMDC-registered doctors. In emergencies, call 1122.";
+  "Ostrix Clinical is an AI-assisted decision support tool. It does not diagnose or prescribe. All medical decisions are made by PMDC-registered doctors. In an emergency, call the local emergency number where you are.";

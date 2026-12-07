@@ -91,7 +91,7 @@ export function VoiceNotes({ appointmentId, accessToken, refreshSignal, onSent }
   return (
     <section id="notes" data-testid="voice-notes" className="flex flex-col gap-3 rounded-xl border border-border bg-bg-surface p-4">
       <h2 className="font-display text-base font-bold text-text-primary">Voice messages</h2>
-      <p className="text-xs text-text-muted">Send a voice note any time — it&apos;s transcribed automatically and both of you can see it. Not for emergencies: call 1122.</p>
+      <p className="text-xs text-text-muted">Send a voice note any time — it&apos;s transcribed automatically and both of you can see it. Not for emergencies: call the local emergency number where you are.</p>
       <div className="flex max-h-[360px] flex-col gap-2 overflow-y-auto">
         {notes === null ? (
           <Loader2 className="h-4 w-4 animate-spin text-text-muted" />

@@ -1,7 +1,8 @@
 "use client";
 
-import { PhoneCall, AlertTriangle } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { EMERGENCY_HOSPITALS, firstAidFor, CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
+import { EMERGENCY_NOTICE } from "@/lib/emergency";
 
 interface EmergencyBannerProps {
   matchedKeyword: string | null;
@@ -15,16 +16,7 @@ export function EmergencyBanner({ matchedKeyword }: EmergencyBannerProps) {
         <h3 className="text-lg font-bold">EMERGENCY DETECTED</h3>
       </div>
 
-      <p className="text-sm text-text-primary">
-        Call <strong>1122</strong> (Rescue) immediately or go to the nearest hospital emergency room.
-      </p>
-
-      <a
-        href="tel:1122"
-        className="flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white hover:bg-red-700"
-      >
-        <PhoneCall className="h-4 w-4" /> Call 1122 Now
-      </a>
+      <p className="text-sm leading-relaxed text-text-primary">{EMERGENCY_NOTICE}</p>
 
       <div>
         <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">While waiting for help</p>
@@ -32,7 +24,7 @@ export function EmergencyBanner({ matchedKeyword }: EmergencyBannerProps) {
       </div>
 
       <div>
-        <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-text-muted">Nearest emergency hospitals in Lahore</p>
+        <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-text-muted">If you are in Lahore, these emergency departments publish these numbers</p>
         <ul className="flex flex-col gap-1">
           {EMERGENCY_HOSPITALS.map((h) => (
             <li key={h.name} className="flex items-center justify-between text-sm text-text-secondary">

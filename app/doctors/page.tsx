@@ -96,7 +96,7 @@ export default function DoctorsPage() {
                   </p>
                   <p className="text-sm text-text-secondary">{specialtyLabel(d.specialization)} · {d.city}{d.country ? `, ${d.country}` : ""}</p>
                   <p className="text-sm text-text-muted">PMDC {d.pmdc_number}</p>
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                  <div className="mt-2 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <span className="text-sm font-semibold text-text-primary">
                       {d.consultation_fee_pkr > 0 ? `PKR ${d.consultation_fee_pkr.toLocaleString()}` : "Fee not listed"}
                     </span>

@@ -4,11 +4,13 @@ import { LegalContact } from "@/components/legal/LegalContact";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { BRAND } from "@/lib/brand";
 import { COMPANY } from "@/lib/company";
+import { publicPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Refunds — ${BRAND.name}`,
+export const metadata: Metadata = publicPageMetadata({
+  title: "Refunds",
   description: `When a bank-transfer consultation fee on ${BRAND.name} is refunded, and how to ask for one.`,
-};
+  path: "/refund",
+});
 
 export default function RefundPage() {
   return (

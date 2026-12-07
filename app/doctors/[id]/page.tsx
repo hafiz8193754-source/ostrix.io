@@ -9,6 +9,7 @@ import { BookingForm } from "@/components/booking/BookingForm";
 import { createAnonAuthClient } from "@/lib/serverAuth";
 import { doctorPhoto, getApprovedDoctor, getDoctorSlots } from "@/lib/publicDoctors";
 import { doctorName, specialtyLabel } from "@/lib/doctorDisplay";
+import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   if (!doctor) return { title: "Doctor" };
   const title = doctorName(doctor.full_name);
   const description = `${title}, ${specialtyLabel(doctor.specialization)} in ${doctor.city}. Book an online or walk-in visit on Ostrix.`;
-  return { title, description, openGraph: { title, description } };
+  const url = `${siteUrl()}/doctors/${doctor.id}`;
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 }
 
 export default async function DoctorProfilePage({ params }: { params: { id: string } }) {

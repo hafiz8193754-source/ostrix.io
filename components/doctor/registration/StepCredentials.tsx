@@ -48,7 +48,7 @@ export function StepCredentials({ values, onChange, onNext, onBack }: StepProps)
           <input
             value={values.pmdc_number}
             onChange={(e) => onChange({ pmdc_number: e.target.value })}
-            placeholder={pakistan ? "12345-P" : "License number"}
+            placeholder={pakistan ? "As printed on your certificate" : "License number"}
             className={inputClass}
           />
           <span className="text-[11px] text-text-muted">{pakistan ? "As printed on your PMDC certificate." : "As printed on your medical registration."}</span>

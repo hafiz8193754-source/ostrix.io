@@ -6,6 +6,8 @@ import {
 } from "lucide-react";
 
 import { BRAND } from "@/lib/brand";
+import { EMERGENCY_NOTICE } from "@/lib/emergency";
+import { siteUrl } from "@/lib/site";
 import { OstrixLogo } from "@/components/brand/OstrixLogo";
 import { Button } from "@/components/ui/button";
 import { LICENSING_NOTE } from "@/lib/company";
@@ -19,9 +21,11 @@ export const metadata: Metadata = {
   title: { absolute: `${BRAND.name} — Online doctor consultations, anywhere in the world` },
   description: DESCRIPTION,
   keywords: ["online doctor", "online doctor consultation", "telehealth", "online doctor Pakistan", "PMDC verified doctor", "e-prescription", "video consultation"],
+  alternates: { canonical: siteUrl() },
   openGraph: {
     title: `${BRAND.name} — See a PMDC-verified doctor from home`,
     description: DESCRIPTION,
+    url: siteUrl(),
     type: "website",
     siteName: BRAND.name,
     locale: "en_US",
@@ -46,7 +50,7 @@ const FEATURES = [
 const FAQS = [
   { q: "Is the AI my doctor?", a: "No. AI helps organise your symptoms, suggest the right specialist and prepare a draft — but a licensed, PMDC-verified doctor reviews, edits and signs every prescription. No prescription is issued without your doctor's signature." },
   { q: "How do I pay?", a: "For now, payment is by bank transfer. After booking you'll see the account details; upload your transfer receipt and our team confirms it. Card payments are coming later." },
-  { q: "What if it's an emergency?", a: "Ostrix is not for emergencies. If you have chest pain, difficulty breathing, severe bleeding, signs of stroke or any life-threatening symptoms, call your local emergency number (1122 in Pakistan) or go to the nearest emergency department immediately." },
+  { q: "What if it's an emergency?", a: EMERGENCY_NOTICE },
   { q: "Where are the doctors licensed? Can I use Ostrix outside Pakistan?", a: LICENSING_NOTE + " You can consult from anywhere with an internet connection." },
   { q: "Which devices work?", a: "Any modern browser on a phone, tablet or computer. For calls, allow microphone (and camera for video) access when asked." },
   { q: "How can a pharmacy check my prescription?", a: "Each signed prescription carries a verification code. The pharmacy can open the verify link to confirm it's genuine and unchanged." },
@@ -64,9 +68,9 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 function HeroMock() {
   return (
-    <div aria-hidden className="relative mx-auto h-[440px] w-full max-w-[460px] sm:h-[480px]">
+    <div aria-hidden className="mx-auto flex w-full max-w-[460px] flex-col gap-3 lg:relative lg:block lg:h-[480px]">
       {/* Symptom card */}
-      <div className="home-reveal home-delay-1 absolute left-0 top-0 w-[78%] rounded-2xl border border-border bg-bg-surface p-4 shadow-lift">
+      <div className="home-reveal home-delay-1 w-full rounded-2xl border border-border bg-bg-surface p-4 shadow-lift lg:absolute lg:left-0 lg:top-0 lg:w-[78%]">
         <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-soft"><Stethoscope className="h-3.5 w-3.5 text-accent" /></span>
           Symptom check
@@ -78,7 +82,7 @@ function HeroMock() {
       </div>
 
       {/* Call card */}
-      <div className="home-reveal home-delay-2 absolute right-0 top-[34%] w-[66%] overflow-hidden rounded-2xl border border-border bg-[#0B2A27] shadow-lift">
+      <div className="home-reveal home-delay-2 w-full overflow-hidden rounded-2xl border border-border bg-[#0B2A27] shadow-lift lg:absolute lg:right-0 lg:top-[34%] lg:w-[66%]">
         <div className="relative h-32 bg-[radial-gradient(circle_at_30%_40%,#14b8a6_0%,transparent_55%),radial-gradient(circle_at_80%_70%,#f59e0b55_0%,transparent_50%)]">
           <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/30 px-2 py-0.5 text-[10px] font-medium text-white">
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-red-400" /> In-app video visit
@@ -95,7 +99,7 @@ function HeroMock() {
       </div>
 
       {/* Prescription card */}
-      <div className="home-reveal home-delay-3 absolute bottom-0 left-[6%] w-[72%] rounded-2xl border border-border bg-bg-surface p-4 shadow-lift">
+      <div className="home-reveal home-delay-3 w-full rounded-2xl border border-border bg-bg-surface p-4 shadow-lift lg:absolute lg:bottom-0 lg:left-[6%] lg:w-[72%]">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-2 text-xs font-semibold text-text-secondary"><FileSignature className="h-4 w-4 text-accent" /> Prescription</span>
           <span className="flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold text-accent"><BadgeCheck className="h-3 w-3" /> Signed</span>
@@ -110,7 +114,7 @@ function HeroMock() {
           <span className="flex items-center gap-1 text-warm-strong"><MapPin className="h-3 w-3" /> Nearby pharmacies</span>
         </div>
       </div>
-      <div className="home-float absolute -right-2 top-2 hidden rounded-full border border-border bg-bg-surface px-3 py-1.5 text-[11px] font-medium shadow-card sm:flex sm:items-center sm:gap-1.5">
+      <div className="home-float hidden items-center gap-1.5 self-start rounded-full border border-border bg-bg-surface px-3 py-1.5 text-[11px] font-medium shadow-card lg:absolute lg:-right-2 lg:top-2 lg:flex">
         <ShieldCheck className="h-3.5 w-3.5 text-accent" /> Reviewed by your doctor
       </div>
     </div>
@@ -146,7 +150,7 @@ export default function Landing() {
                 <BadgeCheck className="h-3.5 w-3.5" aria-hidden /> PMDC-registered doctors · Online, worldwide
               </p>
               <h1 className="font-display mt-6 text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl xl:text-[4.25rem]">
-                A real doctor,<br /><span className="text-gradient whitespace-nowrap">right from home.</span>
+                A real doctor,<br /><span className="text-gradient">right from home.</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">
                 Describe your symptoms, get matched to the right specialist, consult by in-app video or audio, and receive a prescription your doctor has digitally signed.
@@ -164,10 +168,11 @@ export default function Landing() {
                 <li className="flex items-center gap-1.5"><Check className="h-4 w-4 text-accent" aria-hidden /> Doctor signs every prescription</li>
                 <li className="flex items-center gap-1.5"><Check className="h-4 w-4 text-accent" aria-hidden /> English, اردو, Roman Urdu</li>
               </ul>
-              <p className="mt-5 inline-flex items-center gap-2 rounded-lg bg-warm-soft px-3 py-2 text-xs text-text-secondary">
-                <Siren className="h-3.5 w-3.5 text-warm-strong" aria-hidden /> Emergency? Call your local emergency number (<a href="tel:1122" className="font-semibold text-warm-strong underline">1122</a> in Pakistan). Ostrix is not for emergencies.
+              <p className="mt-5 flex max-w-xl items-start gap-2 rounded-lg bg-warm-soft px-3 py-2 text-xs leading-relaxed text-text-secondary">
+                <Siren className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warm-strong" aria-hidden />
+                <span>{EMERGENCY_NOTICE}</span>
               </p>
-              <p className="mt-3 max-w-xl text-xs leading-relaxed text-text-muted">{LICENSING_NOTE}</p>
+              <p className="mt-3 max-w-xl pr-16 text-xs leading-relaxed text-text-muted sm:pr-0">{LICENSING_NOTE}</p>
               <QuickActions />
             </div>
             <HeroMock />
@@ -307,7 +312,7 @@ export default function Landing() {
         <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <OstrixLogo size="sm" withWordmark />
-            <p className="mt-3 max-w-xs text-sm text-text-muted">Online doctor consultations, anywhere in the world. Not for emergencies: call your local emergency number (1122 in Pakistan).</p>
+            <p className="mt-3 max-w-xs text-sm text-text-muted">Online doctor consultations, anywhere in the world. {EMERGENCY_NOTICE}</p>
             <p className="mt-2 max-w-xs text-xs text-text-muted">Doctors are PMDC-registered and licensed in Pakistan.</p>
             <CompanyInfo className="mt-4 max-w-xs" />
           </div>

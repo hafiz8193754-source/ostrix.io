@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
@@ -10,9 +10,25 @@ import { siteUrl } from "@/lib/site";
 import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display", display: "swap" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
+// Self-hosted Latin subsets so production builds do not download Google Fonts.
+const display = localFont({
+  src: "./fonts/BricolageGrotesque-latin.woff2",
+  weight: "500 800",
+  variable: "--font-display",
+  display: "swap",
+});
+const body = localFont({
+  src: "./fonts/Inter-latin.woff2",
+  weight: "100 900",
+  variable: "--font-body",
+  display: "swap",
+});
+const mono = localFont({
+  src: "./fonts/JetBrainsMono-latin.woff2",
+  weight: "400 500",
+  variable: "--font-mono",
+  display: "swap",
+});
 
 const DESCRIPTION = `${BRAND.name}: talk through symptoms, book a verified doctor, and receive a signed prescription.`;
 

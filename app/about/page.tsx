@@ -39,19 +39,17 @@ export default function AboutPage() {
           {BRAND.name} is for people who want to talk to a doctor without travelling to a clinic. You say what is wrong, book a time, and leave with a prescription that doctor has signed.
         </p>
       </header>
-      <figure className="overflow-hidden rounded-3xl border border-border shadow-card">
+      <div className="overflow-hidden rounded-3xl border border-border shadow-card">
         <Image
           src="/images/stock/family-care.webp"
           alt="An older woman and her adult daughter smiling together outdoors."
           width={1800}
           height={1200}
           sizes="(min-width: 768px) 720px, 100vw"
+          loading="eager"
           className="aspect-[3/2] w-full object-cover"
         />
-        <figcaption className="bg-bg-surface px-4 py-3 text-xs leading-relaxed text-text-muted">
-          You can book for yourself or for someone you look after. The people in this photograph are not Ostrix patients, and this is not an Ostrix clinic.
-        </figcaption>
-      </figure>
+      </div>
       <section className="grid gap-4">
         {POINTS.map(({ icon: Icon, title, body }) => (
           <div key={title} className="flex gap-4 rounded-2xl border border-border bg-bg-surface p-5 shadow-card">
@@ -76,6 +74,7 @@ export default function AboutPage() {
         <Button asChild size="lg"><Link href="/triage">Start with symptoms</Link></Button>
         <Button asChild size="lg" variant="outline"><Link href="/doctors">Browse doctors</Link></Button>
       </div>
+      <p className="text-xs text-text-muted">Photos are illustrative and do not show Ostrix doctors or patients.</p>
     </div>
   );
 }

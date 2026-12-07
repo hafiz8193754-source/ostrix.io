@@ -14,4 +14,4 @@ Pexels license: https://www.pexels.com/license/
 | `public/images/stock/stethoscope.webp` | Homepage, What you get | Karolina Grabowska (Kaboompics) | https://www.pexels.com/photo/crop-unrecognizable-male-doctor-with-stethoscope-4021775/ |
 | `public/images/stock/login-desk.webp` | Sign in and create account | Julia M Cameron | https://www.pexels.com/photo/person-writing-on-notebook-4144923/ |
 
-Files are cropped WebP. `next/image` serves AVIF and WebP. The hero image is loaded with priority; the others are lazy.
+Files are cropped WebP. `next/image` serves AVIF and WebP. The homepage and About photos load immediately so they are painted with the page. The only on-page credit is one footer line: photos are illustrative and do not show Ostrix doctors or patients. Photographer credits stay in this file.

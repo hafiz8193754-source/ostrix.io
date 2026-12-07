@@ -166,7 +166,7 @@ export default function Landing() {
               <p className="mt-3 max-w-xl text-xs leading-relaxed text-text-muted">{LICENSING_NOTE}</p>
               <QuickActions />
             </div>
-            <figure className="home-reveal home-delay-2 relative mx-auto w-full max-w-[560px]">
+            <div className="home-reveal home-delay-2 relative mx-auto w-full max-w-[560px]">
               <Image
                 src="/images/stock/hero-consult.webp"
                 alt="A clinician on a laptop video call with someone who is at home, in a bright room."
@@ -176,10 +176,7 @@ export default function Landing() {
                 sizes="(min-width: 1024px) 42vw, 100vw"
                 className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift"
               />
-              <figcaption className="mt-3 text-xs leading-relaxed text-text-muted">
-                A video visit, from home. People in photographs are not Ostrix doctors, patients, or staff.
-              </figcaption>
-            </figure>
+            </div>
           </div>
         </section>
 
@@ -191,7 +188,7 @@ export default function Landing() {
             <ol className="mt-12 grid gap-6 lg:grid-cols-3">
               {STEPS.map((step, i) => (
                 <li key={step.title} className="home-card overflow-hidden rounded-3xl border border-border bg-bg-base shadow-card">
-                  <Image src={step.src} alt={step.alt} width={step.width} height={step.height} sizes="(min-width: 1024px) 30vw, 100vw" className="aspect-[3/2] w-full object-cover" />
+                  <Image src={step.src} alt={step.alt} width={step.width} height={step.height} sizes="(min-width: 1024px) 30vw, 100vw" loading="eager" className="aspect-[3/2] w-full object-cover" />
                   <div className="p-6">
                     <p className="text-xs font-semibold text-accent">Step {i + 1}</p>
                     <h3 className="font-display mt-1 text-xl font-bold">{step.title}</h3>
@@ -211,10 +208,9 @@ export default function Landing() {
                 <h2 id="care-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">The kinds of visit people book</h2>
                 <p className="mt-4 max-w-xl text-text-secondary">Tell us the problem and we suggest a specialty. You still choose the doctor. This is not a diagnosis.</p>
               </div>
-              <figure className="overflow-hidden rounded-3xl border border-border shadow-card">
-                <Image src="/images/stock/family-care.webp" alt="An older woman and her adult daughter smiling together outdoors." width={1800} height={1200} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[16/9] w-full object-cover" />
-                <figcaption className="bg-bg-surface px-4 py-2 text-xs text-text-muted">Care for yourself or someone you look after. The people in this photograph are not Ostrix patients.</figcaption>
-              </figure>
+              <div className="overflow-hidden rounded-3xl border border-border shadow-card">
+                <Image src="/images/stock/family-care.webp" alt="An older woman and her adult daughter smiling together outdoors." width={1800} height={1200} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" className="aspect-[16/9] w-full object-cover" />
+              </div>
             </div>
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {CARE.map(({ icon: Icon, title, body }) => (
@@ -234,10 +230,9 @@ export default function Landing() {
 
         <section id="what-you-get" aria-labelledby="get-title" className="scroll-mt-24 bg-bg-surface px-5 py-20 sm:py-28">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-            <figure className="overflow-hidden rounded-3xl border border-border shadow-card">
-              <Image src="/images/stock/stethoscope.webp" alt="Close-up of a stethoscope on teal medical scrubs." width={1400} height={1000} sizes="(min-width: 1024px) 36vw, 100vw" className="aspect-[4/3] w-full object-cover" />
-              <figcaption className="bg-bg-base px-4 py-2 text-xs text-text-muted">Illustrative photograph. Not an Ostrix doctor or an Ostrix clinic.</figcaption>
-            </figure>
+            <div className="overflow-hidden rounded-3xl border border-border shadow-card">
+              <Image src="/images/stock/stethoscope.webp" alt="Close-up of a stethoscope on teal medical scrubs." width={1400} height={1000} sizes="(min-width: 1024px) 36vw, 100vw" loading="eager" className="aspect-[4/3] w-full object-cover" />
+            </div>
             <div>
               <Eyebrow>What you get</Eyebrow>
               <h2 id="get-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">A visit you can take with you</h2>
@@ -367,7 +362,8 @@ export default function Landing() {
             <Link href="/refund" className="hover:text-accent">Refunds</Link>
           </nav>
         </div>
-        <p className="mx-auto mt-10 max-w-6xl border-t border-border-subtle pt-6 text-xs text-text-muted">© {new Date().getFullYear()} {BRAND.name}. United Kingdom.</p>
+        <p className="mx-auto mt-10 max-w-6xl border-t border-border-subtle pt-6 text-xs text-text-muted">Photos are illustrative and do not show Ostrix doctors or patients.</p>
+        <p className="mx-auto mt-2 max-w-6xl text-xs text-text-muted">© {new Date().getFullYear()} {BRAND.name}. United Kingdom.</p>
       </footer>
     </div>
   );

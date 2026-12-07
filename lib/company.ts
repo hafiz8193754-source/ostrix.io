@@ -41,4 +41,4 @@ export function companyFields(): CompanyField[] {
 }
 
 export const LICENSING_NOTE =
-  "Doctors on Ostrix are PMDC-registered and licensed in Pakistan. If you are outside Pakistan, please check your local rules on online consultations and prescriptions.";
+  "Doctors on Ostrix are registered with the Pakistan Medical and Dental Council (PMDC), and we verify every registration before a profile goes live. If you are outside Pakistan, check whether local rules allow online consultations and prescriptions from overseas doctors.";

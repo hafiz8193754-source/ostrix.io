@@ -6,7 +6,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 
 import { useAuthSession } from "@/lib/useAuthSession";
 import { SlotPicker } from "@/components/booking/SlotPicker";
-import { normalizePhone, type DaySlots } from "@/lib/slots";
+import { formatClinicDateTimeLocal, normalizePhone, type DaySlots } from "@/lib/slots";
 import type { PublicDoctor } from "@/lib/publicDoctors";
 import { doctorName } from "@/lib/doctorDisplay";
 
@@ -125,7 +125,7 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
               />
               {slot && (
                 <p className="text-sm text-text-secondary">
-                  {doctorName(doctor.full_name)} · {slot.date} at {slot.time} Pakistan time (PKT)
+                  {doctorName(doctor.full_name)} · {formatClinicDateTimeLocal(slot.date, slot.time)}
                   {doctor.consultation_fee_pkr > 0 ? ` · PKR ${doctor.consultation_fee_pkr.toLocaleString("en-GB")} by bank transfer` : " · No fee listed"}
                 </p>
               )}

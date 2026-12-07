@@ -9,7 +9,7 @@ import { BookingForm } from "@/components/booking/BookingForm";
 import { createAnonAuthClient } from "@/lib/serverAuth";
 import { doctorPhoto, getApprovedDoctor, getDoctorSlots } from "@/lib/publicDoctors";
 import { doctorName, specialtyLabel } from "@/lib/doctorDisplay";
-import { FEE_NOTE, formatPkr } from "@/lib/fees";
+import { formatPkr } from "@/lib/fees";
 import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -49,7 +49,7 @@ export default async function DoctorProfilePage({ params }: { params: { id: stri
           </div>
           <dl className="grid grid-cols-2 gap-3 rounded-2xl border border-border bg-bg-surface p-4 text-sm">
             <div><dt className="text-text-muted">PMDC number</dt><dd className="font-semibold text-text-primary">{doctor.pmdc_number}</dd></div>
-            <div className="col-span-2"><dt className="text-text-muted">Consultation fee</dt><dd className="font-semibold text-text-primary">{doctor.consultation_fee_pkr > 0 ? `${formatPkr(doctor.consultation_fee_pkr)} by bank transfer` : "Not listed"}</dd><dd className="mt-1 text-xs font-normal text-text-muted">{FEE_NOTE}</dd></div>
+            <div className="col-span-2"><dt className="text-text-muted">Consultation fee</dt><dd className="font-semibold text-text-primary">{doctor.consultation_fee_pkr > 0 ? `${formatPkr(doctor.consultation_fee_pkr)} by bank transfer` : "Not listed"}</dd></div>
             <div><dt className="text-text-muted">Experience</dt><dd className="font-semibold text-text-primary">{doctor.experience_years} years</dd></div>
             <div><dt className="text-text-muted">City</dt><dd className="font-semibold text-text-primary">{doctor.city}</dd></div>
             {doctor.country && <div><dt className="text-text-muted">Country</dt><dd className="font-semibold text-text-primary">{doctor.country}</dd></div>}

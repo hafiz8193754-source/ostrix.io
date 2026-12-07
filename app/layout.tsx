@@ -30,7 +30,7 @@ const mono = localFont({
   display: "swap",
 });
 
-const DESCRIPTION = "See a doctor by video from home. Book a PMDC-registered doctor licensed in Pakistan and receive a prescription they sign.";
+const DESCRIPTION = "See a doctor online, from home. Describe your symptoms, book a video visit, and receive a prescription your doctor signs.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

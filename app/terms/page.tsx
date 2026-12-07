@@ -4,11 +4,12 @@ import Link from "next/link";
 import { LegalContact } from "@/components/legal/LegalContact";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { BRAND } from "@/lib/brand";
+import { LICENSING_NOTE } from "@/lib/company";
 import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = publicPageMetadata({
   title: "Terms of service",
-  description: `The terms for using ${BRAND.name} to book a PMDC-licensed doctor online.`,
+  description: `The terms for using ${BRAND.name} to book a doctor online.`,
   path: "/terms",
 });
 
@@ -24,11 +25,9 @@ export default function TermsPage() {
       </section>
       <section className="flex flex-col gap-2">
         <h2>Doctors</h2>
+        <p>{LICENSING_NOTE}</p>
         <p>
-          Doctors who consult on {BRAND.name} are licensed by the Pakistan Medical and Dental Council (PMDC). We check that registration before a doctor can take patients. The consultation is with that doctor. {BRAND.name} provides the booking and communication tools. It is not itself your doctor, and it does not practise medicine.
-        </p>
-        <p>
-          If you are outside Pakistan, check whether an online consultation and a prescription from a PMDC-licensed doctor can be used where you are.
+          The consultation is with that doctor. {BRAND.name} provides the booking and communication tools. It is not itself your doctor, and it does not practise medicine.
         </p>
       </section>
       <section className="flex flex-col gap-2">

@@ -8,7 +8,7 @@ import { PublicHeader } from "@/components/booking/PublicHeader";
 import { DoctorAvatar } from "@/components/booking/DoctorAvatar";
 import { SPECIALIZATIONS } from "@/components/doctor/registration/types";
 import { doctorName, specialtyLabel } from "@/lib/doctorDisplay";
-import { FEE_NOTE, formatPkr } from "@/lib/fees";
+import { formatPkr } from "@/lib/fees";
 import { doctorPhoto, type PublicDoctor } from "@/lib/publicDoctors";
 
 export default function DoctorsPage() {
@@ -43,8 +43,7 @@ export default function DoctorsPage() {
       <main className="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-6">
         <div>
           <h1 className="font-display text-2xl font-bold text-text-primary sm:text-3xl">Find a doctor</h1>
-          <p className="mt-1 text-base text-text-secondary">Every doctor listed is PMDC-registered and has been checked by the Ostrix team. Doctors are licensed in Pakistan.</p>
-          <p className="mt-2 max-w-2xl text-sm text-text-muted">{FEE_NOTE}</p>
+          <p className="mt-1 text-base text-text-secondary">Every doctor listed has been checked by the Ostrix team before their profile goes live.</p>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

@@ -8,7 +8,6 @@ import {
 
 import { BRAND } from "@/lib/brand";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
-import { FEE_NOTE } from "@/lib/fees";
 import { siteUrl } from "@/lib/site";
 import { OstrixLogo } from "@/components/brand/OstrixLogo";
 import { Button } from "@/components/ui/button";
@@ -17,12 +16,12 @@ import { CompanyInfo } from "@/components/home/CompanyInfo";
 import { HeaderActions, QuickActions } from "@/components/home/QuickActions";
 
 const DESCRIPTION =
-  "Video consultations from home with PMDC-registered doctors licensed in Pakistan. Describe your symptoms, book a visit, and receive a prescription your doctor signs.";
+  "See a doctor online, from home. Describe your symptoms, book a video visit, and receive a prescription your doctor signs.";
 
 export const metadata: Metadata = {
   title: { absolute: `${BRAND.name} — See a doctor online, from home` },
   description: DESCRIPTION,
-  keywords: ["online doctor", "video consultation", "telehealth", "PMDC registered doctor", "signed prescription", "see a doctor from home"],
+  keywords: ["online doctor", "video consultation", "telehealth", "signed prescription", "see a doctor from home"],
   alternates: { canonical: siteUrl() },
   openGraph: {
     title: `${BRAND.name} — See a doctor online, from home`,
@@ -46,7 +45,7 @@ const STEPS = [
   },
   {
     title: "Book a video visit",
-    body: "We suggest a specialty. You choose a PMDC-registered doctor, pick a time, and join by video or audio in your browser.",
+    body: "We suggest a specialty. You choose a doctor, pick a time, and join by video or audio in your browser.",
     src: "/images/stock/doctor-video.webp",
     width: 1600,
     height: 1060,
@@ -81,16 +80,15 @@ const OUTCOMES = [
 ];
 
 const FAQS = [
-  { q: "What is Ostrix?", a: "Ostrix is a way to see a doctor by video from home. You describe your symptoms, book a PMDC-registered doctor licensed in Pakistan, talk in the app, and receive a prescription that doctor has signed." },
+  { q: "What is Ostrix?", a: "Ostrix is an online doctor service. You describe your symptoms, book a video visit, and receive a prescription your doctor has signed." },
   { q: "Is the AI my doctor?", a: "No. AI helps sort what you wrote and suggest a specialty. It does not diagnose, and it does not issue a prescription. A licensed doctor reviews, edits, and signs every prescription." },
-  { q: "What does it cost?", a: FEE_NOTE + " The amount is the one on that doctor's profile. Ostrix does not add a separate platform fee on top." },
+  { q: "What does it cost?", a: "The symptom check is free. You pay the consultation fee shown on that doctor's profile. Ostrix does not add a separate platform fee on top." },
   { q: "How do I pay?", a: "By bank transfer. After you book, My care shows the account details. Upload your transfer receipt and the team confirms it. Card payments are not available." },
-  { q: "Where are the doctors licensed?", a: LICENSING_NOTE },
-  { q: "Can I use Ostrix outside Pakistan?", a: "Yes, if you have an internet connection. Doctors are licensed in Pakistan. If you are somewhere else, check the local rules on online consultations and on using a prescription from another country." },
+  { q: "Who are the doctors?", a: LICENSING_NOTE },
   { q: "What if it is an emergency?", a: EMERGENCY_NOTICE },
   { q: "Which devices work?", a: "A current browser on a phone, tablet, or computer. For the visit, allow the microphone, and the camera if you want video." },
   { q: "How can a pharmacy check my prescription?", a: "Each signed prescription has a verification code. The pharmacy opens the verify link to confirm it is genuine and unchanged." },
-  { q: "I am a doctor. Can I join?", a: "Yes. Register with your PMDC number and credentials. The Ostrix team checks them before your profile can go live." },
+  { q: "I am a doctor. Can I join?", a: "Yes. Register with your medical registration. We verify it before your profile goes live." },
 ];
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -136,16 +134,12 @@ export default function Landing() {
           <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="home-reveal">
-              <p className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-bg-surface/80 px-3 py-1.5 text-xs font-semibold text-accent shadow-card backdrop-blur">
-                <BadgeCheck className="h-3.5 w-3.5" aria-hidden /> Video visits with PMDC-registered doctors
-              </p>
-              <h1 className="font-display mt-5 text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+              <h1 className="font-display text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
                 See a doctor online, <span className="text-gradient">from home.</span>
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-secondary">
                 Describe your symptoms, book a video visit, and leave with a prescription your doctor has signed.
               </p>
-              <p className="mt-4 max-w-xl text-sm font-medium leading-relaxed text-text-primary">{FEE_NOTE}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button asChild size="lg">
                   <Link href="/triage">Start with symptoms <ArrowRight className="h-4 w-4" aria-hidden /></Link>
@@ -154,16 +148,7 @@ export default function Landing() {
                   <Link href="/doctors">Browse doctors</Link>
                 </Button>
               </div>
-              <ul className="mt-6 flex flex-col gap-2 text-sm text-text-secondary sm:flex-row sm:flex-wrap sm:gap-x-5">
-                <li className="flex items-center gap-1.5"><Check className="h-4 w-4 shrink-0 text-accent" aria-hidden /> Doctor signs every prescription</li>
-                <li className="flex items-center gap-1.5"><Check className="h-4 w-4 shrink-0 text-accent" aria-hidden /> Video visit in your browser</li>
-                <li className="flex items-center gap-1.5"><Check className="h-4 w-4 shrink-0 text-accent" aria-hidden /> Licensed in Pakistan</li>
-              </ul>
-              <p className="mt-5 mr-16 flex max-w-xl items-start gap-2 rounded-xl bg-warm-soft py-2.5 pl-3 pr-3 text-xs leading-relaxed text-text-secondary sm:mr-0">
-                <Siren className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warm-strong" aria-hidden />
-                <span>{EMERGENCY_NOTICE}</span>
-              </p>
-              <p className="mt-3 max-w-xl text-xs leading-relaxed text-text-muted">{LICENSING_NOTE}</p>
+              <p className="mt-6 text-sm text-text-secondary">Licensed doctors · Video visits · Signed prescriptions</p>
               <QuickActions />
             </div>
             <div className="home-reveal home-delay-2 relative mx-auto w-full max-w-[560px]">
@@ -259,7 +244,7 @@ export default function Landing() {
               <li className="home-card rounded-3xl border border-border bg-bg-surface p-6 shadow-card">
                 <BadgeCheck className="h-6 w-6 text-accent" aria-hidden />
                 <h3 className="font-display mt-4 text-xl font-bold">Checked before they consult</h3>
-                <p className="mt-2 text-sm leading-relaxed text-text-secondary">{LICENSING_NOTE} The Ostrix team reviews a doctor&apos;s PMDC registration before the profile can go live.</p>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">We check each doctor&apos;s registration before their profile goes live. Your visits and prescriptions stay in your account.</p>
               </li>
               <li className="home-card rounded-3xl border border-border bg-bg-surface p-6 shadow-card">
                 <Lock className="h-6 w-6 text-accent" aria-hidden />
@@ -283,9 +268,9 @@ export default function Landing() {
               <h2 id="for-doctors-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">See patients by video, on the hours you set</h2>
               <ul className="mt-6 space-y-3 text-[15px] leading-relaxed opacity-90">
                 {[
-                  "Register with your PMDC number. The team verifies it before you go live.",
+                  "Register with your medical registration. We verify it before you go live.",
                   "Take the visit in the browser, with notes you write and a prescription you sign.",
-                  "Patients pay the fee you set, in Pakistani rupees, by bank transfer.",
+                  "Patients pay the consultation fee you set, shown on your profile.",
                 ].map((t) => (
                   <li key={t} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0" aria-hidden /> {t}</li>
                 ))}
@@ -305,7 +290,7 @@ export default function Landing() {
             <div>
               <Eyebrow>FAQ</Eyebrow>
               <h2 id="faq-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Questions, before you book</h2>
-              <p className="mt-4 text-text-secondary">Written for patients in any country. The doctors themselves are licensed in Pakistan.</p>
+              <p className="mt-4 text-text-secondary">Written for patients wherever they are.</p>
             </div>
             <div className="space-y-3 md:pr-36">
               {FAQS.map(({ q, a }) => (
@@ -345,7 +330,6 @@ export default function Landing() {
           <div>
             <OstrixLogo size="sm" withWordmark />
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-text-muted">Online doctor visits, from home. {EMERGENCY_NOTICE}</p>
-            <p className="mt-2 max-w-sm text-xs leading-relaxed text-text-muted">{LICENSING_NOTE}</p>
             <CompanyInfo className="mt-4 max-w-sm" />
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-2.5 text-sm text-text-secondary sm:grid-cols-3">

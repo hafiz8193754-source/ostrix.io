@@ -5,24 +5,22 @@ import { ArrowLeft, BadgeCheck, FileSignature, Globe, Siren, Video } from "lucid
 
 import { BRAND } from "@/lib/brand";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
-import { FEE_NOTE } from "@/lib/fees";
 import { publicPageMetadata } from "@/lib/seo";
-import { LICENSING_NOTE } from "@/lib/company";
 import { OstrixLogo } from "@/components/brand/OstrixLogo";
 import { Button } from "@/components/ui/button";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
 
 export const metadata: Metadata = publicPageMetadata({
   title: "About",
-  description: `${BRAND.name} is a UK company offering video consultations with PMDC-registered doctors licensed in Pakistan.`,
+  description: `${BRAND.name} is an online doctor service. Describe your symptoms, book a video visit, and receive a prescription your doctor signs.`,
   path: "/about",
 });
 
 const POINTS = [
   { icon: Video, title: "A video visit, from home", body: "You describe your symptoms, choose a doctor, and talk by video or audio in your browser. No extra app." },
-  { icon: BadgeCheck, title: "Doctors licensed in Pakistan", body: LICENSING_NOTE },
+  { icon: BadgeCheck, title: "Licensed doctors", body: "We verify each doctor's registration before their profile goes live." },
   { icon: FileSignature, title: "A prescription the doctor signs", body: "AI can organise what you wrote. It does not diagnose, and it does not sign. Your doctor reviews the prescription and signs it." },
-  { icon: Globe, title: "A UK company", body: "Ostrix is based in the United Kingdom. Fees are the doctor's own consultation fee, in Pakistani rupees, paid by bank transfer." },
+  { icon: Globe, title: "A UK company", body: "Ostrix is based in the United Kingdom. Your visits and prescriptions stay in your account." },
 ];
 
 export default function AboutPage() {
@@ -68,7 +66,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <p className="text-sm leading-relaxed text-text-secondary">{FEE_NOTE}</p>
       <CompanyInfo className="rounded-2xl border border-border bg-bg-surface p-5 text-sm" />
       <div className="flex flex-col gap-3 sm:flex-row">
         <Button asChild size="lg"><Link href="/triage">Start with symptoms</Link></Button>

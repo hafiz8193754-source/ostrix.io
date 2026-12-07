@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, PhoneCall, MessageCircle, Loader2 } from "lucide-react";
+import { formatClinicDateTimeLocal } from "@/lib/slots";
 import type { Appointment, Doctor } from "@/types";
 
 interface AppointmentConfirmationProps {
@@ -17,6 +18,8 @@ export function AppointmentConfirmation({ appointment, confirmationMessage, doct
   const [called, setCalled] = useState(false);
   const [status, setStatus] = useState(appointment.status);
   const [cancelling, setCancelling] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   async function startCall() {
     setCalling(true);
@@ -48,7 +51,7 @@ export function AppointmentConfirmation({ appointment, confirmationMessage, doct
       <div className="rounded-xl border border-border bg-bg-surface p-3.5 text-sm">
         <p className="font-medium text-text-primary">Dr. {doctor.full_name} · {doctor.specialization.replace(/_/g, " ")}</p>
         <p className="text-text-secondary">
-          {new Date(appointment.appointment_date).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })} at {appointment.appointment_time.slice(0, 5)}
+          {mounted ? formatClinicDateTimeLocal(appointment.appointment_date, appointment.appointment_time) : `${appointment.appointment_date} ${appointment.appointment_time.slice(0, 5)}`}
         </p>
         <p className="text-xs text-text-muted">{appointment.type === "online" ? "Online consultation" : "Walk-in visit"}</p>
       </div>

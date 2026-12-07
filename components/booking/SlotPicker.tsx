@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { DaySlots } from "@/lib/slots";
+import { formatClinicTimeLocal, localZoneLabel, type DaySlots } from "@/lib/slots";
 
 interface SlotPickerProps {
   doctorId: string;
@@ -18,6 +18,8 @@ export function SlotPicker({ doctorId, value, onChange, initialDays, refreshKey 
   const [days, setDays] = useState<DaySlots[] | null>(initialDays ?? null);
   const [activeDate, setActiveDate] = useState<string>(initialDays?.[0]?.date || "");
   const [error, setError] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (initialDays && refreshKey === 0) return;
@@ -82,12 +84,12 @@ export function SlotPicker({ doctorId, value, onChange, initialDays, refreshKey 
                 selected ? "border-accent bg-accent text-accent-fg" : "border-border bg-bg-surface text-text-primary hover:border-accent"
               )}
             >
-              {t}
+              {mounted ? formatClinicTimeLocal(active.date, t) : t}
             </button>
           );
         })}
       </div>
-      <p className="text-xs text-text-muted">Times are Pakistan time (PKT). Booked times are hidden.</p>
+      <p className="text-xs text-text-muted">{mounted ? `Times shown in your time zone, ${localZoneLabel()}.` : "Times shown in your time zone."} Booked times are hidden.</p>
     </div>
   );
 }

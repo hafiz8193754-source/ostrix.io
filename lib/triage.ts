@@ -47,7 +47,7 @@ Return ONLY valid JSON:
   "specialty": "exactly one of: ${SPECIALTY_LABELS.join(" | ")}",
   "urgency": "emergency | urgent | routine",
   "summary": "2-3 short sentences in simple English for the patient and doctor: what the patient reports and why this specialist. Describe ONLY the reported symptoms and the specialist. Never name or hint at a disease, infection or condition (no \"suggests\", \"likely\", \"infection\", \"issue\").",
-  "red_flags": ["2-4 warning signs that mean go to hospital / call 1122 immediately"]
+  "red_flags": ["2-4 warning signs that mean go to hospital or call the local emergency number immediately"]
 }
 
 Rules:

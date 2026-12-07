@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import { LegalContact } from "@/components/legal/LegalContact";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { BRAND } from "@/lib/brand";
+import { publicPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Privacy policy — ${BRAND.name}`,
+export const metadata: Metadata = publicPageMetadata({
+  title: "Privacy policy",
   description: `How ${BRAND.name} uses account, booking, and health information under UK GDPR and the Data Protection Act 2018.`,
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -72,7 +74,7 @@ export default function PrivacyPage() {
       <section className="flex flex-col gap-2">
         <h2>Emergencies</h2>
         <p>
-          {BRAND.name} is not an emergency service. If you may need urgent help, contact your local emergency number (1122 in Pakistan) or go to the nearest emergency department. Do not wait for a message in the app.
+          {BRAND.name} is not an emergency service. Call the local emergency number where you are — 999 in the UK, 112 in the EU, or 1122 in Pakistan — or go to the nearest emergency department. Do not wait for a message in the app.
         </p>
       </section>
     </LegalPage>

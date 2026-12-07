@@ -4,11 +4,13 @@ import Link from "next/link";
 import { LegalContact } from "@/components/legal/LegalContact";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { BRAND } from "@/lib/brand";
+import { publicPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Terms of service — ${BRAND.name}`,
+export const metadata: Metadata = publicPageMetadata({
+  title: "Terms of service",
   description: `The terms for using ${BRAND.name} to book a PMDC-licensed doctor online.`,
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
@@ -38,7 +40,7 @@ export default function TermsPage() {
       <section className="flex flex-col gap-2">
         <h2>Emergencies</h2>
         <p>
-          {BRAND.name} is not for emergencies. If you have chest pain, trouble breathing, severe bleeding, a collapse, or any other emergency, contact local emergency services (1122 in Pakistan) or go to the nearest emergency department.
+          {BRAND.name} is not for emergencies. If you have chest pain, trouble breathing, severe bleeding, a collapse, or any other emergency, call the local emergency number where you are — 999 in the UK, 112 in the EU, or 1122 in Pakistan — or go to the nearest emergency department.
         </p>
       </section>
       <section className="flex flex-col gap-2">

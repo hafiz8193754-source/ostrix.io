@@ -35,7 +35,7 @@ export function StepAccount({ values, onChange, onNext }: StepProps) {
         <input
           value={values.full_name}
           onChange={(e) => onChange({ full_name: e.target.value })}
-          placeholder="Dr. Ahmad Raza"
+          placeholder="Full name on your registration"
           className={inputClass}
         />
         {touched && !nameValid && <span className="text-xs text-red-500">Enter at least 3 characters.</span>}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -81,7 +82,19 @@ export function LoginForm({ initialMode = "signin" }: { initialMode?: "signin" |
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-mesh px-6 py-10">
+    <div className="flex min-h-screen bg-mesh">
+      <div className="relative hidden min-h-screen w-[46%] md:block">
+        <Image
+          src="/images/stock/login-desk.webp"
+          alt="A sunlit wooden desk during a video call, with notes beside the keyboard."
+          fill
+          sizes="46vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B2A27]/70 via-[#0B2A27]/15 to-transparent" />
+        <p className="absolute bottom-10 left-8 right-8 font-display text-3xl font-bold leading-tight text-white">{BRAND.tagline}</p>
+      </div>
+      <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-10">
       <OstrixLogo size="sm" withWordmark />
       <div className="w-full max-w-sm rounded-2xl border border-border bg-bg-surface/90 p-8 shadow-lift backdrop-blur">
         <h2 className="font-display text-lg font-bold text-text-primary">
@@ -151,6 +164,7 @@ export function LoginForm({ initialMode = "signin" }: { initialMode?: "signin" |
         <Link href="/terms" className="hover:text-accent">Terms</Link>
         <Link href="/refund" className="hover:text-accent">Refunds</Link>
       </p>
+      </div>
     </div>
   );
 }

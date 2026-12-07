@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, BadgeCheck, Globe, Siren } from "lucide-react";
 
@@ -26,6 +27,16 @@ export default function AboutPage() {
           {BRAND.name} lets you consult a real doctor online, wherever you are. Describe your symptoms, get matched to the right specialist, talk to your doctor by in-app video or audio, and receive a prescription your doctor has reviewed and digitally signed.
         </p>
       </header>
+      <figure className="overflow-hidden rounded-3xl border border-border shadow-card">
+        <Image
+          src="/images/stock/family-care.webp"
+          alt="An older woman and her adult daughter smiling together outdoors."
+          width={1800}
+          height={1200}
+          sizes="(min-width: 768px) 720px, 100vw"
+          className="aspect-[3/2] w-full object-cover"
+        />
+      </figure>
       <section className="grid gap-4">
         <div className="flex gap-4 rounded-2xl border border-border bg-bg-surface p-5 shadow-card">
           <BadgeCheck className="h-6 w-6 shrink-0 text-accent" aria-hidden />

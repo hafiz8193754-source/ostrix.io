@@ -1,0 +1,17 @@
+# Stock photos
+
+Photographs on the public site are real stock images, free for commercial use. They are not Ostrix doctors, Ostrix patients, or an Ostrix office, and they are not used on doctor profile cards or the doctor directory. Credits stay in this file.
+
+Pexels license: https://www.pexels.com/license/
+
+| File | Where used | Photographer | Source |
+| --- | --- | --- | --- |
+| `public/images/stock/hero-consult.webp` | Homepage hero | Karolina Grabowska (Kaboompics) | https://www.pexels.com/photo/patient-having-an-online-appointment-with-a-doctor-using-laptop-7195084/ |
+| `public/images/stock/doctor-video.webp` | Homepage, How it works | Vitaly Gariev | https://www.pexels.com/photo/doctor-consulting-patient-via-online-video-call-39192424/ |
+| `public/images/stock/laptop-home.webp` | Homepage, everyday care | cottonbro studio | https://www.pexels.com/photo/person-using-macbook-pro-beside-white-ceramic-mug-5052875/ |
+| `public/images/stock/family-care.webp` | Homepage everyday care, and About | Andrea Piacquadio | https://www.pexels.com/photo/joyful-adult-daughter-greeting-happy-surprised-senior-mother-in-garden-3768131/ |
+| `public/images/stock/medicine.webp` | Homepage everyday care | Anna Shvets | https://www.pexels.com/photo/photo-medication-pills-on-white-plastic-container-3683074/ |
+| `public/images/stock/stethoscope.webp` | Homepage, Why Ostrix | Karolina Grabowska (Kaboompics) | https://www.pexels.com/photo/crop-unrecognizable-male-doctor-with-stethoscope-4021775/ |
+| `public/images/stock/login-desk.webp` | Sign in and create account | Julia M Cameron | https://www.pexels.com/photo/person-writing-on-notebook-4144923/ |
+
+Files are cropped WebP. `next/image` serves AVIF and WebP. The hero image is loaded with priority; the others are lazy.

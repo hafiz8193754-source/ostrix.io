@@ -182,7 +182,7 @@ export function PatientIntakeFlow({ accessToken, onComplete }: PatientIntakeFlow
     <div className="flex w-full flex-col gap-4 pb-4">
       <StepShell stepKey={1}>
         <Bubble>Tell us your problem in one line. We&apos;ll connect you to the right doctor right away.</Bubble>
-        <Composer value={draft} onChange={setDraft} onSubmit={() => finish(draft)} placeholder="e.g. pait mein dard, skin rash, bukhar aur khansi" accessToken={accessToken} />
+        <Composer value={draft} onChange={setDraft} onSubmit={() => finish(draft)} placeholder="e.g. stomach pain, a skin rash, or a fever and cough" accessToken={accessToken} />
         <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
           {CATEGORIES.map((c) => (
             <button

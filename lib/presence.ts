@@ -109,17 +109,17 @@ function computeNextAvailable(schedules: PresenceScheduleInput[], exceptions: Pr
 }
 
 function formatNext(iso: string): string {
-  return new Date(iso).toLocaleString("en-PK", { weekday: "short", hour: "numeric", minute: "2-digit", hour12: true });
+  return new Date(iso).toLocaleString("en-GB", { weekday: "short", hour: "numeric", minute: "2-digit", hour12: true });
 }
 
 const OVERRIDE_META: Record<
   Exclude<AvailabilityStatus, "offline">,
   { label: string; label_urdu: string; color: PresenceResult["color"] }
 > = {
-  available: { label: "Available now", label_urdu: "ابھی دستیاب ہے", color: "green" },
-  busy: { label: "In consultation", label_urdu: "مشاورت میں مصروف ہے", color: "amber" },
-  on_break: { label: "On break", label_urdu: "وقفے پر ہے", color: "amber" },
-  do_not_disturb: { label: "Do not disturb", label_urdu: "ابھی رابطہ نہ کریں", color: "red" },
+  available: { label: "Available now", label_urdu: "Available now", color: "green" },
+  busy: { label: "In consultation", label_urdu: "In consultation", color: "amber" },
+  on_break: { label: "On break", label_urdu: "On break", color: "amber" },
+  do_not_disturb: { label: "Do not disturb", label_urdu: "Do not disturb", color: "red" },
 };
 
 export function computePresence(
@@ -138,7 +138,7 @@ export function computePresence(
   });
 
   // Gate 1 — verification always wins, above everything else.
-  if (!doctor.pmdc_verified) return offline("Offline", "آف لائن");
+  if (!doctor.pmdc_verified) return finish(offline("Offline", "Offline"));
 
   const notAccepting = doctor.accepting_new_patients === false;
   const gateAccepting = (result: PresenceResult): PresenceResult =>
@@ -150,14 +150,14 @@ export function computePresence(
   if (overrideActive && doctor.manual_status_override) {
     const meta = OVERRIDE_META[doctor.manual_status_override];
     const isAvailable = doctor.manual_status_override === "available";
-    return gateAccepting({
+    return finish(gateAccepting({
       status: doctor.manual_status_override,
       label: meta.label,
-      label_urdu: meta.label_urdu,
+      label_urdu: meta.label,
       color: meta.color,
       is_bookable: isAvailable,
       next_available: isAvailable ? null : computeNextAvailable(schedules, exceptions, now),
-    });
+    }));
   }
 
   const today = dateKey(now);
@@ -170,36 +170,40 @@ export function computePresence(
 
   // Priority 3 (exception branch) — on leave today and not manually online.
   if (onLeaveToday && !heartbeatFresh) {
-    return gateAccepting(offline("On leave today", "آج چھٹی پر ہے", computeNextAvailable(schedules, exceptions, now)));
+    return finish(gateAccepting(offline("On leave today", "On leave today", computeNextAvailable(schedules, exceptions, now))));
   }
 
   // Priority 2 — heartbeat, cross-referenced with schedule for the label.
   if (heartbeatFresh && withinSchedule) {
-    return gateAccepting({ status: "available", label: "Available now", label_urdu: "ابھی دستیاب ہے", color: "green", is_bookable: true, next_available: null });
+    return finish(gateAccepting({ status: "available", label: "Available now", label_urdu: "Available now", color: "green", is_bookable: true, next_available: null }));
   }
   if (heartbeatFresh && !withinSchedule) {
-    return gateAccepting({
+    return finish(gateAccepting({
       status: "available",
       label: "Online (outside clinic hours)",
-      label_urdu: "آن لائن (کلینک کے اوقات کے بعد)",
+      label_urdu: "Online (outside clinic hours)",
       color: "green",
       is_bookable: true,
       next_available: null,
-    });
+    }));
   }
 
   // Priority 3 — schedule alone, no live heartbeat.
   if (withinSchedule) {
-    return gateAccepting({
+    return finish(gateAccepting({
       status: "available",
       label: "Clinic hours — book appointment",
-      label_urdu: "کلینک کا وقت — اپائنٹمنٹ بک کریں",
+      label_urdu: "Clinic hours — book appointment",
       color: "green",
       is_bookable: true,
       next_available: null,
-    });
+    }));
   }
 
   const next = computeNextAvailable(schedules, exceptions, now);
-  return gateAccepting(offline(next ? `Offline — next: ${formatNext(next)}` : "Offline", "آف لائن", next));
+  return finish(gateAccepting(offline(next ? `Offline — next: ${formatNext(next)}` : "Offline", "Offline", next)));
+}
+
+function finish(result: PresenceResult): PresenceResult {
+  return { ...result, label_urdu: result.label };
 }

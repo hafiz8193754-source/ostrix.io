@@ -113,7 +113,7 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
                 className={input}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="Phone with country code, +92 300 1234567"
+                placeholder="Phone, with country code"
                 inputMode="tel"
                 autoComplete="tel"
               />
@@ -125,8 +125,8 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
               />
               {slot && (
                 <p className="text-sm text-text-secondary">
-                  {doctorName(doctor.full_name)} · {slot.date} at {slot.time} PKT
-                  {doctor.consultation_fee_pkr > 0 ? ` · PKR ${doctor.consultation_fee_pkr.toLocaleString()}` : ""}
+                  {doctorName(doctor.full_name)} · {slot.date} at {slot.time} Pakistan time (PKT)
+                  {doctor.consultation_fee_pkr > 0 ? ` · PKR ${doctor.consultation_fee_pkr.toLocaleString("en-GB")} by bank transfer` : " · No fee listed"}
                 </p>
               )}
               {error && <p role="alert" className="text-sm text-red-600">{error}</p>}

@@ -173,7 +173,8 @@ export function DoctorDirectory({ doctors, aiAnalysis, symptomsDescription, sess
           <Link href={`/doctors/${doctor.id}`} data-testid="book-doctor" className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-accent px-4 text-sm font-semibold text-white hover:opacity-90 sm:w-auto sm:self-start">Book</Link>
           {doctor.clinic_name && <p className="text-xs text-text-muted">{doctor.clinic_name}, {doctor.city}</p>}
           <p className="text-xs text-text-secondary">
-            Fee: PKR {doctor.consultation_fee_pkr.toLocaleString()} ·{" "}
+            {doctor.consultation_fee_pkr > 0 ? `Fee: PKR ${doctor.consultation_fee_pkr.toLocaleString("en-GB")} by bank transfer` : "No consultation fee"}
+            {" · "}
             {doctor.accepts_online && doctor.accepts_walk_in ? "Online & Walk-in" : doctor.accepts_online ? "Online only" : "Walk-in only"}
           </p>
 
@@ -241,7 +242,7 @@ export function DoctorDirectory({ doctors, aiAnalysis, symptomsDescription, sess
                   <option value="other">Other</option>
                 </select>
               </div>
-              <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone — e.g. +92 300 1234567" className="h-11 rounded-lg border border-border bg-bg-elevated px-2.5 text-base text-text-primary placeholder:text-text-muted outline-none focus-visible:border-accent" />
+              <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone, with country code" className="h-11 rounded-lg border border-border bg-bg-elevated px-2.5 text-base text-text-primary placeholder:text-text-muted outline-none focus-visible:border-accent" />
               <input value={allergies} onChange={(e) => setAllergies(e.target.value)} placeholder="Known allergies (comma separated, optional)" className="h-11 rounded-lg border border-border bg-bg-elevated px-2.5 text-base text-text-primary placeholder:text-text-muted outline-none focus-visible:border-accent" />
               <input value={medications} onChange={(e) => setMedications(e.target.value)} placeholder="Current medications (comma separated, optional)" className="h-11 rounded-lg border border-border bg-bg-elevated px-2.5 text-base text-text-primary placeholder:text-text-muted outline-none focus-visible:border-accent" />
               {error && <p className="text-xs text-red-500">{error}</p>}

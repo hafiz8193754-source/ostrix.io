@@ -70,7 +70,7 @@ export function PharmacyFinder({ accessToken, medicineList }: { accessToken: str
               if (place.trim()) search(`q=${encodeURIComponent(place.trim())}`);
             }}
           >
-            <input data-testid="pharmacy-place" value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Or type area, city — e.g. Gulberg, Lahore" className="h-9 min-w-0 flex-1 rounded-md border border-border bg-bg-surface px-2.5 text-xs text-text-primary outline-none focus:border-accent" />
+            <input data-testid="pharmacy-place" value={place} onChange={(e) => setPlace(e.target.value)} placeholder="City or area" className="h-9 min-w-0 flex-1 rounded-md border border-border bg-bg-surface px-2.5 text-xs text-text-primary outline-none focus:border-accent" />
             <button className="h-9 rounded-md border border-accent px-3 text-xs font-medium text-accent">Search</button>
           </form>
           <p className="rounded-md bg-amber-500/10 px-2.5 py-1.5 text-[11px] text-amber-800">Call the pharmacy to confirm stock and home delivery. Listings come from {result?.source === "google" ? "Google Maps" : "OpenStreetMap"} and may be incomplete.</p>

@@ -2,41 +2,40 @@
 // the client (instant UI short-circuit — no network round trip before an
 // emergency banner appears). Keep the two in sync by only editing this file.
 
-export const EMERGENCY_KEYWORDS = [
-  "chest pain",
-  "heart attack",
-  "stroke",
-  "can't breathe",
-  "cant breathe",
-  "not breathing",
-  "unconscious",
-  "severe bleeding",
-  "heavy bleeding",
-  "poisoning",
-  "poison",
-  "suicide",
-  "kill myself",
-  "want to die",
-  "overdose",
-  "seizure",
-  "convulsion",
-  "choking",
-  "drowning",
-  "burn",
-  "electric shock",
-  "snake bite",
-  "accident",
-  "head injury",
-  "unconscious child",
-  "baby not breathing",
-  "severe abdominal pain",
-  // Urdu
-  "سینے میں درد",
-  "سانس نہیں آ رہی",
-  "بے ہوش",
-  "خون بہت بہہ رہا",
-  "زہر",
-  "خودکشی",
+const EMERGENCY_KEYWORDS: { phrase: string; label: string }[] = [
+  { phrase: "chest pain", label: "chest pain" },
+  { phrase: "heart attack", label: "heart attack" },
+  { phrase: "stroke", label: "stroke" },
+  { phrase: "can't breathe", label: "can't breathe" },
+  { phrase: "cant breathe", label: "can't breathe" },
+  { phrase: "not breathing", label: "not breathing" },
+  { phrase: "unconscious", label: "unconscious" },
+  { phrase: "severe bleeding", label: "severe bleeding" },
+  { phrase: "heavy bleeding", label: "heavy bleeding" },
+  { phrase: "poisoning", label: "poisoning" },
+  { phrase: "poison", label: "poison" },
+  { phrase: "suicide", label: "suicide" },
+  { phrase: "kill myself", label: "kill myself" },
+  { phrase: "want to die", label: "want to die" },
+  { phrase: "overdose", label: "overdose" },
+  { phrase: "seizure", label: "seizure" },
+  { phrase: "convulsion", label: "convulsion" },
+  { phrase: "choking", label: "choking" },
+  { phrase: "drowning", label: "drowning" },
+  { phrase: "burn", label: "burn" },
+  { phrase: "electric shock", label: "electric shock" },
+  { phrase: "snake bite", label: "snake bite" },
+  { phrase: "accident", label: "accident" },
+  { phrase: "head injury", label: "head injury" },
+  { phrase: "unconscious child", label: "unconscious child" },
+  { phrase: "baby not breathing", label: "baby not breathing" },
+  { phrase: "severe abdominal pain", label: "severe abdominal pain" },
+  { phrase: "سینے میں درد", label: "chest pain" },
+  { phrase: "سانس نہیں آ رہی", label: "can't breathe" },
+  { phrase: "بے ہوش", label: "unconscious" },
+  { phrase: "خون بہت بہہ رہا", label: "severe bleeding" },
+  { phrase: "زہر", label: "poisoning" },
+  { phrase: "خودکشی", label: "suicidal thoughts" },
 ];
 
 export interface EmergencyResult {
@@ -46,8 +45,8 @@ export interface EmergencyResult {
 
 export function detectEmergency(text: string): EmergencyResult {
   const lower = text.toLowerCase();
-  const matched = EMERGENCY_KEYWORDS.find((kw) => lower.includes(kw.toLowerCase()));
-  return { isEmergency: !!matched, matchedKeyword: matched ?? null };
+  const matched = EMERGENCY_KEYWORDS.find((kw) => lower.includes(kw.phrase.toLowerCase()));
+  return { isEmergency: !!matched, matchedKeyword: matched?.label ?? null };
 }
 
 export const EMERGENCY_HOSPITALS = [
@@ -73,9 +72,9 @@ const FIRST_AID: Record<string, string> = {
 };
 
 export function firstAidFor(matchedKeyword: string | null): string {
-  if (!matchedKeyword) return "Stay with the person, keep them calm, and follow the dispatcher's instructions when you call 1122.";
-  return FIRST_AID[matchedKeyword] || "Stay with the person, keep them calm, and follow the dispatcher's instructions when you call 1122.";
+  if (!matchedKeyword) return "Stay with the person, keep them calm, and follow the dispatcher's instructions when you call your local emergency number.";
+  return FIRST_AID[matchedKeyword] || "Stay with the person, keep them calm, and follow the dispatcher's instructions when you call your local emergency number.";
 }
 
 export const CLINICAL_DISCLAIMER =
-  "Ostrix Clinical is an AI-assisted decision support tool. It does not diagnose or prescribe. All medical decisions are made by PMDC-registered doctors. In emergencies, call 1122.";
+  "Ostrix Clinical is an AI-assisted decision support tool. It does not diagnose or prescribe. All medical decisions are made by PMDC-registered doctors. In an emergency, call the local emergency number where you are.";

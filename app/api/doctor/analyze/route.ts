@@ -41,28 +41,6 @@ const DISPLAY_NAMES: Record<string, string> = {
   emergency: "Emergency Medicine",
 };
 
-const URDU_NAMES: Record<string, string> = {
-  general_physician: "جنرل فزیشن",
-  cardiologist: "ماہر امراض قلب",
-  dermatologist: "ماہر امراض جلد",
-  orthopedic: "ماہر ہڈیوں",
-  gynecologist: "ماہر امراض نسواں",
-  pediatrician: "ماہر اطفال",
-  ent: "ماہر کان ناک گلا",
-  dentist: "ماہر دندان",
-  ophthalmologist: "ماہر امراض چشم",
-  neurologist: "ماہر اعصاب",
-  psychiatrist: "ماہر نفسیات",
-  urologist: "ماہر امراض گردہ",
-  pulmonologist: "ماہر امراض سینہ",
-  gastroenterologist: "ماہر معدہ و آنت",
-  endocrinologist: "ماہر ہارمونز",
-  oncologist: "ماہر سرطان",
-  nephrologist: "ماہر امراض گردہ",
-  rheumatologist: "ماہر جوڑوں",
-  emergency: "ایمرجنسی",
-};
-
 export async function POST(request: Request) {
   const auth = await getUserFromRequest(request);
   if (!auth) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
@@ -142,7 +120,6 @@ export async function POST(request: Request) {
     emergency: false,
     suggested_specialization: specialization,
     suggested_specialization_display: DISPLAY_NAMES[specialization] || specialization,
-    suggested_specialization_urdu: URDU_NAMES[specialization] || "",
     urgency: analysis.urgency,
     reasoning: analysis.reasoning,
     important_note: CLINICAL_DISCLAIMER,

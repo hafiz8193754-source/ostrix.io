@@ -8,6 +8,7 @@ import { PublicHeader } from "@/components/booking/PublicHeader";
 import { DoctorAvatar } from "@/components/booking/DoctorAvatar";
 import { SPECIALIZATIONS } from "@/components/doctor/registration/types";
 import { doctorName, specialtyLabel } from "@/lib/doctorDisplay";
+import { FEE_NOTE, formatPkr } from "@/lib/fees";
 import { doctorPhoto, type PublicDoctor } from "@/lib/publicDoctors";
 
 export default function DoctorsPage() {
@@ -42,7 +43,8 @@ export default function DoctorsPage() {
       <main className="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-6">
         <div>
           <h1 className="font-display text-2xl font-bold text-text-primary sm:text-3xl">Find a doctor</h1>
-          <p className="mt-1 text-base text-text-secondary">Every doctor listed is PMDC-verified by the Ostrix team.</p>
+          <p className="mt-1 text-base text-text-secondary">Every doctor listed is PMDC-registered and has been checked by the Ostrix team. Doctors are licensed in Pakistan.</p>
+          <p className="mt-2 max-w-2xl text-sm text-text-muted">{FEE_NOTE}</p>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -96,9 +98,9 @@ export default function DoctorsPage() {
                   </p>
                   <p className="text-sm text-text-secondary">{specialtyLabel(d.specialization)} · {d.city}{d.country ? `, ${d.country}` : ""}</p>
                   <p className="text-sm text-text-muted">PMDC {d.pmdc_number}</p>
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                  <div className="mt-2 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <span className="text-sm font-semibold text-text-primary">
-                      {d.consultation_fee_pkr > 0 ? `PKR ${d.consultation_fee_pkr.toLocaleString()}` : "Fee not listed"}
+                      {d.consultation_fee_pkr > 0 ? formatPkr(d.consultation_fee_pkr) : "Fee not listed"}
                     </span>
                     <span className="inline-flex min-h-[40px] items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-fg">View times</span>
                   </div>

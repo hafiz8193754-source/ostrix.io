@@ -17,7 +17,7 @@ interface StepDeclarationsProps {
 const DECLARATIONS: { key: keyof RegistrationAnswers; text: ReactNode }[] = [
   {
     key: "declaration_pmdc_valid",
-    text: "I confirm I am currently registered with PMDC and my registration is valid and not suspended.",
+    text: "I confirm I am currently registered to practise and my registration is valid and not suspended.",
   },
   {
     key: "declaration_ai_responsibility",

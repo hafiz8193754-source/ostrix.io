@@ -867,14 +867,14 @@ export async function sweepExpiredPmdc(): Promise<number> {
   await admin.from("doctors").update({ registration_status: "suspended", pmdc_verified: false, is_active: false }).in("id", ids);
 
   for (const row of rows) {
-    await logDoctorVerification(admin, row.id, row.registration_status, "suspended", null, "Automatic suspension: PMDC registration expired");
+    await logDoctorVerification(admin, row.id, row.registration_status, "suspended", null, "Automatic suspension: medical registration expired");
     if (row.user_id) {
       await createNotification(
         admin,
         row.user_id,
         "pmdc_expired",
-        "Your PMDC registration has expired",
-        "Your account has been automatically suspended. Renew your PMDC registration and upload the updated certificate to restore access.",
+        "Your medical registration has expired",
+        "Your account has been automatically suspended. Renew your registration and upload the updated certificate to restore access.",
         "/doctor/dashboard"
       );
     }
@@ -904,7 +904,7 @@ export async function warnExpiringPmdc(): Promise<number> {
         admin,
         row.user_id,
         "pmdc_expiring_soon",
-        "Your PMDC registration is expiring soon",
+        "Your medical registration is expiring soon",
         `Your registration expires on ${row.pmdc_expiry_date}. Please renew and upload your updated certificate to avoid suspension.`,
         "/doctor/dashboard"
       );
@@ -1013,7 +1013,7 @@ export async function approveDoctor(doctorId: string, adminUserId: string): Prom
   if (error) return null;
   await logDoctorVerification(admin, doctorId, doctor.registration_status, "verified", adminUserId);
   if (doctor.user_id) {
-    await createNotification(admin, doctor.user_id, "verification_approved", "You're verified!", "Your PMDC registration is confirmed — you can now accept patients and sign prescriptions.", "/doctor/dashboard");
+    await createNotification(admin, doctor.user_id, "verification_approved", "You're verified!", "Your registration is confirmed — you can now accept patients and sign prescriptions.", "/doctor/dashboard");
   }
   return data as Doctor;
 }

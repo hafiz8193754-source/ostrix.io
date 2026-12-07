@@ -30,6 +30,7 @@ type Step = "intro" | "analyzing" | "emergency" | "specialist" | "booked";
 interface DoctorHealthAssistantProps {
   api: (path: string, body: unknown) => Promise<unknown>;
   accessToken: string;
+  firstName?: string;
   sessionId?: string | null;
   // Fired so the parent (studio page) can persist this live-only component's
   // interaction into the same sessions/messages tables Builder/Farm already
@@ -39,7 +40,7 @@ interface DoctorHealthAssistantProps {
   onResult?: (message: ChatMessage) => void;
 }
 
-export function DoctorHealthAssistant({ api, accessToken, sessionId, onSymptomsSubmitted, onResult }: DoctorHealthAssistantProps) {
+export function DoctorHealthAssistant({ api, accessToken, firstName, sessionId, onSymptomsSubmitted, onResult }: DoctorHealthAssistantProps) {
   const [step, setStep] = useState<Step>("intro");
   const [symptoms, setSymptoms] = useState("");
   const [intake, setIntake] = useState<IntakeSummary | null>(null);
@@ -87,7 +88,7 @@ export function DoctorHealthAssistant({ api, accessToken, sessionId, onSymptomsS
 
   return (
     <div className="flex flex-col gap-5 pb-6">
-      {step === "intro" && <PatientIntakeFlow accessToken={accessToken} onComplete={runAnalysis} />}
+      {step === "intro" && <PatientIntakeFlow accessToken={accessToken} firstName={firstName} onComplete={runAnalysis} />}
 
       {step === "analyzing" && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-2 self-start rounded-xl border border-border bg-bg-surface px-4 py-3 text-sm text-text-secondary">
@@ -130,7 +131,7 @@ export function DoctorHealthAssistant({ api, accessToken, sessionId, onSymptomsS
         </motion.div>
       )}
 
-      <p className="max-w-[560px] text-[11px] text-text-muted">{CLINICAL_DISCLAIMER}</p>
+      {step !== "intro" && <p className="max-w-[560px] text-[11px] leading-relaxed text-text-secondary">{CLINICAL_DISCLAIMER}</p>}
     </div>
   );
 }

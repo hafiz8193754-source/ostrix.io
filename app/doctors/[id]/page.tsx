@@ -44,11 +44,11 @@ export default async function DoctorProfilePage({ params }: { params: { id: stri
             <div className="min-w-0">
               <h1 className="break-words font-display text-2xl font-bold text-text-primary">{doctorName(doctor.full_name)}</h1>
               <p className="text-base text-text-secondary">{specialtyLabel(doctor.specialization)}</p>
-              <p className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-accent"><BadgeCheck className="h-4 w-4" /> PMDC verified</p>
+              <p className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-accent"><BadgeCheck className="h-4 w-4" /> Licensed</p>
             </div>
           </div>
           <dl className="grid grid-cols-2 gap-3 rounded-2xl border border-border bg-bg-surface p-4 text-sm">
-            <div><dt className="text-text-muted">PMDC number</dt><dd className="font-semibold text-text-primary">{doctor.pmdc_number}</dd></div>
+            <div><dt className="text-text-muted">Registration number</dt><dd className="font-semibold text-text-primary">{doctor.pmdc_number}</dd></div>
             <div className="col-span-2"><dt className="text-text-muted">Consultation fee</dt><dd className="font-semibold text-text-primary">{doctor.consultation_fee_pkr > 0 ? `${formatPkr(doctor.consultation_fee_pkr)} by bank transfer` : "Not listed"}</dd></div>
             <div><dt className="text-text-muted">Experience</dt><dd className="font-semibold text-text-primary">{doctor.experience_years} years</dd></div>
             <div><dt className="text-text-muted">City</dt><dd className="font-semibold text-text-primary">{doctor.city}</dd></div>

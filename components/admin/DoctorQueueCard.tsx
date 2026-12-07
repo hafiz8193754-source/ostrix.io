@@ -35,8 +35,8 @@ export function DoctorQueueCard({ doctor, selected, onSelect }: DoctorQueueCardP
         <p className="truncate text-xs capitalize text-text-secondary">{doctor.specialization.replace(/_/g, " ")}</p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="inline-flex items-center gap-0.5 rounded-md bg-bg-elevated py-0.5 pl-2 pr-0.5 font-mono text-[11px] font-semibold text-text-primary">
-            PMDC {doctor.pmdc_number}
-            <CopyButton value={doctor.pmdc_number} label="PMDC number" />
+            Reg. {doctor.pmdc_number}
+            <CopyButton value={doctor.pmdc_number} label="Registration number" />
           </span>
           {doctor.city && (
             <span className="inline-flex items-center gap-1 text-[11px] text-text-muted">

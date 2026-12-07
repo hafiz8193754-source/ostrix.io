@@ -44,18 +44,18 @@ export function StepCredentials({ values, onChange, onNext, onBack }: StepProps)
 
       <div className="grid grid-cols-2 gap-4">
         <label className={fieldClass}>
-          {pakistan ? "PMDC registration number" : "Medical license number"}
+          Medical registration number
           <input
             value={values.pmdc_number}
             onChange={(e) => onChange({ pmdc_number: e.target.value })}
             placeholder={pakistan ? "As printed on your certificate" : "License number"}
             className={inputClass}
           />
-          <span className="text-[11px] text-text-muted">{pakistan ? "As printed on your PMDC certificate." : "As printed on your medical registration."}</span>
+          <span className="text-[11px] text-text-muted">As printed on your medical registration.</span>
           {touched && !pmdcValid && <span className="text-xs text-red-500">{licenseMessage}</span>}
         </label>
         <label className={fieldClass}>
-          {pakistan ? "PMDC registration type" : "Registration type"}
+          Registration type
           <select
             value={values.pmdc_registration_type}
             onChange={(e) => onChange({ pmdc_registration_type: e.target.value as StepProps["values"]["pmdc_registration_type"] })}
@@ -71,7 +71,7 @@ export function StepCredentials({ values, onChange, onNext, onBack }: StepProps)
       </div>
 
       <label className={fieldClass}>
-        {pakistan ? "PMDC expiry date" : "License expiry date"}
+        Registration expiry date
         <input
           type="date"
           value={values.pmdc_expiry_date}

@@ -127,7 +127,7 @@ export function licenseError(countryValue: string, raw: string): string | null {
   if (!normalizeCountry(countryValue)) return "Choose a country first.";
   const value = raw.trim();
   if (isPakistan(countryValue)) {
-    return PMDC_RE.test(value) ? null : "PMDC number should look like 12345-P or 123456.";
+    return PMDC_RE.test(value) ? null : "Registration number should look like 12345-P or 123456.";
   }
   return LICENSE_RE.test(value) ? null : "Enter the license number from your medical registration (3–40 letters or numbers).";
 }

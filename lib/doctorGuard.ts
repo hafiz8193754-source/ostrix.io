@@ -24,7 +24,7 @@ export async function requireVerifiedDoctor(request: Request): Promise<DoctorGua
     return {
       ok: false,
       status: 403,
-      error: "Your PMDC registration is pending verification. Clinical features unlock once verified.",
+      error: "Your registration is pending verification. Clinical features unlock once verified.",
     };
   }
 

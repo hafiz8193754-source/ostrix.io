@@ -13,7 +13,7 @@ type DocKey = "pmdc_certificate_url" | "degree_certificate_url" | "cnic_front_ur
 function documentsFor(country: string): { key: DocKey; label: string; required: boolean }[] {
   const pakistan = isPakistan(country);
   return [
-    { key: "pmdc_certificate_url", label: pakistan ? "PMDC certificate" : "Medical license certificate", required: true },
+    { key: "pmdc_certificate_url", label: "Medical registration certificate", required: true },
     { key: "degree_certificate_url", label: "Degree certificate", required: true },
     { key: "cnic_front_url", label: pakistan ? "CNIC front" : "National ID (optional)", required: pakistan },
     { key: "profile_photo_url", label: "Profile photo (optional)", required: false },
@@ -79,7 +79,7 @@ export function StepDocuments({ values, onChange, onNext, onBack }: StepProps) {
 
   function handleNext() {
     if (canContinue) onNext();
-    else setError("Upload your PMDC certificate, degree certificate, and CNIC to continue.");
+    else setError("Upload your registration certificate, degree certificate, and ID to continue.");
   }
 
   return (

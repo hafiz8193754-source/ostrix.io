@@ -48,7 +48,7 @@ export async function POST(request: Request) {
 
   if (await isPmdcNumberTaken(db, registration.pmdc_number)) {
     return NextResponse.json(
-      { error: "This PMDC number is already registered. Contact support if this is an error." },
+      { error: "This registration number is already registered. Contact support if this is an error." },
       { status: 409 }
     );
   }
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
       user.id,
       "registration_submitted",
       "Registration submitted",
-      "Our team will verify your PMDC registration within 24-48 hours. You'll be notified once verified. Until then you can complete your profile but cannot accept patients or sign prescriptions.",
+      "Our team will verify your registration within 24-48 hours. You'll be notified once verified. Until then you can complete your profile but cannot accept patients or sign prescriptions.",
       "/doctor/dashboard"
     );
   } catch {
@@ -74,6 +74,6 @@ export async function POST(request: Request) {
     doctor_id: doctor.id,
     registration_status: doctor.registration_status,
     message:
-      "Registration submitted. Our team will verify your PMDC registration within 24-48 hours. You'll be notified once verified. Until then you can complete your profile but cannot accept patients or sign prescriptions.",
+      "Registration submitted. Our team will verify your registration within 24-48 hours. You'll be notified once verified. Until then you can complete your profile but cannot accept patients or sign prescriptions.",
   });
 }

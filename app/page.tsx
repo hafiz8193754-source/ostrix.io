@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight, BadgeCheck, Check, FileSignature, Lock, MapPin, MessageSquareText, Mic, PhoneCall,
-  ShieldCheck, Siren, Sparkles, Stethoscope, UserRoundCheck, Video,
+  ArrowRight, BadgeCheck, Check, FileSignature, Lock, MessageSquareText, PhoneCall,
+  ShieldCheck, Siren, UserRoundCheck, Video,
 } from "lucide-react";
 
 import { BRAND } from "@/lib/brand";
@@ -62,60 +63,32 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-function HeroMock() {
-  return (
-    <div aria-hidden className="relative mx-auto h-[440px] w-full max-w-[460px] sm:h-[480px]">
-      {/* Symptom card */}
-      <div className="home-reveal home-delay-1 absolute left-0 top-0 w-[78%] rounded-2xl border border-border bg-bg-surface p-4 shadow-lift">
-        <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-soft"><Stethoscope className="h-3.5 w-3.5 text-accent" /></span>
-          Symptom check
-        </div>
-        <p className="mt-3 rounded-xl bg-bg-elevated px-3 py-2.5 text-sm text-text-primary">“Bukhar aur gale mein dard, 3 din se.”</p>
-        <div className="mt-2.5 flex items-center gap-2 rounded-xl border border-accent/30 bg-accent-soft px-3 py-2 text-xs text-text-primary">
-          <Sparkles className="h-3.5 w-3.5 shrink-0 text-accent" /> Suggested specialist: <b className="font-semibold">General Physician</b>
-        </div>
-      </div>
-
-      {/* Call card */}
-      <div className="home-reveal home-delay-2 absolute right-0 top-[34%] w-[66%] overflow-hidden rounded-2xl border border-border bg-[#0B2A27] shadow-lift">
-        <div className="relative h-32 bg-[radial-gradient(circle_at_30%_40%,#14b8a6_0%,transparent_55%),radial-gradient(circle_at_80%_70%,#f59e0b55_0%,transparent_50%)]">
-          <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/30 px-2 py-0.5 text-[10px] font-medium text-white">
-            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-red-400" /> In-app video visit
-          </span>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/15 ring-4 ring-white/10"><Video className="h-6 w-6 text-white" /></span>
-          </div>
-        </div>
-        <div className="flex items-center justify-center gap-2 bg-[#0B2A27] p-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10"><Mic className="h-3.5 w-3.5 text-white" /></span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10"><Video className="h-3.5 w-3.5 text-white" /></span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500"><PhoneCall className="h-3.5 w-3.5 rotate-[135deg] text-white" /></span>
-        </div>
-      </div>
-
-      {/* Prescription card */}
-      <div className="home-reveal home-delay-3 absolute bottom-0 left-[6%] w-[72%] rounded-2xl border border-border bg-bg-surface p-4 shadow-lift">
-        <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2 text-xs font-semibold text-text-secondary"><FileSignature className="h-4 w-4 text-accent" /> Prescription</span>
-          <span className="flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold text-accent"><BadgeCheck className="h-3 w-3" /> Signed</span>
-        </div>
-        <div className="mt-3 space-y-1.5">
-          <div className="h-2 w-4/5 rounded-full bg-bg-overlay" />
-          <div className="h-2 w-3/5 rounded-full bg-bg-overlay" />
-          <div className="h-2 w-2/3 rounded-full bg-bg-overlay" />
-        </div>
-        <div className="mt-3 flex items-center justify-between border-t border-border-subtle pt-2.5 text-[10px] text-text-muted">
-          <span className="font-mono">Verify code</span>
-          <span className="flex items-center gap-1 text-warm-strong"><MapPin className="h-3 w-3" /> Nearby pharmacies</span>
-        </div>
-      </div>
-      <div className="home-float absolute -right-2 top-2 hidden rounded-full border border-border bg-bg-surface px-3 py-1.5 text-[11px] font-medium shadow-card sm:flex sm:items-center sm:gap-1.5">
-        <ShieldCheck className="h-3.5 w-3.5 text-accent" /> Reviewed by your doctor
-      </div>
-    </div>
-  );
-}
+const SCENES = [
+  {
+    src: "/images/stock/laptop-home.webp",
+    width: 1600,
+    height: 1100,
+    alt: "Hands typing on a laptop at a bright table.",
+    title: "From home",
+    body: "Join a visit on the phone or laptop you already use, wherever you are.",
+  },
+  {
+    src: "/images/stock/family-care.webp",
+    width: 1800,
+    height: 1200,
+    alt: "An older woman and her adult daughter smiling together outdoors.",
+    title: "Family care",
+    body: "Book for yourself, a parent, or someone you look after.",
+  },
+  {
+    src: "/images/stock/medicine.webp",
+    width: 1400,
+    height: 1000,
+    alt: "A weekly pill organizer filled with tablets and capsules.",
+    title: "A prescription you can check",
+    body: "Your doctor signs it. A pharmacy can confirm the code before dispensing.",
+  },
+];
 
 export default function Landing() {
   const [f0, f1, f2, f3] = FEATURES;
@@ -170,7 +143,18 @@ export default function Landing() {
               <p className="mt-3 max-w-xl text-xs leading-relaxed text-text-muted">{LICENSING_NOTE}</p>
               <QuickActions />
             </div>
-            <HeroMock />
+            <figure className="relative mx-auto w-full max-w-[520px]">
+              <Image
+                src="/images/stock/hero-consult.webp"
+                alt="A clinician on a laptop video call with a patient who is at home, in a bright room."
+                width={1800}
+                height={1350}
+                priority
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift"
+              />
+              <figcaption className="mt-3 text-xs text-text-muted">A video visit, from home. People in photographs are not Ostrix doctors or patients.</figcaption>
+            </figure>
           </div>
         </section>
 
@@ -181,6 +165,16 @@ export default function Landing() {
               <Eyebrow>How it works</Eyebrow>
               <h2 id="hiw-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">From symptoms to a signed prescription</h2>
               <p className="mt-4 max-w-md text-text-secondary">Four simple steps. AI helps organise things; your doctor makes every medical decision.</p>
+              <figure className="mt-8 overflow-hidden rounded-2xl border border-border">
+                <Image
+                  src="/images/stock/doctor-video.webp"
+                  alt="A clinician at a desk on a laptop video call with a patient."
+                  width={1600}
+                  height={1060}
+                  sizes="(min-width: 1024px) 320px, 100vw"
+                  className="aspect-[3/2] w-full object-cover"
+                />
+              </figure>
               <Button asChild className="mt-7"><Link href="/triage">Start now <ArrowRight className="h-4 w-4" aria-hidden /></Link></Button>
             </div>
             <ol className="relative space-y-5 before:absolute before:bottom-8 before:left-[23px] before:top-8 before:w-px before:bg-gradient-to-b before:from-accent before:via-accent/40 before:to-warm sm:space-y-6">
@@ -200,6 +194,24 @@ export default function Landing() {
           </div>
         </section>
 
+        <section id="care" aria-labelledby="care-title" className="scroll-mt-20 px-5 py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl">
+            <Eyebrow>Everyday care</Eyebrow>
+            <h2 id="care-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">The kind of visit people actually need</h2>
+            <ul className="mt-12 grid gap-5 md:grid-cols-3">
+              {SCENES.map((scene) => (
+                <li key={scene.title} className="home-card overflow-hidden rounded-3xl border border-border bg-bg-surface shadow-card">
+                  <Image src={scene.src} alt={scene.alt} width={scene.width} height={scene.height} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[4/3] w-full object-cover" />
+                  <div className="p-6">
+                    <h3 className="font-display text-xl font-bold">{scene.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-text-secondary">{scene.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* Features — bento */}
         <section id="features" aria-labelledby="features-title" className="scroll-mt-20 px-5 py-20 sm:py-28">
           <div className="mx-auto max-w-6xl">
@@ -208,11 +220,22 @@ export default function Landing() {
               <h2 id="features-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Care you can actually trust</h2>
             </div>
             <ul className="mt-12 grid gap-5 md:grid-cols-3 md:grid-rows-2">
-              <li className="home-card relative overflow-hidden rounded-3xl bg-accent p-7 text-accent-fg shadow-lift md:col-span-2 md:row-span-1">
-                <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
-                <f0.icon className="h-8 w-8" aria-hidden />
-                <h3 className="font-display mt-6 text-2xl font-bold">{f0.title}</h3>
-                <p className="mt-2 max-w-md text-[15px] leading-relaxed opacity-90">{f0.body}</p>
+              <li className="home-card relative overflow-hidden rounded-3xl bg-accent text-accent-fg shadow-lift md:col-span-2 md:row-span-1">
+                <div className="grid h-full md:grid-cols-[1.1fr_0.9fr]">
+                  <div className="p-7">
+                    <f0.icon className="h-8 w-8" aria-hidden />
+                    <h3 className="font-display mt-6 text-2xl font-bold">{f0.title}</h3>
+                    <p className="mt-2 max-w-md text-[15px] leading-relaxed opacity-90">{f0.body}</p>
+                  </div>
+                  <Image
+                    src="/images/stock/stethoscope.webp"
+                    alt="Close-up of a stethoscope on teal medical scrubs."
+                    width={1400}
+                    height={1000}
+                    sizes="(min-width: 768px) 28vw, 100vw"
+                    className="h-full min-h-[200px] w-full object-cover"
+                  />
+                </div>
               </li>
               <li className="home-card rounded-3xl border border-border bg-bg-surface p-7 shadow-card md:row-span-2">
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-warm-soft"><f1.icon className="h-6 w-6 text-warm-strong" aria-hidden /></span>

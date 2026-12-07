@@ -12,8 +12,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 // Self-hosted Latin subsets so production builds do not download Google Fonts.
 const display = localFont({
-  src: "./fonts/BricolageGrotesque-latin.woff2",
-  weight: "500 800",
+  src: "./fonts/Inter-latin.woff2",
+  weight: "100 900",
   variable: "--font-display",
   display: "swap",
 });

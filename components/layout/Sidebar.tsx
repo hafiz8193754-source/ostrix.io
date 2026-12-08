@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Plus, MoreVertical, Pencil, Trash2, Check, X, Stethoscope, Settings as SettingsIcon, ShieldCheck } from "lucide-react";
 
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -149,12 +148,11 @@ export function Sidebar({
       )}
     >
       <div className="flex w-[260px] flex-col gap-3 p-3">
-        <div className="flex items-center justify-between gap-2 px-1">
-          <OstrixLogo size="sm" />
+        <div className="flex justify-end md:hidden">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-text-secondary hover:bg-bg-elevated hover:text-text-primary md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-text-secondary hover:bg-bg-elevated hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             aria-label="Close chat history"
           >
             <X className="h-5 w-5" />

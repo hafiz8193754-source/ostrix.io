@@ -122,7 +122,7 @@ export const doctorRegisterSchema = z.object({
   // every other country sends its own medical license number.
   pmdc_number: z.string().trim().min(1, "Enter your registration number.").max(40),
   pmdc_registration_type: z.enum(["provisional", "full", "specialist"]),
-  pmdc_expiry_date: z.string().trim().min(1, "Pick the PMDC expiry date."),
+  pmdc_expiry_date: z.string().trim().min(1, "Pick the registration expiry date."),
   specialization: z.string().trim().min(1, "Pick a specialization."),
   sub_specialization: z.string().trim().max(120).optional().or(z.literal("")),
   qualifications: z.string().trim().min(1, "Qualifications are required."),

@@ -66,7 +66,7 @@ export default function VerifyPage() {
           <dl className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1.5 rounded-xl border border-border bg-bg-surface p-4 text-sm">
             <dt className="text-text-muted">Signed by</dt><dd className="text-text-primary">{doctorName}</dd>
             <dt className="text-text-muted">Specialty</dt><dd className="text-text-primary">{r.doctor?.specialty || "—"}</dd>
-            <dt className="text-text-muted">PMDC no.</dt><dd className="text-text-primary">{r.doctor?.pmdc_number || "not on file"}</dd>
+            <dt className="text-text-muted">Registration no.</dt><dd className="text-text-primary">{r.doctor?.pmdc_number || "not on file"}</dd>
             <dt className="text-text-muted">Signed on</dt><dd className="text-text-primary">{r.signed_at ? new Date(r.signed_at).toLocaleString("en-PK", { timeZone: "Asia/Karachi", dateStyle: "medium", timeStyle: "short" }) + " (PKT)" : "—"}</dd>
             <dt className="text-text-muted">Version</dt><dd className="text-text-primary">{r.version}</dd>
             <dt className="text-text-muted">SHA-256</dt><dd className="break-all font-mono text-[11px] text-text-secondary">{r.content_hash}</dd>

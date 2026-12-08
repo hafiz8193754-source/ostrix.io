@@ -25,7 +25,7 @@ export function VoiceRecordButton({ accessToken, onTranscribed }: VoiceRecordBut
         onPointerLeave={() => isRecording && stopRecording()}
         disabled={isTranscribing}
         className={cn(
-          "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors disabled:opacity-50",
+          "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50",
           isRecording
             ? "animate-pulse border-red-500 bg-red-500/10 text-red-500"
             : "border-border bg-bg-elevated text-text-secondary hover:text-text-primary"

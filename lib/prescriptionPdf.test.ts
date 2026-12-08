@@ -37,7 +37,7 @@ async function pdfText(): Promise<string> {
 describe("prescription PDF (clean clinic layout)", () => {
   it("keeps clinical content, signature and compact verification", async () => {
     const t = await pdfText();
-    for (const s of ["Dr. Test", "PMDC", "Pat", "Dyspepsia", "Omeprazole 20 mg", "Avoid oily food", "2 weeks", "Digitally signed", "ABCDE-12345"]) expect(t).toContain(s);
+    for (const s of ["Dr. Test", "Reg. No.", "Pat", "Dyspepsia", "Omeprazole 20 mg", "Avoid oily food", "2 weeks", "Digitally signed", "ABCDE-12345"]) expect(t).toContain(s);
   });
 
   it("has no disclaimers, AI notes, 1122/ER block or raw hashes", async () => {

@@ -87,7 +87,7 @@ export function DoctorVerificationPanel({ session, onUnauthorized, onCountsChang
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="font-display text-lg font-bold text-text-primary">Doctor verification</h2>
-          <p className="mt-0.5 text-sm text-text-secondary">Verify PMDC registrations by hand — nothing here is automated.</p>
+          <p className="mt-0.5 text-sm text-text-secondary">Verify registrations by hand — nothing here is automated.</p>
         </div>
       </div>
 
@@ -124,8 +124,8 @@ export function DoctorVerificationPanel({ session, onUnauthorized, onCountsChang
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-bg-elevated py-1 pl-2.5 pr-1 font-mono text-xs font-semibold text-text-primary">
-                    PMDC {selected.pmdc_number}
-                    <CopyButton value={selected.pmdc_number} label="PMDC number" />
+                    Reg. {selected.pmdc_number}
+                    <CopyButton value={selected.pmdc_number} label="Registration number" />
                   </span>
                   <StatusBadge status={selected.registration_status} />
                 </div>

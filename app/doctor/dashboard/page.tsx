@@ -78,7 +78,7 @@ function ExpiryWarningBanner({ doctor }: { doctor: Doctor }) {
   return (
     <div className="flex items-center gap-2 rounded-xl border border-yellow-500/30 bg-yellow-500/5 px-4 py-3 text-sm text-yellow-700">
       <AlertTriangle className="h-4 w-4 shrink-0" />
-      Your PMDC registration expires on {doctor.pmdc_expiry_date}. Please renew and upload your updated certificate to avoid
+      Your medical registration expires on {doctor.pmdc_expiry_date}. Please renew and upload your updated certificate to avoid
       suspension.
     </div>
   );
@@ -180,7 +180,7 @@ export default function DoctorDashboard() {
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-bg-base px-6 text-center">
         <Stethoscope className="h-10 w-10 text-text-muted" />
         <h1 className="font-display text-xl font-bold text-text-primary">You're not registered as a doctor yet</h1>
-        <p className="max-w-md text-sm text-text-secondary">Register your PMDC number to receive patient bookings and manage prescriptions.</p>
+        <p className="max-w-md text-sm text-text-secondary">Register your medical registration number to receive patient bookings and manage prescriptions.</p>
         <button onClick={() => router.push("/doctor/register")} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg">
           Register now
         </button>
@@ -199,7 +199,7 @@ export default function DoctorDashboard() {
         <div className="text-right">
           <p className="text-sm font-medium text-text-primary">Dr. {doctor.full_name.replace(/^\s*dr\.?\s+/i, "")}</p>
           <p className="text-xs text-text-muted">
-            {doctor.specialization.replace(/_/g, " ")} · PMDC #{doctor.pmdc_number}
+            {doctor.specialization.replace(/_/g, " ")} · Reg. #{doctor.pmdc_number}
           </p>
         </div>
       </div>

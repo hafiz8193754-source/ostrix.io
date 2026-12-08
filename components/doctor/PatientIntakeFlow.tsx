@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUp, Brain, Utensils, Sparkles, Bone, Baby, Flower2, Eye, Smile, HeartPulse, type LucideIcon } from "lucide-react";
+import { ArrowUp, Brain, Utensils, Sparkles, Bone, Baby, Flower2, Eye, Smile, HeartPulse, Lock, type LucideIcon } from "lucide-react";
 
 import { OstrixLogo } from "@/components/brand/OstrixLogo";
 import { VoiceRecordButton } from "@/components/shared/VoiceRecordButton";
+import { CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
 import { cn } from "@/lib/utils";
 
 export interface IntakeSummary {
@@ -81,7 +82,7 @@ function StepShell({ children, stepKey }: { children: React.ReactNode; stepKey: 
     <motion.div
       key={stepKey}
       ref={ref}
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 1, y: 0 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
       className="flex w-full max-w-[600px] flex-col gap-3"
@@ -94,6 +95,12 @@ function StepShell({ children, stepKey }: { children: React.ReactNode; stepKey: 
 // Text answer row: input, mic and Send live inside one rounded field so the
 // Send button never gets pushed to the screen edge. 44px tap targets, and the
 // row respects the iOS safe area at the bottom.
+function timeGreeting(firstName?: string) {
+  const hour = new Date().getHours();
+  const part = hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening";
+  return firstName ? `Good ${part}, ${firstName}` : `Good ${part}`;
+}
+
 function Composer({
   value,
   onChange,
@@ -120,24 +127,30 @@ function Composer({
         e.preventDefault();
         if (!disabled) onSubmit();
       }}
-      className="flex w-full items-center gap-1.5 rounded-2xl border border-border bg-bg-elevated p-1.5 pl-4 focus-within:border-accent"
+      className="flex w-full items-center gap-1.5 rounded-2xl border border-border bg-bg-elevated p-1.5 pl-4 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent"
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
+      <label htmlFor="symptom-input" className="sr-only">
+        Describe your problem
+      </label>
       <input
+        id="symptom-input"
         autoFocus
         value={value}
         onChange={(e) => onChange(e.target.value)}
         inputMode={inputMode}
         placeholder={placeholder}
-        aria-label={placeholder}
         className="h-11 min-w-0 flex-1 bg-transparent text-[15px] text-text-primary outline-none placeholder:text-text-muted"
       />
       {voice && <VoiceRecordButton accessToken={accessToken} onTranscribed={(t) => onChange(value ? `${value} ${t}` : t)} />}
       <button
         type="submit"
         disabled={disabled}
-        aria-label="Send"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-fg transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+        aria-label={disabled ? "Send, enter a problem first" : "Send"}
+        className={cn(
+          "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
+          disabled ? "cursor-not-allowed bg-accent-soft text-accent" : "bg-accent text-white hover:bg-accent-hover"
+        )}
       >
         <ArrowUp className="h-5 w-5" aria-hidden />
       </button>
@@ -145,13 +158,17 @@ function Composer({
   );
 }
 
-const choiceClass =
-  "min-h-[44px] flex-1 rounded-xl border border-border bg-bg-surface px-4 py-2.5 text-sm font-medium text-text-primary transition-colors hover:border-accent hover:bg-accent-glow";
-
 interface PatientIntakeFlowProps {
   accessToken: string;
+  firstName?: string;
   onComplete: (summaryText: string, structured: IntakeSummary) => void;
 }
+
+const HOW_IT_WORKS = [
+  { step: "1", title: "Describe your symptoms" },
+  { step: "2", title: "Get matched to the right doctor" },
+  { step: "3", title: "Consult by video or chat" },
+];
 
 const INITIAL: IntakeSummary = {
   whatsWrong: "",
@@ -168,7 +185,7 @@ const INITIAL: IntakeSummary = {
 // One message, then straight to a doctor. No follow-up / history questions:
 // the patient types (or picks) their problem and is routed immediately. The
 // doctor takes history during the consultation.
-export function PatientIntakeFlow({ accessToken, onComplete }: PatientIntakeFlowProps) {
+export function PatientIntakeFlow({ accessToken, firstName, onComplete }: PatientIntakeFlowProps) {
   const [draft, setDraft] = useState("");
 
   function finish(text: string) {
@@ -179,22 +196,46 @@ export function PatientIntakeFlow({ accessToken, onComplete }: PatientIntakeFlow
   }
 
   return (
-    <div className="flex w-full flex-col gap-4 pb-4">
+    <div className="flex w-full flex-col gap-4 pb-28">
       <StepShell stepKey={1}>
+        <div>
+          <p className="font-display text-2xl font-bold text-text-primary">{timeGreeting(firstName)}</p>
+          <p className="mt-1 text-sm text-text-secondary">How are you feeling today?</p>
+        </div>
         <Bubble>Tell us your problem in one line. We&apos;ll connect you to the right doctor right away.</Bubble>
         <Composer value={draft} onChange={setDraft} onSubmit={() => finish(draft)} placeholder="e.g. stomach pain, a skin rash, or a fever and cough" accessToken={accessToken} />
-        <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
-          {CATEGORIES.map((c) => (
+        <p className="flex items-center gap-2 text-xs text-text-secondary">
+          <Lock className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
+          Private &amp; secure · Licensed doctors · Fast replies
+        </p>
+        <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {CATEGORIES.map((c, index) => (
             <button
               key={c.label}
               type="button"
               onClick={() => finish(c.whatsWrong)}
-              className="flex min-h-[44px] items-center gap-2.5 rounded-xl border border-border bg-bg-surface px-3 py-2.5 text-left text-sm text-text-primary transition-colors hover:border-accent hover:bg-accent-glow"
+              aria-label={`Describe ${c.label}`}
+              className={cn(
+                "flex min-h-[72px] items-center gap-3 rounded-xl border border-border bg-bg-surface px-3 py-3 text-left text-sm font-medium text-text-primary transition motion-safe:hover:-translate-y-0.5 hover:border-accent hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 motion-reduce:transform-none",
+                index === CATEGORIES.length - 1 && "sm:col-span-2 lg:col-span-1"
+              )}
             >
-              <c.icon className="h-4 w-4 shrink-0 text-accent" aria-hidden /> {c.label}
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+                <c.icon className="h-4 w-4" aria-hidden />
+              </span>
+              {c.label}
             </button>
           ))}
         </div>
+        <p className="max-w-[560px] text-[11px] leading-relaxed text-text-secondary">{CLINICAL_DISCLAIMER}</p>
+        <ol className="grid gap-2 sm:grid-cols-3">
+          {HOW_IT_WORKS.map((item) => (
+            <li key={item.step} className="rounded-xl border border-border bg-bg-surface px-3 py-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-accent">Step {item.step}</p>
+              <p className="mt-1 text-sm font-medium text-text-primary">{item.title}</p>
+            </li>
+          ))}
+        </ol>
       </StepShell>
     </div>
   );

@@ -61,7 +61,7 @@ describe("country-specific phone and license", () => {
 
   it("requires a PMDC number only in Pakistan", () => {
     expect(licenseError("Pakistan", "12345-P")).toBeNull();
-    expect(licenseError("PK", "ABC-99")).toMatch(/PMDC/);
+    expect(licenseError("PK", "ABC-99")).toMatch(/Registration number/);
     expect(licenseError("United Kingdom", "GMC-1234567")).toBeNull();
     expect(cnicError("Pakistan", "12345-1234567-1")).toBeNull();
     expect(cnicError("Pakistan", "")).toMatch(/CNIC/);

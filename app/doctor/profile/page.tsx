@@ -104,7 +104,7 @@ export default function DoctorProfileEditPage() {
           <>
             {doctor.registration_status !== "verified" && (
               <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-text-primary">
-                Your profile is hidden from patients until an admin approves your PMDC verification.
+                Your profile is hidden from patients until an admin approves your registration.
               </p>
             )}
             {doctor.registration_status === "verified" && (
@@ -115,7 +115,7 @@ export default function DoctorProfileEditPage() {
                 <DoctorAvatar name={doctor.full_name} url={doctorPhoto({ avatar_url: form.avatar_url || null, profile_photo_url: null })} className="h-20 w-20 text-2xl" />
                 <div className="min-w-0">
                   <p className="break-words text-lg font-semibold text-text-primary">{doctorName(doctor.full_name)}</p>
-                  <p className="text-sm text-text-muted">PMDC {doctor.pmdc_number}</p>
+                  <p className="text-sm text-text-muted">Reg. {doctor.pmdc_number}</p>
                   <label className="mt-2 inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border border-border px-4 text-sm font-medium text-text-primary">
                     {uploading ? "Uploading…" : "Upload photo"}
                     <input type="file" accept="image/*" className="sr-only" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />

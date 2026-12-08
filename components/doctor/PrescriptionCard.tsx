@@ -82,7 +82,7 @@ export function PrescriptionCard({ prescription, doctor, patient, accessToken, p
         <div className="min-w-0">
           <p className="text-lg font-bold leading-tight sm:text-xl">{drName(name)}</p>
           <p className="mt-1 text-xs text-neutral-600 sm:text-sm">{specialty}{doctor.qualifications ? ` · ${doctor.qualifications}` : ""}</p>
-          {pmdc && <p className="text-xs text-neutral-600 sm:text-sm">PMDC Reg. No. {pmdc}</p>}
+          {pmdc && <p className="text-xs text-neutral-600 sm:text-sm">Reg. No. {pmdc}</p>}
           {doctor.clinic_name && <p className="text-xs text-neutral-500 sm:text-sm">{doctor.clinic_name}{doctor.city ? `, ${doctor.city}` : ""}</p>}
         </div>
         <div className="shrink-0 text-right">

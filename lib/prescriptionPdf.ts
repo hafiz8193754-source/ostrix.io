@@ -78,7 +78,7 @@ export async function buildPrescriptionPdf(prescription: Prescription, doctor: D
   text([specialty, doctor.qualifications].filter(Boolean).join("  |  "), MARGIN, y, 9.5, font, muted);
   textRight(date, y, 9.5, font, muted);
   y -= 13;
-  text(`PMDC Reg. No. ${pmdc}`, MARGIN, y, 9.5, font, muted);
+  text(`Reg. No. ${pmdc}`, MARGIN, y, 9.5, font, muted);
   y -= 13;
   const clinic = [doctor.clinic_name, doctor.clinic_address, doctor.city].filter(Boolean).join(", ");
   if (clinic) { text(clinic, MARGIN, y, 9.5, font, muted); y -= 13; }
@@ -155,7 +155,7 @@ export async function buildPrescriptionPdf(prescription: Prescription, doctor: D
   const sigX = right - 190;
   page.drawLine({ start: { x: sigX, y: baseY + 52 }, end: { x: right, y: baseY + 52 }, thickness: 0.75, color: muted });
   text(name, sigX, baseY + 38, 10, bold);
-  text(`${specialty}  |  PMDC ${pmdc}`, sigX, baseY + 25, 8.5, font, muted);
+  text(`${specialty}  |  Reg. ${pmdc}`, sigX, baseY + 25, 8.5, font, muted);
   text(`Digitally signed  ${date}`, sigX, baseY + 12, 8.5, bold, brand);
 
   if (prescription.verify_code) {

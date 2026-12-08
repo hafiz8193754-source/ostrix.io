@@ -15,7 +15,7 @@ interface DoctorReviewPanelProps {
 }
 
 const DOCS: { key: "pmdc_certificate_url" | "degree_certificate_url" | "cnic_front_url" | "profile_photo_url"; label: string }[] = [
-  { key: "pmdc_certificate_url", label: "PMDC certificate" },
+  { key: "pmdc_certificate_url", label: "Registration certificate" },
   { key: "degree_certificate_url", label: "Degree certificate" },
   { key: "cnic_front_url", label: "CNIC front" },
   { key: "profile_photo_url", label: "Profile photo" },
@@ -91,9 +91,9 @@ export function DoctorReviewPanel({ doctor, accessToken, onReviewed }: DoctorRev
           <SummaryRow label="Email" value={doctor.email || ""} />
           <SummaryRow label="Phone" value={doctor.phone} />
           <SummaryRow label="WhatsApp" value={doctor.whatsapp || ""} />
-          <SummaryRow label="PMDC number" value={doctor.pmdc_number} />
+          <SummaryRow label="Registration number" value={doctor.pmdc_number} />
           <SummaryRow label="Registration type" value={doctor.pmdc_registration_type || ""} />
-          <SummaryRow label="PMDC expiry" value={doctor.pmdc_expiry_date || ""} />
+          <SummaryRow label="Registration expiry" value={doctor.pmdc_expiry_date || ""} />
           <SummaryRow label="Specialization" value={doctor.specialization.replace(/_/g, " ")} />
           <SummaryRow label="Sub-specialization" value={doctor.sub_specialization || ""} />
           <SummaryRow label="Qualifications" value={doctor.qualifications} />
@@ -138,7 +138,7 @@ export function DoctorReviewPanel({ doctor, accessToken, onReviewed }: DoctorRev
               rel="noreferrer"
               className="flex items-center gap-1 rounded-md border border-border px-2 py-1 text-[11px] normal-case text-accent hover:underline"
             >
-              Open pmdc.org.pk <ExternalLink className="h-3 w-3" />
+              Open the registry <ExternalLink className="h-3 w-3" />
             </a>
           </p>
           <VerificationChecklist checked={checked} onToggle={toggleChecklist} />

@@ -11,6 +11,12 @@ import { SettingsModal } from "@/components/settings/SettingsModal";
 import { applyTheme, watchSystemTheme } from "@/lib/theme";
 import type { ChatMessage, Profile, Session } from "@/types";
 
+function firstName(profile: Profile | null, user: { user_metadata?: { full_name?: string; name?: string; display_name?: string } }): string {
+  const meta = user.user_metadata || {};
+  const raw = String(profile?.display_name || meta.full_name || meta.name || meta.display_name || "").trim();
+  return raw.split(/\s+/).filter(Boolean)[0] || "";
+}
+
 function truncate(text: string, max = 60) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
@@ -180,12 +186,13 @@ export default function Studio() {
         />
         <main className="flex min-w-0 flex-1 flex-col">
           {doctorLive ? (
-            <div className="flex flex-1 flex-col overflow-y-auto px-4 py-5 sm:p-8">
+            <div className="flex flex-1 flex-col overflow-y-auto px-4 py-5 pb-24 sm:p-8">
               <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
                 <DoctorHealthAssistant
                   key={doctorResetKey}
                   api={api}
                   accessToken={session?.access_token || ""}
+                  firstName={firstName(profile, session.user)}
                   sessionId={activeSessionId}
                   onSymptomsSubmitted={(text) => {
                     const userMsg: ChatMessage = { role: "user", text };
@@ -200,7 +207,7 @@ export default function Studio() {
               </div>
             </div>
           ) : (
-            <div ref={scrollRef} className="flex flex-1 flex-col gap-5 overflow-y-auto px-4 py-5 sm:p-8">
+            <div ref={scrollRef} className="flex flex-1 flex-col gap-5 overflow-y-auto px-4 py-5 pb-24 sm:p-8">
               <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
                 {doctorMsgs.length === 0 && <p className="pt-8 text-center text-sm text-text-muted">No messages in this visit.</p>}
                 {doctorMsgs.map((m, i) =>

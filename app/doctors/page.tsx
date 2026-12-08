@@ -93,10 +93,10 @@ export default function DoctorsPage() {
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-x-2 text-base font-semibold text-text-primary">
                     <span className="break-words">{doctorName(d.full_name)}</span>
-                    <span className="inline-flex items-center gap-0.5 text-xs font-medium text-accent"><BadgeCheck className="h-4 w-4" /> PMDC verified</span>
+                    <span className="inline-flex items-center gap-0.5 text-xs font-medium text-accent"><BadgeCheck className="h-4 w-4" /> Licensed</span>
                   </p>
                   <p className="text-sm text-text-secondary">{specialtyLabel(d.specialization)} · {d.city}{d.country ? `, ${d.country}` : ""}</p>
-                  <p className="text-sm text-text-muted">PMDC {d.pmdc_number}</p>
+                  <p className="text-sm text-text-muted">Reg. {d.pmdc_number}</p>
                   <div className="mt-2 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <span className="text-sm font-semibold text-text-primary">
                       {d.consultation_fee_pkr > 0 ? formatPkr(d.consultation_fee_pkr) : "Fee not listed"}

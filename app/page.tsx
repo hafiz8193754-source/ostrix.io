@@ -110,7 +110,7 @@ const NAV = [
 
 export default function Landing() {
   return (
-    <div className="min-h-screen pb-24 text-text-primary sm:pb-8">
+    <div className="min-h-screen text-text-primary">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-bg-surface focus:px-3 focus:py-2">Skip to content</a>
 
       <header className="sticky top-0 z-40 border-b border-border-subtle/70 bg-bg-base/80 backdrop-blur-lg">

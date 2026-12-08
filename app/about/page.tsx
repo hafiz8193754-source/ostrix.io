@@ -27,7 +27,7 @@ const POINTS = [
 export default function AboutPage() {
   return (
     <div className="flex min-h-screen flex-col">
-    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10 pb-24">
+    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">
       <div className="flex items-center justify-between">
         <Link href="/" aria-label={`${BRAND.name} home`}><Logo size="sm" withWordmark /></Link>
         <Link href="/" className="flex items-center gap-1 text-sm text-text-secondary hover:text-accent"><ArrowLeft className="h-4 w-4" aria-hidden /> Home</Link>

@@ -134,7 +134,7 @@ export default function Landing() {
           <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="home-reveal">
-              <h1 className="font-display text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+              <h1 className="font-display text-[2.5rem] font-extrabold sm:text-6xl">
                 See a doctor online, <span className="text-gradient">from home.</span>
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-secondary">

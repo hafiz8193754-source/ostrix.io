@@ -1,5 +1,4 @@
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
-Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
 Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 
 The files in this directory are the Latin subsets of those fonts.

@@ -132,8 +132,14 @@ button {
 }
 
 .font-display {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+  font-synthesis: none;
   letter-spacing: -0.02em;
+}
+h1.font-display,
+h2.font-display,
+h3.font-display {
+  line-height: 1.15;
 }
 
 .font-mono-code {
@@ -169,8 +175,7 @@ button {
 .shadow-card { box-shadow: var(--shadow-card); }
 .shadow-lift { box-shadow: var(--shadow-lift); }
 .text-gradient {
-  background: linear-gradient(100deg, var(--accent) 0%, #14B8A6 45%, var(--warm) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--accent);
 }
 .home-delay-2 { animation-delay: 0.3s; }
 .home-delay-3 { animation-delay: 0.45s; }

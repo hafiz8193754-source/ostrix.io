@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { LICENSING_NOTE } from "@/lib/company";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
 import { HeaderActions, QuickActions } from "@/components/home/QuickActions";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 
 const DESCRIPTION =
   "See a doctor online, from home. Describe your symptoms, book a video visit, and receive a prescription your doctor signs.";
@@ -325,30 +326,7 @@ export default function Landing() {
         </section>
       </main>
 
-      <footer className="border-t border-border-subtle bg-bg-surface px-5 py-12">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <Logo size="sm" withWordmark />
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-text-muted">Online doctor visits, from home. {EMERGENCY_NOTICE}</p>
-            <CompanyInfo className="mt-4 max-w-sm" />
-          </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-2.5 text-sm text-text-secondary sm:grid-cols-3">
-            <Link href="/triage" className="hover:text-accent">Check symptoms</Link>
-            <Link href="/doctors" className="hover:text-accent">Browse doctors</Link>
-            <Link href="/studio" className="hover:text-accent">Book a doctor</Link>
-            <Link href="/my-care" className="hover:text-accent">My care</Link>
-            <Link href="/login" className="hover:text-accent">Sign in</Link>
-            <Link href="/doctor/register" className="hover:text-accent">For doctors</Link>
-            <Link href="/about" className="hover:text-accent">About Doctiva</Link>
-            <a href="#faq" className="hover:text-accent">FAQ</a>
-            <Link href="/privacy" className="hover:text-accent">Privacy</Link>
-            <Link href="/terms" className="hover:text-accent">Terms</Link>
-            <Link href="/refund" className="hover:text-accent">Refunds</Link>
-          </nav>
-        </div>
-        <p className="mx-auto mt-10 max-w-6xl border-t border-border-subtle pt-6 text-xs text-text-muted">Photos are illustrative and do not show Doctiva doctors or patients.</p>
-        <p className="mx-auto mt-2 max-w-6xl text-xs text-text-muted">© {new Date().getFullYear()} {BRAND.name}. United Kingdom.</p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

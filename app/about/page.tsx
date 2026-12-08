@@ -9,6 +9,7 @@ import { publicPageMetadata } from "@/lib/seo";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 
 export const metadata: Metadata = publicPageMetadata({
   title: "About",
@@ -25,7 +26,8 @@ const POINTS = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 px-5 py-10 pb-24">
+    <div className="flex min-h-screen flex-col">
+    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10 pb-24">
       <div className="flex items-center justify-between">
         <Link href="/" aria-label={`${BRAND.name} home`}><Logo size="sm" withWordmark /></Link>
         <Link href="/" className="flex items-center gap-1 text-sm text-text-secondary hover:text-accent"><ArrowLeft className="h-4 w-4" aria-hidden /> Home</Link>
@@ -72,6 +74,8 @@ export default function AboutPage() {
         <Button asChild size="lg" variant="outline"><Link href="/doctors">Browse doctors</Link></Button>
       </div>
       <p className="text-xs text-text-muted">Photos are illustrative and do not show Doctiva doctors or patients.</p>
+    </div>
+    <SiteFooter />
     </div>
   );
 }

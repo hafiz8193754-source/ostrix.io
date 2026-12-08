@@ -31,6 +31,14 @@ const config: Config = {
           ink: "var(--whatsapp-ink)",
           ring: "var(--whatsapp-ring)",
         },
+        footer: {
+          bg: "var(--footer-bg)",
+          text: "var(--footer-text)",
+          muted: "var(--footer-muted)",
+          heading: "var(--footer-heading)",
+          accent: "var(--footer-accent)",
+          line: "var(--footer-line)",
+        },
         text: {
           primary: "var(--text-primary)",
           secondary: "var(--text-secondary)",

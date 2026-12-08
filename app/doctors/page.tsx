@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BadgeCheck, Loader2, Search } from "lucide-react";
 
 import { PublicHeader } from "@/components/booking/PublicHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { DoctorAvatar } from "@/components/booking/DoctorAvatar";
 import { SPECIALIZATIONS } from "@/components/doctor/registration/types";
 import { doctorName, specialtyLabel } from "@/lib/doctorDisplay";
@@ -109,6 +110,7 @@ export default function DoctorsPage() {
           ))}
         </ul>
       </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -12,30 +12,38 @@ export interface LogoProps {
   withWordmark?: boolean;
   /** Icon below the sm breakpoint, lockup from there up. For the mobile header. */
   compactOnMobile?: boolean;
+  /** Force the white lockup. The public footer is navy in both themes. */
+  tone?: "auto" | "dark";
   className?: string;
 }
 
-export function Logo({ size = "sm", withWordmark = false, compactOnMobile = false, className }: LogoProps) {
+export function Logo({ size = "sm", withWordmark = false, compactOnMobile = false, tone = "auto", className }: LogoProps) {
   if (compactOnMobile) {
     return (
       <span className={cn("inline-flex items-center", className)}>
-        <Mark kind="icon" size={size} className="sm:hidden" />
-        <Mark kind="lockup" size={size} className="hidden sm:inline-flex" />
+        <Mark kind="icon" size={size} tone={tone} className="sm:hidden" />
+        <Mark kind="lockup" size={size} tone={tone} className="hidden sm:inline-flex" />
       </span>
     );
   }
-  return <Mark kind={withWordmark ? "lockup" : "icon"} size={size} className={className} />;
+  return <Mark kind={withWordmark ? "lockup" : "icon"} size={size} tone={tone} className={className} />;
 }
 
-function Mark({ kind, size, className }: { kind: MarkKind; size: LogoSize; className?: string }) {
+function Mark({ kind, size, tone = "auto", className }: { kind: MarkKind; size: LogoSize; tone?: "auto" | "dark"; className?: string }) {
   const light = kind === "icon" ? "/brand/icon.svg" : "/brand/lockup.svg";
   const dark = kind === "icon" ? "/brand/icon-dark.svg" : "/brand/lockup-dark.svg";
   if (kind === "icon") {
     const height = HEIGHT[size];
     return (
       <span role="img" aria-label="Doctiva" className={cn("relative inline-flex shrink-0", className)} style={{ width: height, height }}>
-        <img src={light} alt="" width={height} height={height} className="h-full w-full [[data-theme=dark]_&]:hidden" />
-        <img src={dark} alt="" width={height} height={height} className="hidden h-full w-full [[data-theme=dark]_&]:block" />
+        {tone === "dark" ? (
+          <img src={dark} alt="" width={height} height={height} className="h-full w-full" />
+        ) : (
+          <>
+            <img src={light} alt="" width={height} height={height} className="h-full w-full [[data-theme=dark]_&]:hidden" />
+            <img src={dark} alt="" width={height} height={height} className="hidden h-full w-full [[data-theme=dark]_&]:block" />
+          </>
+        )}
       </span>
     );
   }
@@ -47,8 +55,14 @@ function Mark({ kind, size, className }: { kind: MarkKind; size: LogoSize; class
   const fullWidth = fullHeight * LOCKUP_RATIO;
   return (
     <span role="img" aria-label="Doctiva" className={cn("relative inline-flex shrink-0 overflow-hidden", className)} style={{ width: fullWidth, height: visible }}>
-      <img src={light} alt="" className="absolute left-0 max-w-none [[data-theme=dark]_&]:hidden" style={{ width: fullWidth, height: fullHeight, top: -cropTop * fullHeight }} />
-      <img src={dark} alt="" className="absolute left-0 hidden max-w-none [[data-theme=dark]_&]:block" style={{ width: fullWidth, height: fullHeight, top: -cropTop * fullHeight }} />
+      {tone === "dark" ? (
+        <img src={dark} alt="" className="absolute left-0 max-w-none" style={{ width: fullWidth, height: fullHeight, top: -cropTop * fullHeight }} />
+      ) : (
+        <>
+          <img src={light} alt="" className="absolute left-0 max-w-none [[data-theme=dark]_&]:hidden" style={{ width: fullWidth, height: fullHeight, top: -cropTop * fullHeight }} />
+          <img src={dark} alt="" className="absolute left-0 hidden max-w-none [[data-theme=dark]_&]:block" style={{ width: fullWidth, height: fullHeight, top: -cropTop * fullHeight }} />
+        </>
+      )}
     </span>
   );
 }

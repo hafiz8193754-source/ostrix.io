@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, BadgeCheck } from "lucide-react";
 
 import { PublicHeader } from "@/components/booking/PublicHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { DoctorAvatar } from "@/components/booking/DoctorAvatar";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { createAnonAuthClient } from "@/lib/serverAuth";
@@ -65,6 +66,7 @@ export default async function DoctorProfilePage({ params }: { params: { id: stri
           <BookingForm doctor={doctor} initialDays={days} />
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -77,4 +77,4 @@ export function firstAidFor(matchedKeyword: string | null): string {
 }
 
 export const CLINICAL_DISCLAIMER =
-  "Ostrix Clinical is an AI-assisted decision support tool. It does not diagnose or prescribe. All medical decisions are made by licensed doctors. In an emergency, call the local emergency number where you are.";
+  "Doctiva Clinical is an AI-assisted decision support tool. It does not diagnose or prescribe. All medical decisions are made by licensed doctors. In an emergency, call the local emergency number where you are.";

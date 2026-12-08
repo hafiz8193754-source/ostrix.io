@@ -1,6 +1,6 @@
 # Stock photos
 
-Photographs on the public site are real stock images, free for commercial use. They are not Ostrix doctors, Ostrix patients, or an Ostrix office, and they are not used on doctor profile cards or the doctor directory. Credits stay in this file.
+Photographs on the public site are real stock images, free for commercial use. They are not Doctiva doctors, Doctiva patients, or an Doctiva office, and they are not used on doctor profile cards or the doctor directory. Credits stay in this file.
 
 Pexels license: https://www.pexels.com/license/
 
@@ -14,4 +14,4 @@ Pexels license: https://www.pexels.com/license/
 | `public/images/stock/stethoscope.webp` | Homepage, What you get | Karolina Grabowska (Kaboompics) | https://www.pexels.com/photo/crop-unrecognizable-male-doctor-with-stethoscope-4021775/ |
 | `public/images/stock/login-desk.webp` | Sign in and create account | Julia M Cameron | https://www.pexels.com/photo/person-writing-on-notebook-4144923/ |
 
-Files are cropped WebP. `next/image` serves AVIF and WebP. The homepage and About photos load immediately so they are painted with the page. The only on-page credit is one footer line: photos are illustrative and do not show Ostrix doctors or patients. Photographer credits stay in this file.
+Files are cropped WebP. `next/image` serves AVIF and WebP. The homepage and About photos load immediately so they are painted with the page. The only on-page credit is one footer line: photos are illustrative and do not show Doctiva doctors or patients. Photographer credits stay in this file.

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { useRequireSession } from "@/lib/useAuthSession";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
 import { CheckCircle2 } from "lucide-react";
 
@@ -186,11 +186,11 @@ export default function DoctorRegister() {
   return (
     <div className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-6 py-10">
       <div className="flex items-center gap-2">
-        <OstrixLogo size="sm" withWordmark />
+        <Logo size="sm" withWordmark />
       </div>
       <div>
         <h1 className="font-display text-2xl font-bold text-text-primary">Register as a doctor</h1>
-        <p className="mt-1 text-sm text-text-secondary">Join Ostrix Clinical to receive patient bookings and manage prescriptions.</p>
+        <p className="mt-1 text-sm text-text-secondary">Join Doctiva Clinical to receive patient bookings and manage prescriptions.</p>
       </div>
 
       <RegistrationProgressBar step={step} />

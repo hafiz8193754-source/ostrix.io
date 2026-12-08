@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   const doctor = await getApprovedDoctor(createAnonAuthClient(), params.id);
   if (!doctor) return { title: "Doctor" };
   const title = doctorName(doctor.full_name);
-  const description = `${title}, ${specialtyLabel(doctor.specialization)} in ${doctor.city}. Book an online or walk-in visit on Ostrix.`;
+  const description = `${title}, ${specialtyLabel(doctor.specialization)} in ${doctor.city}. Book an online or walk-in visit on Doctiva.`;
   const url = `${siteUrl()}/doctors/${doctor.id}`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 }

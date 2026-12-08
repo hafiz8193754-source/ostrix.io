@@ -8,7 +8,7 @@ import { ArrowLeft, Loader2, Mic, MicOff, PhoneOff, ShieldCheck, Video, VideoOff
 
 import { supabase } from "@/lib/supabaseClient";
 import { useRequireSession } from "@/lib/useAuthSession";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { VoiceNotes } from "@/components/visit/VoiceNotes";
 import { cn } from "@/lib/utils";
 
@@ -335,7 +335,7 @@ export default function VisitRoomPage() {
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-4xl flex-col gap-4 px-3 py-4 sm:px-6 sm:py-6">
       <div className="flex items-center justify-between">
-        <OstrixLogo size="sm" withWordmark />
+        <Logo size="sm" withWordmark />
         <Link href={backHref} className="flex items-center gap-1 text-sm text-text-secondary hover:text-text-primary">
           <ArrowLeft className="h-4 w-4" /> Back
         </Link>

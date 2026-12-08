@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 import { safeNext } from "@/lib/authRedirect";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 
 /**
  * OAuth / email-link landing page. Handles both PKCE (?code=) and implicit
@@ -48,7 +48,7 @@ export default function AuthCallback() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-mesh px-6 py-10">
-      <OstrixLogo size="sm" withWordmark />
+      <Logo size="sm" withWordmark />
       <div className="w-full max-w-sm rounded-2xl border border-border bg-bg-surface/90 p-8 shadow-lift backdrop-blur text-center">
         {err ? (
           <>

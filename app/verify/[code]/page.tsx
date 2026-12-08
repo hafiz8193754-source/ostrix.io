@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { CheckCircle2, Loader2, ShieldAlert, XCircle } from "lucide-react";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 
 type Result = {
   valid: boolean;
@@ -35,20 +35,20 @@ export default function VerifyPage() {
   const doctorName = r?.doctor?.name ? `Dr. ${r.doctor.name.replace(/^\s*dr\.?\s+/i, "")}` : "—";
   return (
     <div className="mx-auto flex min-h-screen max-w-xl flex-col gap-5 px-4 py-8">
-      <OstrixLogo size="sm" withWordmark />
+      <Logo size="sm" withWordmark />
       <h1 className="font-display text-2xl font-bold text-text-primary">Prescription verification</h1>
       <p className="text-sm text-text-secondary">Code: <span className="font-mono">{fmt(String(code).toUpperCase())}</span></p>
       {!r ? (
         <Loader2 className="h-5 w-5 animate-spin text-text-muted" />
       ) : r.reason === "not_found" || r.reason === "invalid_code" ? (
         <div data-testid="verify-result" data-valid="false" className="flex items-start gap-2 rounded-xl border-2 border-red-500 bg-red-500/10 p-4 text-sm text-red-700">
-          <XCircle className="mt-0.5 h-5 w-5 shrink-0" /> No Ostrix prescription matches this code. Treat the document as NOT verified.
+          <XCircle className="mt-0.5 h-5 w-5 shrink-0" /> No Doctiva prescription matches this code. Treat the document as NOT verified.
         </div>
       ) : (
         <>
           {r.valid ? (
             <div data-testid="verify-result" data-valid="true" className="flex items-start gap-2 rounded-xl border-2 border-emerald-500 bg-emerald-500/10 p-4 text-sm text-emerald-800">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" /> Authentic. This prescription was digitally signed on Ostrix and its content has not been changed since signing.
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" /> Authentic. This prescription was digitally signed on Doctiva and its content has not been changed since signing.
             </div>
           ) : r.status === "superseded" ? (
             <div data-testid="verify-result" data-valid="false" className="flex items-start gap-2 rounded-xl border-2 border-amber-500 bg-amber-500/10 p-4 text-sm text-amber-800">

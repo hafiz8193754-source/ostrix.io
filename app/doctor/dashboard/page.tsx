@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRequireSession } from "@/lib/useAuthSession";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { PrescriptionReviewPanel } from "@/components/doctor/PrescriptionReviewPanel";
 import { PresenceWidget } from "@/components/doctor/PresenceWidget";
 import { ScheduleManager } from "@/components/doctor/ScheduleManager";
@@ -194,7 +194,7 @@ export default function DoctorDashboard() {
     <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 overflow-x-hidden px-4 py-8 sm:px-6 sm:py-10">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <OstrixLogo size="sm" withWordmark />
+          <Logo size="sm" withWordmark />
         </div>
         <div className="text-right">
           <p className="text-sm font-medium text-text-primary">Dr. {doctor.full_name.replace(/^\s*dr\.?\s+/i, "")}</p>

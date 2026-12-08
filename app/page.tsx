@@ -9,7 +9,7 @@ import {
 import { BRAND } from "@/lib/brand";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
 import { siteUrl } from "@/lib/site";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import { LICENSING_NOTE } from "@/lib/company";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
@@ -80,9 +80,9 @@ const OUTCOMES = [
 ];
 
 const FAQS = [
-  { q: "What is Ostrix?", a: "Ostrix is an online doctor service. You describe your symptoms, book a video visit, and receive a prescription your doctor has signed." },
+  { q: "What is Doctiva?", a: "Doctiva is an online doctor service. You describe your symptoms, book a video visit, and receive a prescription your doctor has signed." },
   { q: "Is the AI my doctor?", a: "No. AI helps sort what you wrote and suggest a specialty. It does not diagnose, and it does not issue a prescription. A licensed doctor reviews, edits, and signs every prescription." },
-  { q: "What does it cost?", a: "The symptom check is free. You pay the consultation fee shown on that doctor's profile. Ostrix does not add a separate platform fee on top." },
+  { q: "What does it cost?", a: "The symptom check is free. You pay the consultation fee shown on that doctor's profile. Doctiva does not add a separate platform fee on top." },
   { q: "How do I pay?", a: "By bank transfer. After you book, My care shows the account details. Upload your transfer receipt and the team confirms it. Card payments are not available." },
   { q: "Who are the doctors?", a: LICENSING_NOTE },
   { q: "What if it is an emergency?", a: EMERGENCY_NOTICE },
@@ -114,7 +114,7 @@ export default function Landing() {
 
       <header className="sticky top-0 z-40 border-b border-border-subtle/70 bg-bg-base/80 backdrop-blur-lg">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-          <Link href="/" aria-label={`${BRAND.name} home`}><OstrixLogo size="sm" withWordmark /></Link>
+          <Link href="/" aria-label={`${BRAND.name} home`}><Logo size="sm" compactOnMobile /></Link>
           <nav aria-label="Main" className="hidden items-center gap-6 text-sm font-medium text-text-secondary lg:flex">
             {NAV.map((item) => (
               <a key={item.href} href={item.href} className="transition-colors hover:text-accent">{item.label}</a>
@@ -249,7 +249,7 @@ export default function Landing() {
               <li className="home-card rounded-3xl border border-border bg-bg-surface p-6 shadow-card">
                 <Lock className="h-6 w-6 text-accent" aria-hidden />
                 <h3 className="font-display mt-4 text-xl font-bold">A UK company</h3>
-                <p className="mt-2 text-sm leading-relaxed text-text-secondary">Ostrix is based in the United Kingdom. Your visits and prescriptions stay in your account.</p>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">Doctiva is based in the United Kingdom. Your visits and prescriptions stay in your account.</p>
                 <CompanyInfo className="mt-4" />
               </li>
               <li className="home-card rounded-3xl border border-border bg-warm-soft p-6">
@@ -328,7 +328,7 @@ export default function Landing() {
       <footer className="border-t border-border-subtle bg-bg-surface px-5 py-12">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <OstrixLogo size="sm" withWordmark />
+            <Logo size="sm" withWordmark />
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-text-muted">Online doctor visits, from home. {EMERGENCY_NOTICE}</p>
             <CompanyInfo className="mt-4 max-w-sm" />
           </div>
@@ -339,14 +339,14 @@ export default function Landing() {
             <Link href="/my-care" className="hover:text-accent">My care</Link>
             <Link href="/login" className="hover:text-accent">Sign in</Link>
             <Link href="/doctor/register" className="hover:text-accent">For doctors</Link>
-            <Link href="/about" className="hover:text-accent">About Ostrix</Link>
+            <Link href="/about" className="hover:text-accent">About Doctiva</Link>
             <a href="#faq" className="hover:text-accent">FAQ</a>
             <Link href="/privacy" className="hover:text-accent">Privacy</Link>
             <Link href="/terms" className="hover:text-accent">Terms</Link>
             <Link href="/refund" className="hover:text-accent">Refunds</Link>
           </nav>
         </div>
-        <p className="mx-auto mt-10 max-w-6xl border-t border-border-subtle pt-6 text-xs text-text-muted">Photos are illustrative and do not show Ostrix doctors or patients.</p>
+        <p className="mx-auto mt-10 max-w-6xl border-t border-border-subtle pt-6 text-xs text-text-muted">Photos are illustrative and do not show Doctiva doctors or patients.</p>
         <p className="mx-auto mt-2 max-w-6xl text-xs text-text-muted">© {new Date().getFullYear()} {BRAND.name}. United Kingdom.</p>
       </footer>
     </div>

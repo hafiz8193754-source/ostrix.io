@@ -2,7 +2,7 @@
 
 import { Menu, Stethoscope } from "lucide-react";
 
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { NotificationBell } from "@/components/NotificationBell";
 
 interface TopNavProps {
@@ -24,7 +24,7 @@ export function TopNav({ onToggleSidebar, accessToken }: TopNavProps) {
           <Menu className="h-5 w-5" />
           History
         </button>
-        <OstrixLogo size="sm" withWordmark />
+        <Logo size="sm" compactOnMobile />
       </div>
 
       <div className="hidden items-center gap-1.5 rounded-full border border-border bg-bg-elevated px-3 py-1 text-xs font-medium text-text-secondary sm:flex">

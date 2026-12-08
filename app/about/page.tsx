@@ -6,7 +6,7 @@ import { ArrowLeft, BadgeCheck, FileSignature, Globe, Siren, Video } from "lucid
 import { BRAND } from "@/lib/brand";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
 import { publicPageMetadata } from "@/lib/seo";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
 
@@ -20,14 +20,14 @@ const POINTS = [
   { icon: Video, title: "A video visit, from home", body: "You describe your symptoms, choose a doctor, and talk by video or audio in your browser. No extra app." },
   { icon: BadgeCheck, title: "Licensed doctors", body: "We verify each doctor's registration before their profile goes live." },
   { icon: FileSignature, title: "A prescription the doctor signs", body: "AI can organise what you wrote. It does not diagnose, and it does not sign. Your doctor reviews the prescription and signs it." },
-  { icon: Globe, title: "A UK company", body: "Ostrix is based in the United Kingdom. Your visits and prescriptions stay in your account." },
+  { icon: Globe, title: "A UK company", body: "Doctiva is based in the United Kingdom. Your visits and prescriptions stay in your account." },
 ];
 
 export default function AboutPage() {
   return (
     <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 px-5 py-10 pb-24">
       <div className="flex items-center justify-between">
-        <Link href="/" aria-label={`${BRAND.name} home`}><OstrixLogo size="sm" withWordmark /></Link>
+        <Link href="/" aria-label={`${BRAND.name} home`}><Logo size="sm" withWordmark /></Link>
         <Link href="/" className="flex items-center gap-1 text-sm text-text-secondary hover:text-accent"><ArrowLeft className="h-4 w-4" aria-hidden /> Home</Link>
       </div>
       <header>
@@ -71,7 +71,7 @@ export default function AboutPage() {
         <Button asChild size="lg"><Link href="/triage">Start with symptoms</Link></Button>
         <Button asChild size="lg" variant="outline"><Link href="/doctors">Browse doctors</Link></Button>
       </div>
-      <p className="text-xs text-text-muted">Photos are illustrative and do not show Ostrix doctors or patients.</p>
+      <p className="text-xs text-text-muted">Photos are illustrative and do not show Doctiva doctors or patients.</p>
     </div>
   );
 }

@@ -6,7 +6,7 @@ import type { Session as SupabaseSession } from "@supabase/supabase-js";
 import { ArrowLeft, CalendarDays, FileText, Loader2, MessageSquare, Stethoscope, Video } from "lucide-react";
 
 import { useRequireSession } from "@/lib/useAuthSession";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { PrescriptionCard } from "@/components/doctor/PrescriptionCard";
 import { CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
 import { BankTransferPanel } from "@/components/payments/BankTransferPanel";
@@ -77,7 +77,7 @@ export default function MyCarePage() {
   return (
     <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6">
       <div className="flex items-center justify-between">
-        <OstrixLogo size="sm" withWordmark />
+        <Logo size="sm" withWordmark />
         <Link href="/studio" className="flex items-center gap-1 text-sm text-text-secondary hover:text-text-primary">
           <ArrowLeft className="h-4 w-4" /> Back to assistant
         </Link>

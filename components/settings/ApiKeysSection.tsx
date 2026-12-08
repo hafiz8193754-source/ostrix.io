@@ -31,7 +31,7 @@ export function ApiKeysSection({ profile, onSave }: ApiKeysSectionProps) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-xs text-text-muted">
-        Saved to your account, masked here. Ostrix's agents currently run on the platform's own keys — per-user keys aren't wired
+        Saved to your account, masked here. Doctiva's agents currently run on the platform's own keys — per-user keys aren't wired
         into any agent call yet, so adding one here doesn't change billing or usage today.
       </p>
       {PROVIDERS.map((p) => (

@@ -1,3 +1,6 @@
+import { BRAND } from "@/lib/brand";
+import { siteUrl } from "@/lib/site";
+
 // Nearby pharmacy lookup. Google Places when GOOGLE_MAPS_API_KEY is set,
 // otherwise OpenStreetMap (Overpass + Nominatim). Data comes only from these
 // sources — never generated — and a missing phone is reported as missing.
@@ -17,7 +20,9 @@ export interface Pharmacy {
   source: "google" | "openstreetmap";
 }
 
-const UA = "Ostrix/1.0 (telehealth pharmacy finder; https://ostrix-io.vercel.app)";
+function pharmacyUserAgent(): string {
+  return `${BRAND.name}/1.0 (telehealth pharmacy finder; ${siteUrl()})`;
+}
 const cache = new Map<string, { at: number; value: unknown }>();
 const TTL = 15 * 60 * 1000;
 async function cached<T>(key: string, fn: () => Promise<T>): Promise<T> {
@@ -64,7 +69,7 @@ export async function geocode(q: string): Promise<{ lat: number; lng: number; la
     u.searchParams.set("format", "jsonv2");
     u.searchParams.set("limit", "1");
     u.searchParams.set("countrycodes", "pk");
-    const res = await fetch(u, { headers: { "user-agent": UA, "accept-language": "en" }, next: { revalidate: 86400 } });
+    const res = await fetch(u, { headers: { "user-agent": pharmacyUserAgent(), "accept-language": "en" }, next: { revalidate: 86400 } });
     if (!res.ok) return null;
     const [hit] = (await res.json()) as { lat: string; lon: string; display_name: string }[];
     return hit ? { lat: Number(hit.lat), lng: Number(hit.lon), label: hit.display_name } : null;
@@ -114,7 +119,7 @@ async function fromOsm(lat: number, lng: number, radius: number): Promise<Pharma
     try {
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "user-agent": UA, accept: "application/json", "content-type": "application/x-www-form-urlencoded" },
+        headers: { "user-agent": pharmacyUserAgent(), accept: "application/json", "content-type": "application/x-www-form-urlencoded" },
         body: `data=${encodeURIComponent(q)}`,
         signal: AbortSignal.timeout(8000),
         cache: "no-store",
@@ -172,7 +177,7 @@ async function fromNominatim(lat: number, lng: number, radiusKm: number): Promis
   u.searchParams.set("addressdetails", "1");
   u.searchParams.set("bounded", "1");
   u.searchParams.set("viewbox", `${lng - dLng},${lat + dLat},${lng + dLng},${lat - dLat}`);
-  const res = await fetch(u, { headers: { "user-agent": UA, "accept-language": "en" }, signal: AbortSignal.timeout(8000), cache: "no-store" });
+  const res = await fetch(u, { headers: { "user-agent": pharmacyUserAgent(), "accept-language": "en" }, signal: AbortSignal.timeout(8000), cache: "no-store" });
   if (!res.ok) throw new Error(`Nominatim ${res.status}`);
   const rows = (await res.json()) as { osm_type: string; osm_id: number; lat: string; lon: string; name: string; display_name: string; extratags?: Record<string, string>; address?: Record<string, string> }[];
   return rows.map((r) => {

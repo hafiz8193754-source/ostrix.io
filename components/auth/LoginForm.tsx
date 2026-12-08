@@ -10,7 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { supabase } from "@/lib/supabaseClient";
 import { BRAND } from "@/lib/brand";
 import { authSchema, type AuthInput } from "@/lib/schemas";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { safeNext } from "@/lib/authRedirect";
@@ -75,7 +75,7 @@ export function LoginForm({ initialMode = "signin" }: { initialMode?: "signin" |
   if (status !== "anonymous") {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-mesh px-6 py-10">
-        <OstrixLogo size="sm" withWordmark />
+        <Logo size="sm" withWordmark />
         <p role="status" className="text-sm text-text-secondary">Checking your session…</p>
       </div>
     );
@@ -95,7 +95,7 @@ export function LoginForm({ initialMode = "signin" }: { initialMode?: "signin" |
         <p className="absolute bottom-10 left-8 right-8 font-display text-3xl font-bold leading-tight text-white">{BRAND.tagline}</p>
       </div>
       <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-10">
-      <OstrixLogo size="sm" withWordmark />
+      <Logo size="sm" withWordmark />
       <div className="w-full max-w-sm rounded-2xl border border-border bg-bg-surface/90 p-8 shadow-lift backdrop-blur">
         <h2 className="font-display text-lg font-bold text-text-primary">
           {mode === "signin" ? `Sign in to ${BRAND.name}` : `Create your ${BRAND.name} account`}

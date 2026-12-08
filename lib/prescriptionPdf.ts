@@ -2,6 +2,9 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import QRCode from "qrcode";
 import type { Doctor, Patient, Prescription } from "@/types";
 
+import { BRAND } from "@/lib/brand";
+import { siteUrl } from "@/lib/site";
+
 const PAGE_WIDTH = 595; // A4 in points
 const PAGE_HEIGHT = 842;
 const MARGIN = 50;
@@ -11,8 +14,7 @@ const MARGIN = 50;
 // (app/api/doctor/prescription/review/route.ts) — extracted so there's a
 // single source of truth for what a signed prescription PDF looks like.
 export function verifyUrl(code: string): string {
-  const base = (process.env.NEXT_PUBLIC_APP_URL || "https://ostrix-io.vercel.app").replace(/\/$/, "");
-  return `${base}/verify/${code}`;
+  return `${siteUrl()}/verify/${code}`;
 }
 
 export function formatVerifyCode(c: string): string {
@@ -73,7 +75,7 @@ export async function buildPrescriptionPdf(prescription: Prescription, doctor: D
   // Header
   let y = PAGE_HEIGHT - MARGIN;
   text(name, MARGIN, y - 4, 18, bold);
-  textRight("OSTRIX", y - 4, 11, bold, brand);
+  textRight(BRAND.name.toUpperCase(), y - 4, 11, bold, brand);
   y -= 22;
   text([specialty, doctor.qualifications].filter(Boolean).join("  |  "), MARGIN, y, 9.5, font, muted);
   textRight(date, y, 9.5, font, muted);

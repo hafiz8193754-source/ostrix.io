@@ -43,7 +43,7 @@ export default function DoctorsPage() {
       <main className="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-6">
         <div>
           <h1 className="font-display text-2xl font-bold text-text-primary sm:text-3xl">Find a doctor</h1>
-          <p className="mt-1 text-base text-text-secondary">Every doctor listed has been checked by the Ostrix team before their profile goes live.</p>
+          <p className="mt-1 text-base text-text-secondary">Every doctor listed has been checked by the Doctiva team before their profile goes live.</p>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

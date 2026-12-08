@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AlertTriangle, ArrowLeft, Loader2, Stethoscope } from "lucide-react";
 
 import { useRequireSession } from "@/lib/useAuthSession";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { VoiceRecordButton } from "@/components/shared/VoiceRecordButton";
 import { DoctorDirectory } from "@/components/doctor/DoctorDirectory";
 import { triageSafetyNet, type TriageResult } from "@/lib/triage";
@@ -21,7 +21,7 @@ type TriageResponse = {
 };
 
 const DISCLAIMER =
-  "This is not a diagnosis. Ostrix's AI only suggests which kind of doctor to see — a licensed doctor makes every medical decision. In an emergency, call your local emergency number (999 in the UK, 112 in the EU, 1122 in Pakistan).";
+  "This is not a diagnosis. Doctiva's AI only suggests which kind of doctor to see — a licensed doctor makes every medical decision. In an emergency, call your local emergency number (999 in the UK, 112 in the EU, 1122 in Pakistan).";
 
 const URGENCY_STYLE: Record<string, string> = {
   urgent: "bg-orange-500/10 text-orange-700",
@@ -101,7 +101,7 @@ export default function TriagePage() {
   return (
     <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-5 px-4 py-8 sm:px-6">
       <div className="flex items-center justify-between">
-        <OstrixLogo size="sm" withWordmark />
+        <Logo size="sm" withWordmark />
         <Link href="/my-care" className="flex items-center gap-1 text-sm text-text-secondary hover:text-text-primary">
           <ArrowLeft className="h-4 w-4" /> My care
         </Link>

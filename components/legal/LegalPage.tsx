@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { BRAND } from "@/lib/brand";
 
 export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
@@ -9,7 +9,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
     <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 px-5 py-10">
       <div className="flex items-center justify-between">
         <Link href="/" aria-label={`${BRAND.name} home`}>
-          <OstrixLogo size="sm" withWordmark />
+          <Logo size="sm" withWordmark />
         </Link>
         <Link href="/" className="text-sm text-text-secondary hover:text-accent">
           Home

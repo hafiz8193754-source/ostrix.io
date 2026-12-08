@@ -21,7 +21,7 @@ const DECLARATIONS: { key: keyof RegistrationAnswers; text: ReactNode }[] = [
   },
   {
     key: "declaration_ai_responsibility",
-    text: "I understand Ostrix provides AI-assisted drafts only, and that I am solely responsible for reviewing, editing, and approving every clinical output before it reaches a patient.",
+    text: "I understand Doctiva provides AI-assisted drafts only, and that I am solely responsible for reviewing, editing, and approving every clinical output before it reaches a patient.",
   },
   {
     key: "declaration_terms",

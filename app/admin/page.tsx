@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Receipt, ShieldCheck, Stethoscope } from "lucide-react";
 
 import { useRequireSession } from "@/lib/useAuthSession";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { DoctorVerificationPanel } from "@/components/admin/DoctorVerificationPanel";
 import { PaymentsPanel } from "@/components/admin/PaymentsPanel";
 import { Segmented, Skeleton } from "@/components/admin/ui";
@@ -101,8 +101,8 @@ function AdminHub() {
     <div className="min-h-screen">
       <header className="sticky top-0 z-20 border-b border-border bg-bg-base/85 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
-          <a href="/" className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Ostrix home">
-            <OstrixLogo size="sm" withWordmark />
+          <a href="/" className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Doctiva home">
+            <Logo size="sm" withWordmark />
           </a>
           <span className="inline-flex items-center gap-1 rounded-full border border-border bg-bg-elevated px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-text-secondary">
             <ShieldCheck className="h-3 w-3 text-accent" /> Admin

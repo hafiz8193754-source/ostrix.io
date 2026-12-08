@@ -1,10 +1,11 @@
 // Contact details shown in the footer, on /about, and on the legal pages.
+// Email and phone live only here so they can be changed in one place.
 // An empty field is hidden, so the company number stays off the page until
 // there is a real registration number to show.
 export const isPlaceholder = false;
 
 export const COMPANY = {
-  companyName: "Ostrix",
+  companyName: "Doctiva",
   registeredAddress: "United Kingdom",
   companyNumber: "",
   email: "hafiz8193754@gmail.com",
@@ -12,7 +13,7 @@ export const COMPANY = {
   whatsapp: "+447878268504",
 };
 
-export const WHATSAPP_GREETING = "Hi Ostrix, I need help booking a doctor";
+export const WHATSAPP_GREETING = "Hi Doctiva, I need help booking a doctor";
 
 export function whatsappLink(text = WHATSAPP_GREETING): string {
   const digits = COMPANY.whatsapp.replace(/\D/g, "");
@@ -41,4 +42,4 @@ export function companyFields(): CompanyField[] {
 }
 
 export const LICENSING_NOTE =
-  "Doctors on Ostrix are registered with the Pakistan Medical and Dental Council (PMDC), and we verify every registration before a profile goes live. If you are outside Pakistan, check whether local rules allow online consultations and prescriptions from overseas doctors.";
+  "Doctors on Doctiva are registered with the Pakistan Medical and Dental Council (PMDC), and we verify every registration before a profile goes live. If you are outside Pakistan, check whether local rules allow online consultations and prescriptions from overseas doctors.";

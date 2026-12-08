@@ -4,7 +4,7 @@ import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = publicPageMetadata({
   title: "Doctors",
-  description: "Browse doctors on Ostrix and book an online or walk-in visit.",
+  description: "Browse doctors on Doctiva and book an online or walk-in visit.",
   path: "/doctors",
 });
 

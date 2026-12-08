@@ -14,7 +14,7 @@ export function LanguageSection({ profile }: LanguageSectionProps) {
     <div>
       <h3 className="mb-1 text-sm font-semibold text-text-primary">Language</h3>
       <p className="text-sm leading-relaxed text-text-secondary">
-        Ostrix is in English. Describe your symptoms in your own words. Pages, buttons, and messages from Ostrix stay in English.
+        Doctiva is in English. Describe your symptoms in your own words. Pages, buttons, and messages from Doctiva stay in English.
       </p>
       {saved && saved !== "en" ? (
         <p className="mt-2 text-xs text-text-muted">A previous language preference is saved on your account. The site still displays in English.</p>

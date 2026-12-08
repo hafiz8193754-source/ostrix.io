@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { complete, extractJson } from "@/lib/ai";
 import { getUserFromRequest } from "@/lib/serverAuth";
 import { symptomAnalysisSchema } from "@/lib/schemas";
-import { detectEmergency, firstAidFor, EMERGENCY_HOSPITALS, CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
+import { detectEmergency, firstAidFor, CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
 import { searchDoctors, logClinicalAudit } from "@/lib/clinical";
 import { runPresenceSweep } from "@/lib/presenceSweep";
 import type { SymptomAnalysis, Urgency } from "@/types";
@@ -73,7 +73,6 @@ export async function POST(request: Request) {
       first_aid: isInfantUnder3Months && !emergency.matchedKeyword
         ? "Any symptom in an infant under 3 months old needs immediate medical attention — infants this young can deteriorate very quickly. Do not wait."
         : firstAidFor(emergency.matchedKeyword),
-      hospitals: EMERGENCY_HOSPITALS,
       important_note: CLINICAL_DISCLAIMER,
     });
   }

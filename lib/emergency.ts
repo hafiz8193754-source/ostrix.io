@@ -1,2 +1,2 @@
 export const EMERGENCY_NOTICE =
-  "Doctiva is not for emergencies. Call your local emergency number, e.g. 999, 112 or 911.";
+  "If this is an emergency, call your local emergency number now (for example 911 in the US, 999 in the UK, 112 in the EU) or go to the nearest emergency department.";

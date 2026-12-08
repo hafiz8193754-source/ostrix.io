@@ -4,7 +4,7 @@ import { complete, extractJson } from "@/lib/ai";
 import { getUserFromRequest } from "@/lib/serverAuth";
 import { searchDoctors, logClinicalAudit } from "@/lib/clinical";
 import { runPresenceSweep } from "@/lib/presenceSweep";
-import { CLINICAL_DISCLAIMER, EMERGENCY_HOSPITALS } from "@/lib/clinicalSafety";
+import { CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
 import { FALLBACK_SPECIALTY, TRIAGE_SYSTEM, normalizeTriage, triageSafetyNet, type TriageResult } from "@/lib/triage";
 import { enforceRateLimit, rateLimited } from "@/lib/rateLimit";
 
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   await logClinicalAudit(db, null, null, "ai", "symptom_triage", { urgency: triage.urgency, specialty: triage.specialty, safety_net: safetyNet });
 
   if (triage.urgency === "emergency") {
-    return NextResponse.json({ triage, emergency: true, hospitals: EMERGENCY_HOSPITALS, disclaimer: CLINICAL_DISCLAIMER, doctors: [] });
+    return NextResponse.json({ triage, emergency: true, disclaimer: CLINICAL_DISCLAIMER, doctors: [] });
   }
 
   await runPresenceSweep().catch(() => undefined);

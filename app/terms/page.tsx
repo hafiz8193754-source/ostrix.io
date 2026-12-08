@@ -5,6 +5,7 @@ import { LegalContact } from "@/components/legal/LegalContact";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { BRAND } from "@/lib/brand";
 import { LICENSING_NOTE } from "@/lib/company";
+import { EMERGENCY_NOTICE } from "@/lib/emergency";
 import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = publicPageMetadata({
@@ -39,7 +40,7 @@ export default function TermsPage() {
       <section className="flex flex-col gap-2">
         <h2>Emergencies</h2>
         <p>
-          {BRAND.name} is not for emergencies. If you have chest pain, trouble breathing, severe bleeding, a collapse, or any other emergency, call the local emergency number where you are — 999 in the UK, 112 in the EU, or 1122 in Pakistan — or go to the nearest emergency department.
+          {BRAND.name} is not for emergencies. If you have chest pain, trouble breathing, severe bleeding, a collapse, or any other emergency, get help immediately. {EMERGENCY_NOTICE}
         </p>
       </section>
       <section className="flex flex-col gap-2">

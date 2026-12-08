@@ -49,12 +49,6 @@ export function detectEmergency(text: string): EmergencyResult {
   return { isEmergency: !!matched, matchedKeyword: matched?.label ?? null };
 }
 
-export const EMERGENCY_HOSPITALS = [
-  { name: "Mayo Hospital", phone: "042-99211200" },
-  { name: "Jinnah Hospital", phone: "042-99231400" },
-  { name: "Services Hospital", phone: "042-99200601" },
-];
-
 // Keyword-specific first-aid guidance shown while help is on the way. Falls
 // back to generic guidance if the matched keyword has no specific entry.
 const FIRST_AID: Record<string, string> = {

@@ -45,7 +45,7 @@ export async function POST(request: Request) {
       const { data: admins } = await admin.from("platform_admins").select("user_id");
       await Promise.all(
         (admins || []).map((a) =>
-          createNotification(admin, a.user_id, "payment_submitted", "New bank transfer", `PKR ${appt.fee_pkr} · ref ${transfer_reference}`, "/admin/payments")
+          createNotification(admin, a.user_id, "payment_submitted", "New bank transfer", `PKR ${appt.fee_pkr} · ref ${transfer_reference}`, "/admin?tab=payments")
         )
       );
     } catch {

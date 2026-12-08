@@ -1,6 +1,6 @@
 # Stock photos
 
-Photographs on the public site are real stock images, free for commercial use. They are not Doctiva doctors, Doctiva patients, or an Doctiva office, and they are not used on doctor profile cards or the doctor directory. Credits stay in this file.
+Photographs on the public site are real stock images, free for commercial use. They are not Doctiva doctors, Doctiva patients, or a Doctiva office, and they are not used on doctor profile cards or the doctor directory. Credits stay in this file.
 
 Pexels license: https://www.pexels.com/license/
 

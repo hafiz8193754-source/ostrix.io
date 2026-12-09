@@ -90,7 +90,10 @@ export const intakeMedicines = (i: AppointmentIntake | null) => splitList(i?.cur
 // What a patient may receive: the signed content only, never the AI draft,
 // the doctor's working copy, or the AI's internal warnings / questions.
 export function patientSafePrescription(rx: Prescription): Prescription {
-  const final = rx.final_prescription ? stripDraftOnlyFields(rx.final_prescription) : null;
+  // The AI's internal interaction/contraindication notes are for the doctor, not the patient.
+  const final = rx.final_prescription
+    ? { ...stripDraftOnlyFields(rx.final_prescription), drug_interaction_warnings: [], contraindication_flags: [] }
+    : null;
   return {
     ...rx,
     ai_generated_prescription: {} as PrescriptionData,

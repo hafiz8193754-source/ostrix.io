@@ -33,7 +33,7 @@ describe("intake", () => {
     const safe = patientSafePrescription(rx);
     expect(safe.ai_generated_prescription).toEqual({});
     expect(safe.doctor_edited_prescription).toBeNull();
-    expect(safe.final_prescription).toEqual({ diagnosis: "z" });
+    expect(safe.final_prescription).toEqual({ diagnosis: "z", drug_interaction_warnings: [], contraindication_flags: [] });
     expect(safe.warnings).toEqual([]);
   });
   it("normalizes model output and keeps questions only in the draft", () => {

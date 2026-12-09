@@ -6,7 +6,7 @@ Pexels license: https://www.pexels.com/license/
 
 | File | Where used | Photographer | Source |
 | --- | --- | --- | --- |
-| `public/images/stock/hero-consult.webp` | Homepage hero | Karolina Grabowska (Kaboompics) | https://www.pexels.com/photo/patient-having-an-online-appointment-with-a-doctor-using-laptop-7195084/ |
+| `public/images/stock/hero-consult.webp` | Formerly homepage hero (replaced December 2026) | Karolina Grabowska (Kaboompics) | https://www.pexels.com/photo/patient-having-an-online-appointment-with-a-doctor-using-laptop-7195084/ |
 | `public/images/stock/doctor-video.webp` | Homepage, How it works, step 2 | Vitaly Gariev | https://www.pexels.com/photo/doctor-consulting-patient-via-online-video-call-39192424/ |
 | `public/images/stock/laptop-home.webp` | Homepage, How it works, step 1 | cottonbro studio | https://www.pexels.com/photo/person-using-macbook-pro-beside-white-ceramic-mug-5052875/ |
 | `public/images/stock/family-care.webp` | Homepage care section, and About | Andrea Piacquadio | https://www.pexels.com/photo/joyful-adult-daughter-greeting-happy-surprised-senior-mother-in-garden-3768131/ |
@@ -16,10 +16,10 @@ Pexels license: https://www.pexels.com/license/
 
 Files are cropped WebP. `next/image` serves AVIF and WebP. The homepage and About photos load immediately so they are painted with the page. The only on-page credit is one footer line: photos are illustrative and do not show Doctiva doctors or patients. Photographer credits stay in this file.
 
-## Homepage hero background (December 2026)
+## Homepage hero photo (December 2026)
 
-| File | Where used | Source |
-| --- | --- | --- |
-| `public/images/stock/hero-banner.webp` | Homepage hero, full-bleed blurred background | AI-generated image (created with the built-in image generation tool on 2026-12-09), not a stock photo and not a real person |
+| File | Where used | Photographer | Source |
+| --- | --- | --- | --- |
+| `public/images/stock/hero-video-call.webp` | Homepage hero, sharp photo panel (left on desktop, band on mobile) | Mikhail Nilov (Pexels page credit; the file's embedded metadata names Ludmila Nilava) | https://www.pexels.com/photo/a-woman-engaged-in-a-video-call-using-a-laptop-9159663/ |
 
-The image shows a South Asian woman at home on a video call with a doctor on her phone. It was generated because no suitable free Pexels/Unsplash photo with a South Asian telehealth scene could be found. The 1280x720 original was upscaled to 2560x1440 and blurred before it was saved as WebP (about 24 KB), so the browser does no blur work and the LCP stays fast. The photo is decorative (`alt=""`, `aria-hidden`). It is illustrative only and does not show a Doctiva doctor or patient.
+Pexels description: "Woman working from home on a laptop, pointing at screen during a video call." Original 5848x3899, saved as a 2560x1707 WebP (about 170 KB). Shown sharp, with no blur. It replaced the AI-generated, blurred `hero-banner.webp`, which was deleted at the owner's request.

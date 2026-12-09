@@ -135,35 +135,38 @@ export default function Landing() {
       </header>
 
       <main id="main">
-        <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[#2b2a2e]">
-          {/* Full-bleed, pre-blurred background photo (blur is baked into the file so the browser does no filter work). */}
-          <Image
-            src="/images/stock/hero-banner.webp"
-            alt=""
-            aria-hidden
-            fill
-            priority
-            decoding="sync"
-            sizes="100vw"
-            className="-z-20 object-cover object-[28%_center] sm:object-center"
-          />
-          {/* Darkening overlay keeps white text at WCAG AA contrast or better across the photo. */}
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(12,12,14,0.42)_0%,rgba(12,12,14,0.36)_100%)] lg:bg-[linear-gradient(90deg,rgba(12,12,14,0.2)_0%,rgba(12,12,14,0.3)_40%,rgba(12,12,14,0.45)_100%)]"
-          />
+        <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[#0B3B36]">
+          <div className="lg:grid lg:grid-cols-[55fr_45fr]">
+            {/* Sharp Pexels photo: a band above the text on mobile, the left ~55% on desktop. No blur. */}
+            <div className="relative h-[260px] w-full sm:h-[340px] lg:h-auto lg:min-h-[680px]">
+              <Image
+                src="/images/stock/hero-video-call.webp"
+                alt="A South Asian woman at home, smiling and pointing at her laptop screen during a video call."
+                fill
+                priority
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                className="object-cover object-[25%_42%] lg:object-[25%_50%]"
+              />
+              {/* Soft edge into the panel (desktop: right edge, mobile: bottom edge). */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-[linear-gradient(180deg,rgba(11,59,54,0)_0%,#0B3B36_100%)] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-28 lg:bg-[linear-gradient(90deg,rgba(11,59,54,0)_0%,#0B3B36_100%)]"
+              />
+            </div>
 
-          <div className="mx-auto flex max-w-6xl px-5 py-14 sm:py-20 lg:min-h-[620px] lg:items-center lg:justify-end lg:py-24">
-            <div className="home-reveal w-full lg:max-w-[600px]">
+            <div className="relative px-5 pb-14 pt-6 sm:pb-16 lg:flex lg:items-center lg:py-20 lg:pl-10 lg:pr-8 xl:pl-14">
+            <div className="home-reveal mx-auto w-full max-w-xl lg:mx-0 lg:max-w-[560px]">
               <h1 id="hero-title" className="font-display text-[2.5rem] font-bold leading-[1.1] tracking-[-0.01em] text-white sm:text-5xl lg:text-[3.5rem]">
                 See a doctor online, from home.
               </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
+              {/* Mobile: right padding keeps this line clear of the floating WhatsApp button. */}
+              <p className="mt-5 max-w-xl pr-16 text-lg leading-relaxed text-white/90 sm:pr-0 sm:text-xl">
                 Describe your symptoms, book a video visit, and leave with a prescription your doctor has signed.
               </p>
 
               <div className="mt-8 overflow-hidden rounded-[28px] border border-white/15 bg-white shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:mt-10">
-                <div className="bg-accent px-6 py-5 text-white sm:px-8">
+                {/* Mobile: right padding keeps the subtitle clear of the floating WhatsApp button. */}
+                <div className="bg-accent py-5 pl-6 pr-20 text-white sm:px-8">
                   <p className="text-lg font-semibold leading-snug sm:text-xl">Start your visit</p>
                   <p className="mt-1 text-sm text-white/90 sm:text-base">
                     Answer a few questions first, or choose a doctor yourself.
@@ -206,6 +209,7 @@ export default function Landing() {
                 <li className="inline-flex items-center gap-2"><FileSignature className="h-4 w-4 text-[#5EEAD4]" aria-hidden /> Signed prescriptions</li>
               </ul>
               <QuickActions />
+            </div>
             </div>
           </div>
         </section>

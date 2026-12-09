@@ -10,7 +10,7 @@ describe("company details", () => {
     const labels = companyFields().map((field) => field.label);
     expect(labels).toContain("Email");
     expect(labels).toContain("Phone");
-    expect(labels).toContain("Address");
+    expect(labels).not.toContain("Address");
     expect(labels).not.toContain("Company number");
     expect(companyFields().find((field) => field.label === "Email")?.value).toBe("hafiz8193754@gmail.com");
     expect(companyFields().find((field) => field.label === "Phone")?.value).toBe("+447878268504");

@@ -249,8 +249,8 @@ export default function Landing() {
               </li>
               <li className="home-card rounded-3xl border border-border bg-bg-surface p-6 shadow-card">
                 <Lock className="h-6 w-6 text-accent" aria-hidden />
-                <h3 className="font-display mt-4 text-xl font-bold">A UK company</h3>
-                <p className="mt-2 text-sm leading-relaxed text-text-secondary">Doctiva is based in the United Kingdom. Your visits and prescriptions stay in your account.</p>
+                <h3 className="font-display mt-4 text-xl font-bold">Contact</h3>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">Email or call if you have a question about a visit or your account.</p>
                 <CompanyInfo className="mt-4" />
               </li>
               <li className="home-card rounded-3xl border border-border bg-warm-soft p-6">

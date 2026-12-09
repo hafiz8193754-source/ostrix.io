@@ -6,7 +6,7 @@ export const isPlaceholder = false;
 
 export const COMPANY = {
   companyName: "Doctiva",
-  registeredAddress: "United Kingdom",
+  registeredAddress: "",
   companyNumber: "",
   email: "hafiz8193754@gmail.com",
   phone: "+447878268504",

@@ -28,7 +28,6 @@ export function publicPageMetadata(input: { title: string; description: string; 
 
 export function organizationJsonLd() {
   const url = siteUrl();
-  const address = { "@type": "PostalAddress", addressCountry: "United Kingdom" };
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -39,13 +38,11 @@ export function organizationJsonLd() {
         logo: `${url}/brand/icon-512.png`,
         email: COMPANY.email,
         telephone: COMPANY.phone,
-        address,
       },
       {
         "@type": "MedicalOrganization",
         name: BRAND.name,
         url,
-        address,
       },
       {
         "@type": "WebSite",

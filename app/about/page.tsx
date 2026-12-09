@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, BadgeCheck, FileSignature, Globe, Siren, Video } from "lucide-react";
+import { ArrowLeft, BadgeCheck, FileSignature, Lock, Siren, Video } from "lucide-react";
 
 import { BRAND } from "@/lib/brand";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
@@ -21,7 +21,7 @@ const POINTS = [
   { icon: Video, title: "A video visit, from home", body: "You describe your symptoms, choose a doctor, and talk by video or audio in your browser. No extra app." },
   { icon: BadgeCheck, title: "Licensed doctors", body: "We verify each doctor's registration before their profile goes live." },
   { icon: FileSignature, title: "A prescription the doctor signs", body: "AI can organise what you wrote. It does not diagnose, and it does not sign. Your doctor reviews the prescription and signs it." },
-  { icon: Globe, title: "A UK company", body: "Doctiva is based in the United Kingdom. Your visits and prescriptions stay in your account." },
+  { icon: Lock, title: "Your records", body: "Your visits and prescriptions stay in your account." },
 ];
 
 export default function AboutPage() {

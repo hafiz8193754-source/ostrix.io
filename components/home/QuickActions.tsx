@@ -30,7 +30,7 @@ export function HeaderActions() {
         </Link>
       </Button>
       <Button asChild size="sm">
-        <Link href="/signup">Sign up</Link>
+        <Link href="/signup">Register now</Link>
       </Button>
     </div>
   );

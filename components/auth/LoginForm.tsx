@@ -137,16 +137,16 @@ export function LoginForm({ initialMode = "signin" }: { initialMode?: "signin" |
           {err && <p className="text-xs text-red-400">{err}</p>}
           {notice && <p className="text-xs text-text-secondary">{notice}</p>}
           <Button type="submit" disabled={isSubmitting || (mode === "signup" && !acceptedTerms)} className="w-full justify-center">
-            {isSubmitting ? "One moment…" : mode === "signin" ? "Sign in" : "Create account"}
+            {isSubmitting ? "One moment…" : mode === "signin" ? "Sign in" : "Register now"}
           </Button>
         </form>
 
         <div className="mt-4 text-xs text-text-secondary">
           {mode === "signin" ? (
             <>
-              New here?{" "}
+              Don&apos;t have an account?{" "}
               <button className="font-semibold text-accent" onClick={() => setMode("signup")}>
-                Create an account
+                Register now
               </button>
             </>
           ) : (

@@ -379,11 +379,17 @@ export async function getOrCreateConsultation(
 export async function listPatientCare(db: SupabaseClient, userId: string) {
   const { data: patient } = await db.from("patients").select("*").eq("user_id", userId).maybeSingle();
   if (!patient) return { patient: null, appointments: [], prescriptions: [], doctors: [], intake_ids: [] as string[] };
-  const [{ data: appointments }, { data: prescriptions }] = await Promise.all([
+  const [{ data: appointments }, { data: prescriptionRows }] = await Promise.all([
     db.from("appointments").select("*").eq("patient_id", patient.id).order("appointment_date", { ascending: false }).order("appointment_time", { ascending: false }).limit(50),
-    // Patients read signed prescriptions only through the doctor-content-only view.
-    db.from("patient_prescriptions").select("*").eq("patient_id", patient.id).order("created_at", { ascending: false }).limit(50),
+    db.from("prescriptions").select("*").eq("patient_id", patient.id).eq("status", "approved").order("created_at", { ascending: false }).limit(50),
   ]);
+  // The server client may be the service role (reads the base table); a plain patient
+  // token can only read signed prescriptions through the doctor-content-only view.
+  let prescriptions = prescriptionRows;
+  if (!prescriptions?.length) {
+    const { data: viaView } = await db.from("patient_prescriptions").select("*").eq("patient_id", patient.id).order("created_at", { ascending: false }).limit(50);
+    if (viaView?.length) prescriptions = viaView;
+  }
   const doctorIds = Array.from(new Set([...(appointments || []).map((a) => a.doctor_id), ...(prescriptions || []).map((p) => p.doctor_id)]));
   const { data: doctors } = doctorIds.length
     ? await db.from("doctors").select("id, user_id, full_name, specialization, qualifications, pmdc_number, clinic_name, clinic_address, city, phone, signature_url").in("id", doctorIds)

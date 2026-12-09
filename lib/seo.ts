@@ -8,18 +8,21 @@ export const PRIVATE_ROBOTS: Metadata = { robots: { index: false, follow: false 
 
 export function publicPageMetadata(input: { title: string; description: string; path: string }): Metadata {
   const url = `${siteUrl()}${input.path}`;
+  // Page <title> gets the "— Doctiva" suffix from the root template; share
+  // previews do not, so add the brand there explicitly.
+  const shareTitle = `${input.title} — ${BRAND.name}`;
   return {
     title: input.title,
     description: input.description,
     alternates: { canonical: url },
     openGraph: {
-      title: input.title,
+      title: shareTitle,
       description: input.description,
       url,
       siteName: BRAND.name,
       type: "website",
     },
-    twitter: { card: "summary_large_image", title: input.title, description: input.description },
+    twitter: { card: "summary_large_image", title: shareTitle, description: input.description },
   };
 }
 
@@ -33,6 +36,7 @@ export function organizationJsonLd() {
         "@type": "Organization",
         name: BRAND.name,
         url,
+        logo: `${url}/brand/icon-512.png`,
         email: COMPANY.email,
         telephone: COMPANY.phone,
         address,

@@ -265,7 +265,7 @@ export default function Landing() {
         <section id="for-doctors" aria-labelledby="for-doctors-title" className="scroll-mt-24 px-5 pb-20 sm:pb-28">
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-3xl bg-accent p-8 text-accent-fg shadow-lift sm:p-14 lg:grid-cols-[1.3fr_0.7fr]">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-80">For doctors</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-95">For doctors</p>
               <h2 id="for-doctors-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">See patients by video, on the hours you set</h2>
               <ul className="mt-6 space-y-3 text-[15px] leading-relaxed opacity-90">
                 {[
@@ -281,7 +281,7 @@ export default function Landing() {
               <Link href="/doctor/register" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-bg-surface px-7 text-[15px] font-semibold text-text-primary shadow-card transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bg-surface">
                 Register as a doctor <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-              <Link href="/doctor/dashboard" className="text-sm underline-offset-4 opacity-80 hover:underline">Already registered? Doctor dashboard</Link>
+              <Link href="/doctor/dashboard" className="text-sm underline-offset-4 opacity-95 hover:underline">Already registered? Doctor dashboard</Link>
             </div>
           </div>
         </section>

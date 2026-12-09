@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { AlertTriangle, Mail, MessageCircle, Phone } from "lucide-react";
+import { AlertTriangle, Mail, Phone } from "lucide-react";
 
 import { Logo } from "@/components/brand/Logo";
 import { BRAND } from "@/lib/brand";
-import { COMPANY, whatsappLink } from "@/lib/company";
+import { COMPANY } from "@/lib/company";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
 
 const LINK = "inline-flex min-h-11 items-center rounded-md text-sm text-footer-text transition-colors hover:text-footer-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-footer-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer-bg";
@@ -46,12 +46,6 @@ export function SiteFooter() {
                   </a>
                 </li>
               ) : null}
-              <li>
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  <MessageCircle className="mr-2.5 h-4 w-4 shrink-0 text-footer-accent" aria-hidden />
-                  WhatsApp
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -103,9 +97,7 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <p className="mt-8 text-xs leading-relaxed text-footer-muted">Photos are illustrative and do not show Doctiva doctors or patients.</p>
-
-        <div className="mt-6 border-t border-footer-line pt-6 text-center sm:text-left">
+        <div className="mt-10 border-t border-footer-line pt-6 text-center sm:text-left">
           <p className="text-sm text-footer-muted">© {year} {BRAND.name}. All rights reserved.</p>
         </div>
       </div>

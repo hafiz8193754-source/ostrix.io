@@ -61,6 +61,30 @@ export const callEndSchema = z.object({
   doctor_notes: z.string().trim().max(4000).optional().or(z.literal("")),
 });
 
+const intakeText = (max: number) =>
+  z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? null : v), z.string().trim().max(max).nullable().optional());
+const intakeNum = (schema: z.ZodNumber) =>
+  z.preprocess((v) => (v === "" || v === null || v === undefined ? null : Number(v)), schema.nullable().optional());
+
+// Patient pre-visit intake (one per appointment).
+export const appointmentIntakeSchema = z.object({
+  age: intakeNum(z.number().int("Age must be a whole number.").min(0, "Enter a valid age.").max(120, "Enter a valid age.")),
+  gender: z.preprocess((v) => (v === "" ? null : v), z.enum(["male", "female", "other"]).nullable().optional()),
+  weight_kg: intakeNum(z.number().gt(0, "Enter a valid weight.").lt(400, "Enter a valid weight.")),
+  main_symptoms: z.string().trim().min(3, "Describe your main symptoms.").max(2000),
+  duration: intakeText(200),
+  severity: intakeNum(z.number().int().min(1, "Severity is 1 to 10.").max(10, "Severity is 1 to 10.")),
+  existing_conditions: intakeText(2000),
+  allergies: intakeText(1000),
+  current_medicines: intakeText(2000),
+  additional_notes: intakeText(2000),
+});
+export type AppointmentIntakeInput = z.infer<typeof appointmentIntakeSchema>;
+
+export const intakeDraftSchema = z.object({
+  appointment_id: z.string().uuid(),
+});
+
 export const prescriptionDraftSchema = z.object({
   consultation_id: z.string().uuid(),
 });

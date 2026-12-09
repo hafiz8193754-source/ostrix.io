@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getUserFromRequest } from "@/lib/serverAuth";
 import { getDoctorByUserId, getDashboardData } from "@/lib/clinical";
 import { twilioConfigured } from "@/lib/twilio";
+import { aiConfigured } from "@/lib/clinicalAI";
 
 // Not in the literal spec, but the dashboard page needs a single call that
 // (a) tells it whether the logged-in user is a registered doctor at all, and
@@ -22,5 +23,5 @@ export async function GET(request: Request) {
     .eq("status", "approved")
     .order("doctor_signed_at", { ascending: false })
     .limit(10);
-  return NextResponse.json({ doctor, todaysAppointments, upcomingAppointments, pendingPrescriptions, recentConsultations, signedPrescriptions: signedPrescriptions || [], phoneCallAvailable: twilioConfigured() });
+  return NextResponse.json({ doctor, todaysAppointments, upcomingAppointments, pendingPrescriptions, recentConsultations, signedPrescriptions: signedPrescriptions || [], phoneCallAvailable: twilioConfigured(), aiDraftAvailable: aiConfigured() });
 }

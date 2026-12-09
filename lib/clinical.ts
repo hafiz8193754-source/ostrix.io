@@ -1,4 +1,5 @@
 import { prescriptionHash, newVerifyCode } from "@/lib/signing";
+import { listIntakes, patientSafePrescription } from "@/lib/intake";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -10,6 +11,7 @@ import { requireServiceClient } from "@/lib/serverAuth";
 export { VERIFICATION_CHECKLIST_ITEMS } from "@/lib/verificationChecklist";
 import type {
   Appointment,
+  AppointmentIntake,
   AvailabilityException,
   Consultation,
   Doctor,
@@ -316,6 +318,7 @@ export type UpcomingAppointment = Appointment & {
   patient_age: number | null;
   patient_gender: string | null;
   open_consultation_id: string | null;
+  intake: AppointmentIntake | null;
 };
 
 // Every active booking from today onward (not just today) so future bookings
@@ -333,9 +336,10 @@ export async function listDoctorUpcomingAppointments(db: SupabaseClient, doctorI
   if (error || !data?.length) return [];
   const patientIds = Array.from(new Set(data.map((a) => a.patient_id)));
   const apptIds = data.map((a) => a.id);
-  const [{ data: patients }, { data: consults }] = await Promise.all([
+  const [{ data: patients }, { data: consults }, intakes] = await Promise.all([
     db.from("patients").select("id, full_name, phone, age, gender").in("id", patientIds),
     db.from("consultations").select("id, appointment_id, created_at").in("appointment_id", apptIds).order("created_at", { ascending: false }),
+    listIntakes(db, apptIds),
   ]);
   return (data as Appointment[]).map((a) => {
     const p = (patients || []).find((x) => x.id === a.patient_id);
@@ -347,6 +351,7 @@ export async function listDoctorUpcomingAppointments(db: SupabaseClient, doctorI
       patient_age: p?.age ?? null,
       patient_gender: p?.gender ?? null,
       open_consultation_id: c?.id ?? null,
+      intake: intakes.find((i) => i.appointment_id === a.id) ?? null,
     };
   });
 }
@@ -373,7 +378,7 @@ export async function getOrCreateConsultation(
 // Patient-side view: their appointments (with doctor) and approved prescriptions.
 export async function listPatientCare(db: SupabaseClient, userId: string) {
   const { data: patient } = await db.from("patients").select("*").eq("user_id", userId).maybeSingle();
-  if (!patient) return { patient: null, appointments: [], prescriptions: [], doctors: [] };
+  if (!patient) return { patient: null, appointments: [], prescriptions: [], doctors: [], intake_ids: [] as string[] };
   const [{ data: appointments }, { data: prescriptions }] = await Promise.all([
     db.from("appointments").select("*").eq("patient_id", patient.id).order("appointment_date", { ascending: false }).order("appointment_time", { ascending: false }).limit(50),
     db.from("prescriptions").select("*").eq("patient_id", patient.id).eq("status", "approved").order("created_at", { ascending: false }).limit(50),
@@ -382,10 +387,13 @@ export async function listPatientCare(db: SupabaseClient, userId: string) {
   const { data: doctors } = doctorIds.length
     ? await db.from("doctors").select("id, user_id, full_name, specialization, qualifications, pmdc_number, clinic_name, clinic_address, city, phone, signature_url").in("id", doctorIds)
     : { data: [] };
+  const intakes = await listIntakes(db, (appointments || []).map((a) => a.id));
   return {
+    intake_ids: intakes.map((i) => i.appointment_id),
     patient: patient as Patient,
     appointments: (appointments || []) as Appointment[],
-    prescriptions: (prescriptions || []) as Prescription[],
+    // Signed content only: the raw AI draft never leaves the server for a patient.
+    prescriptions: ((prescriptions || []) as Prescription[]).map(patientSafePrescription),
     doctors: (doctors || []) as Doctor[],
   };
 }

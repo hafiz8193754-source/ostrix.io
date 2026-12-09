@@ -8,6 +8,7 @@ import {
   logClinicalAudit,
 } from "@/lib/clinical";
 import { generatePrescriptionDraft } from "@/lib/clinicalAI";
+import { formatIntakeForAI, getIntake, intakeAllergies, intakeMedicines } from "@/lib/intake";
 import { transcribeAudio } from "@/lib/whisper";
 import { createNotification } from "@/lib/notifications";
 import { AUDIO_BUCKET, MAX_VISIT_AUDIO_BYTES, authorizeVisit, intakeSummaryFrom } from "@/lib/visit";
@@ -60,16 +61,19 @@ export async function POST(request: Request, { params }: { params: { id: string 
   if (doctorNotes) await db.from("consultations").update({ doctor_notes: doctorNotes }).eq("id", consultation.id);
   await logClinicalAudit(db, consultation.id, null, "system", "visit_transcribed", { length: transcript.length });
 
+  const intake = await getIntake(db, parties.appointment.id);
   try {
     const draft = await generatePrescriptionDraft({
-      intakeSummary: intakeSummaryFrom(parties.appointment.ai_symptom_analysis, parties.appointment.symptoms_description),
+      intakeSummary: [intakeSummaryFrom(parties.appointment.ai_symptom_analysis, parties.appointment.symptoms_description), intake ? formatIntakeForAI(intake) : null]
+        .filter(Boolean)
+        .join("\n"),
       callTranscript: transcript,
       visitSummary: consultation.ai_visit_summary,
       doctorNotes: doctorNotes || consultation.doctor_notes,
-      knownAllergies: parties.patient.known_allergies || [],
-      currentMedications: parties.patient.current_medications || [],
-      patientAge: parties.patient.age,
-      patientGender: parties.patient.gender,
+      knownAllergies: Array.from(new Set([...(parties.patient.known_allergies || []), ...intakeAllergies(intake)])),
+      currentMedications: Array.from(new Set([...(parties.patient.current_medications || []), ...intakeMedicines(intake)])),
+      patientAge: intake?.age ?? parties.patient.age,
+      patientGender: intake?.gender ?? parties.patient.gender,
     });
     const prescription = await savePrescriptionDraft(
       db,

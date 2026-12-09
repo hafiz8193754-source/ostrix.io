@@ -351,6 +351,25 @@ export interface Appointment {
   created_at: string;
 }
 
+// Structured pre-visit form the patient fills for one appointment.
+export interface AppointmentIntake {
+  appointment_id: string;
+  patient_id: string;
+  doctor_id: string;
+  age: number | null;
+  gender: "male" | "female" | "other" | null;
+  weight_kg: number | null;
+  main_symptoms: string;
+  duration: string | null;
+  severity: number | null;
+  existing_conditions: string | null;
+  allergies: string | null;
+  current_medicines: string | null;
+  additional_notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export type PaymentStatus = "unpaid" | "pending" | "paid" | "rejected" | "not_required";
 
 // Bank Transfer is the only payment method. Editable from /admin/payments.
@@ -416,6 +435,8 @@ export interface PrescriptionData {
   treatment_plan?: string;
   drug_interaction_warnings: string[];
   contraindication_flags: string[];
+  // AI-draft only: what the doctor should still ask. Never part of a signed prescription.
+  information_to_ask?: string[];
 }
 
 export type PrescriptionStatus = "draft" | "pending_review" | "approved" | "rejected" | "revised" | "superseded";

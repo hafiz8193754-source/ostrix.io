@@ -18,8 +18,11 @@ Files are cropped WebP. `next/image` serves AVIF and WebP. The homepage and Abou
 
 ## Homepage hero photo (December 2026)
 
+The hero image is a composite of two real Pexels photos. It is not AI-generated. It is shown sharp, with no blur, full-bleed.
+
 | File | Where used | Photographer | Source |
 | --- | --- | --- | --- |
-| `public/images/stock/hero-video-call.webp` | Homepage hero, sharp photo panel (left on desktop, band on mobile) | Mikhail Nilov (Pexels page credit; the file's embedded metadata names Ludmila Nilava) | https://www.pexels.com/photo/a-woman-engaged-in-a-video-call-using-a-laptop-9159663/ |
+| `public/images/stock/hero-doctor-on-phone.webp` | Homepage hero, base photo (hand holding a phone) | Mikhail Nilov | https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-cellphone-7681013/ |
+| `public/images/stock/hero-doctor-on-phone.webp` | Homepage hero, portrait placed on the phone screen | Usman Yousaf | https://www.pexels.com/photo/a-man-in-white-coat-shirt-wearing-black-framed-eyeglasses-6762866/ |
 
-Pexels description: "Woman working from home on a laptop, pointing at screen during a video call." Original 5848x3899, saved as a 2560x1707 WebP (about 170 KB). Shown sharp, with no blur. It replaced the AI-generated, blurred `hero-banner.webp`, which was deleted at the owner's request.
+How it was made: the phone screen of 7681013 was replaced with a perspective-matched crop of 6762866 (rounded screen corners, slightly dimmed, soft glass glare). The right edge of the background was extended by about 600 px so the phone sits left of the text. Saved as one 3000x1601 WebP. The doctor on screen is a stock portrait and does not show a Doctiva doctor, which the footer photo line already states. It replaced the earlier 9159663 photo (Mikhail Nilov), whose file was deleted.

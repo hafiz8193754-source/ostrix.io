@@ -4,6 +4,25 @@ import { hasServiceRoleKey, requireServiceClient } from "@/lib/serverAuth";
 import { enforceRateLimit, rateLimited } from "@/lib/rateLimit";
 import { CONTACT_TOPIC_VALUES } from "@/lib/contact";
 
+// Per-email limit (the proxy in front of Vercel rotates the client IP, so an
+// IP-only limit can be bypassed). Stored in api_rate_limits via the service role.
+async function emailLimitExceeded(email: string, limit = 3, windowSec = 3600): Promise<boolean> {
+  if (!hasServiceRoleKey()) return false;
+  try {
+    const db = requireServiceClient();
+    const key = `contact:email:${email}`;
+    const { data } = await db.from("api_rate_limits").select("hits, window_start").eq("bucket", key).maybeSingle();
+    const now = Date.now();
+    const start = data?.window_start ? new Date(data.window_start as string).getTime() : 0;
+    const fresh = !data || now - start >= windowSec * 1000;
+    if (!fresh && Number(data.hits) >= limit) return true;
+    await db.from("api_rate_limits").upsert({ bucket: key, hits: fresh ? 1 : Number(data!.hits) + 1, window_start: fresh ? new Date(now).toISOString() : data!.window_start });
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 const optionalText = (max: number) =>
   z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? undefined : v), z.string().trim().max(max).optional());
 
@@ -26,6 +45,9 @@ export async function POST(request: Request) {
 
   // Bot caught: pretend success so it doesn't retry, but store nothing.
   if (parsed.data.company?.trim()) return NextResponse.json({ ok: true });
+
+  if (await emailLimitExceeded(parsed.data.email.toLowerCase()))
+    return NextResponse.json({ error: "You have sent several messages recently. Please wait a while, or use WhatsApp." }, { status: 429 });
 
   if (!hasServiceRoleKey()) return NextResponse.json({ error: "The contact form is not available right now. Please use WhatsApp or email." }, { status: 503 });
 

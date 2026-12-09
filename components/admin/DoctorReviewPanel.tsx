@@ -87,25 +87,13 @@ export function DoctorReviewPanel({ doctor, accessToken, onReviewed }: DoctorRev
         <div className="flex flex-col gap-2 rounded-xl border border-border bg-bg-elevated p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">Submitted data</p>
           <SummaryRow label="Full name" value={doctor.full_name} />
-          <SummaryRow label="CNIC" value={doctor.cnic || ""} />
           <SummaryRow label="Email" value={doctor.email || ""} />
-          <SummaryRow label="Phone" value={doctor.phone} />
-          <SummaryRow label="WhatsApp" value={doctor.whatsapp || ""} />
-          <SummaryRow label="Registration number" value={doctor.pmdc_number} />
-          <SummaryRow label="Registration type" value={doctor.pmdc_registration_type || ""} />
-          <SummaryRow label="Registration expiry" value={doctor.pmdc_expiry_date || ""} />
+          <SummaryRow label="PMDC number" value={doctor.pmdc_number} />
+          <SummaryRow label="Degree" value={doctor.qualifications} />
           <SummaryRow label="Specialization" value={doctor.specialization.replace(/_/g, " ")} />
-          <SummaryRow label="Sub-specialization" value={doctor.sub_specialization || ""} />
-          <SummaryRow label="Qualifications" value={doctor.qualifications} />
-          <SummaryRow label="Graduated" value={String(doctor.year_of_graduation || "")} />
-          <SummaryRow label="Experience" value={`${doctor.experience_years} years`} />
-          <SummaryRow label="Languages" value={doctor.languages.join(", ")} />
-          <SummaryRow label="Clinic" value={doctor.clinic_name || ""} />
-          <SummaryRow label="Address" value={doctor.clinic_address || ""} />
-          <SummaryRow label="City" value={doctor.city} />
-          <SummaryRow label="Country" value={doctor.country || ""} />
-          <SummaryRow label="Fee" value={`PKR ${doctor.consultation_fee_pkr}`} />
-          <SummaryRow label="Bio" value={doctor.bio || ""} />
+          <SummaryRow label="Account holder" value={doctor.payout?.account_holder_name || ""} />
+          <SummaryRow label="Bank" value={doctor.payout?.bank_name || ""} />
+          <SummaryRow label="Account number" value={doctor.payout?.account_number || ""} />
         </div>
 
         <div className="flex flex-col gap-2 rounded-xl border border-border bg-bg-elevated p-4">

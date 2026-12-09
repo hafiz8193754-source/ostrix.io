@@ -133,51 +133,39 @@ function deriveLegacyAvailability(rows: { day_of_week: number; start_time: strin
 // runs, so there is no path by which a doctor can self-verify) plus their
 // initial weekly schedule.
 export async function registerDoctor(
-  db: SupabaseClient,userId: string, input: DoctorRegisterInput): Promise<Doctor | null> {
+  db: SupabaseClient,userId: string, input: DoctorRegisterInput & { full_name: string; email: string }): Promise<Doctor | null> {
   const admin = db;
-  const legacy = deriveLegacyAvailability(input.schedule);
   const { data, error } = await admin
     .from("doctors")
     .insert({
       user_id: userId,
       full_name: input.full_name,
-      cnic: input.cnic || null,
       email: input.email,
-      phone: input.phone,
-      whatsapp: input.whatsapp || null,
+      phone: "",
       pmdc_number: input.pmdc_number,
-      pmdc_registration_type: input.pmdc_registration_type,
-      pmdc_expiry_date: input.pmdc_expiry_date,
       specialization: input.specialization,
-      sub_specialization: input.sub_specialization || null,
       qualifications: input.qualifications,
-      year_of_graduation: input.year_of_graduation,
-      experience_years: input.experience_years,
-      languages: input.languages,
-      clinic_name: input.clinic_name,
-      clinic_address: input.clinic_address,
-      city: input.city,
-      country: input.country,
-      accepts_online: input.accepts_online,
-      accepts_walk_in: input.accepts_walk_in,
-      consultation_fee_pkr: input.consultation_fee_pkr,
-      max_daily_appointments: input.max_daily_appointments,
-      bio: input.bio || null,
-      pmdc_certificate_url: input.pmdc_certificate_url,
-      degree_certificate_url: input.degree_certificate_url,
-      cnic_front_url: input.cnic_front_url,
-      profile_photo_url: input.profile_photo_url || null,
+      experience_years: 0,
+      city: "",
+      country: "",
+      consultation_fee_pkr: 0,
       registration_status: "pending",
       pmdc_verified: false,
       is_active: false,
-      ...legacy,
     })
     .select("*")
     .single();
   if (error || !data) return null;
 
-  if (input.schedule.length) {
-    await admin.from("doctor_schedules").insert(input.schedule.map((s) => ({ doctor_id: data.id, ...s })));
+  const payout = await admin.from("doctor_payout_details").insert({
+    doctor_id: data.id,
+    account_holder_name: input.account_holder_name,
+    bank_name: input.bank_name,
+    account_number: input.account_number,
+  });
+  if (payout.error) {
+    await admin.from("doctors").delete().eq("id", data.id);
+    return null;
   }
   return data as Doctor;
 }
@@ -964,7 +952,28 @@ export async function listDoctorsByStatus(status: RegistrationStatus): Promise<D
     .eq("registration_status", status)
     .order("created_at", { ascending: false });
   if (error) return [];
-  return (data || []) as Doctor[];
+  const doctors = (data || []) as Doctor[];
+  const ids = doctors.map((doctor) => doctor.id);
+  if (!ids.length) return doctors;
+  const { data: payouts, error: payoutError } = await admin
+    .from("doctor_payout_details")
+    .select("doctor_id, account_holder_name, bank_name, account_number")
+    .in("doctor_id", ids);
+  if (payoutError || !payouts) return doctors;
+  const byDoctor = new Map(payouts.map((row) => [row.doctor_id as string, row]));
+  return doctors.map((doctor) => {
+    const payout = byDoctor.get(doctor.id);
+    return payout
+      ? {
+          ...doctor,
+          payout: {
+            account_holder_name: payout.account_holder_name as string,
+            bank_name: payout.bank_name as string,
+            account_number: payout.account_number as string,
+          },
+        }
+      : doctor;
+  });
 }
 
 export async function countDoctorsByStatus(): Promise<Record<RegistrationStatus, number>> {

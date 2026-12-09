@@ -240,6 +240,11 @@ export interface Doctor {
   cnic_front_url: string | null;
   profile_photo_url: string | null;
   languages: string[];
+  payout?: {
+    account_holder_name: string;
+    bank_name: string;
+    account_number: string;
+  } | null;
 
   // Presence — automatic, operational, carries no legal/verification weight.
   is_online: boolean;

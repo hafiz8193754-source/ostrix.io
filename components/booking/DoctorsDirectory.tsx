@@ -72,7 +72,7 @@ export function DoctorsDirectory({ doctors, initialSpecialty = "" }: { doctors: 
                   <span className="break-words">{doctorName(d.full_name)}</span>
                   <span className="inline-flex items-center gap-0.5 text-xs font-medium text-accent"><BadgeCheck className="h-4 w-4" aria-hidden /> Licensed</span>
                 </h2>
-                <p className="text-sm text-text-secondary">{specialtyLabel(d.specialization)} · {d.city}{d.country ? `, ${d.country}` : ""}</p>
+                <p className="text-sm text-text-secondary">{[specialtyLabel(d.specialization), d.city, d.country].filter(Boolean).join(" · ")}</p>
                 <p className="text-sm text-text-muted">Reg. {d.pmdc_number}</p>
                 <div className="mt-2 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <span className="text-sm font-semibold text-text-primary">

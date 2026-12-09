@@ -1,6 +1,9 @@
 import { z } from "zod";
 
-import { cnicError, isPakistan, licenseError, normalizeCountry, phoneError } from "@/lib/countries";
+import { SPECIALIZATIONS } from "@/components/doctor/registration/types";
+import { normalizeCountry } from "@/lib/countries";
+
+const SPECIALTY_KEYS = new Set<string>(SPECIALIZATIONS.map(([key]) => key));
 
 // ---------- Doctor & Clinical Agent ----------
 
@@ -104,74 +107,27 @@ export const scheduleRowSchema = z.object({
 });
 export type ScheduleRowInput = z.infer<typeof scheduleRowSchema>;
 
-// Full 6-step registration wizard payload. pmdc_verified/registration_status/
-// verified_at/verified_by/is_active are deliberately NOT fields on this schema
-// — a doctor can never set them through this route no matter what the client
-// sends, since zod strips unknown keys by default and the route additionally
-// deletes them from the raw body before parsing (belt and suspenders).
+// Short doctor registration. Name and email come from the signed-in account
+// on the server. Bank fields are stored in doctor_payout_details, not on the
+// public doctor row. Verification columns are still absent from this schema.
+const PMDC_RE = /^\d{5,7}(-[A-Za-z])?$/;
+const PAYOUT_ACCOUNT_RE = /^[A-Za-z0-9]{6,34}$/;
+
 export const doctorRegisterSchema = z.object({
-  // Step 1 — Account & Identity
-  full_name: z.string().trim().min(3, "Enter the name as printed on your medical registration."),
-  cnic: z.string().trim().max(40),
-  email: z.string().trim().email("Enter a valid email address."),
-  phone: z.string().trim().min(1, "Enter a phone number."),
-  whatsapp: z.string().trim().max(30).optional().or(z.literal("")),
-  country: z.string().trim().min(1, "Choose a country."),
-
-  // Step 2 — Professional Credentials. Pakistan keeps the PMDC format;
-  // every other country sends its own medical license number.
-  pmdc_number: z.string().trim().min(1, "Enter your registration number.").max(40),
-  pmdc_registration_type: z.enum(["provisional", "full", "specialist"]),
-  pmdc_expiry_date: z.string().trim().min(1, "Pick the registration expiry date."),
-  specialization: z.string().trim().min(1, "Pick a specialization."),
-  sub_specialization: z.string().trim().max(120).optional().or(z.literal("")),
-  qualifications: z.string().trim().min(1, "Qualifications are required."),
-  year_of_graduation: z.coerce.number().int().min(1960, "Enter a valid graduation year."),
-  experience_years: z.coerce.number().int().min(0).max(60),
-  languages: z.array(z.string()).min(1).default(["English", "Urdu"]),
-
-  // Step 3 — Practice Details
-  clinic_name: z.string().trim().min(1, "Clinic/hospital name is required."),
-  clinic_address: z.string().trim().min(1, "Address is required."),
-  city: z.string().trim().min(1, "City is required."),
-  accepts_online: z.boolean().default(true),
-  accepts_walk_in: z.boolean().default(true),
-  consultation_fee_pkr: z.coerce.number().int().min(0).max(100000),
-  max_daily_appointments: z.coerce.number().int().positive().default(20),
-  bio: z.string().trim().max(500).optional().or(z.literal("")),
-
-  // Step 4 — Documents. Files are uploaded to Supabase Storage client-side
-  // first (see components/doctor/registration/StepDocuments.tsx) — only the
-  // resulting object paths travel through this API.
-  pmdc_certificate_url: z.string().trim().min(1, "Upload your medical license certificate."),
-  degree_certificate_url: z.string().trim().min(1, "Upload your degree certificate."),
-  cnic_front_url: z.string().trim(),
-  profile_photo_url: z.string().trim().optional().or(z.literal("")),
-
-  // Step 5 — Weekly Schedule
-  schedule: z.array(scheduleRowSchema).min(1, "Add at least one available day."),
-
-  // Step 6 — Declarations
-  declaration_pmdc_valid: z.literal(true, { errorMap: () => ({ message: "This declaration is required." }) }),
-  declaration_ai_responsibility: z.literal(true, { errorMap: () => ({ message: "This declaration is required." }) }),
-  declaration_terms: z.literal(true, { errorMap: () => ({ message: "This declaration is required." }) }),
-}).superRefine((data, ctx) => {
-  if (!normalizeCountry(data.country)) {
-    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["country"], message: "Choose a country." });
-  }
-  const phone = phoneError(data.country, data.phone);
-  if (phone) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["phone"], message: phone });
-  if (data.whatsapp?.trim()) {
-    const whatsapp = phoneError(data.country, data.whatsapp);
-    if (whatsapp) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["whatsapp"], message: whatsapp });
-  }
-  const license = licenseError(data.country, data.pmdc_number);
-  if (license) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["pmdc_number"], message: license });
-  const cnic = cnicError(data.country, data.cnic);
-  if (cnic) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["cnic"], message: cnic });
-  if (isPakistan(data.country) && !data.cnic_front_url.trim()) {
-    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["cnic_front_url"], message: "Upload your CNIC." });
-  }
+  full_name: z.string().trim().max(120).optional().or(z.literal("")),
+  pmdc_number: z
+    .string()
+    .trim()
+    .regex(PMDC_RE, "Registration number should look like 12345-P or 123456."),
+  qualifications: z.string().trim().min(2, "Enter your degree, for example MBBS or FCPS.").max(120),
+  specialization: z.string().trim().refine((value) => SPECIALTY_KEYS.has(value), "Pick a specialization."),
+  account_holder_name: z.string().trim().min(2, "Enter the account holder name.").max(120),
+  bank_name: z.string().trim().min(2, "Enter the bank name.").max(120),
+  account_number: z
+    .string()
+    .trim()
+    .transform((value) => value.replace(/\s+/g, ""))
+    .pipe(z.string().regex(PAYOUT_ACCOUNT_RE, "Enter an account number or IBAN using 6–34 letters or numbers.")),
 });
 export type DoctorRegisterInput = z.infer<typeof doctorRegisterSchema>;
 

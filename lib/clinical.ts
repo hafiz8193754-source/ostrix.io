@@ -381,7 +381,8 @@ export async function listPatientCare(db: SupabaseClient, userId: string) {
   if (!patient) return { patient: null, appointments: [], prescriptions: [], doctors: [], intake_ids: [] as string[] };
   const [{ data: appointments }, { data: prescriptions }] = await Promise.all([
     db.from("appointments").select("*").eq("patient_id", patient.id).order("appointment_date", { ascending: false }).order("appointment_time", { ascending: false }).limit(50),
-    db.from("prescriptions").select("*").eq("patient_id", patient.id).eq("status", "approved").order("created_at", { ascending: false }).limit(50),
+    // Patients read signed prescriptions only through the doctor-content-only view.
+    db.from("patient_prescriptions").select("*").eq("patient_id", patient.id).order("created_at", { ascending: false }).limit(50),
   ]);
   const doctorIds = Array.from(new Set([...(appointments || []).map((a) => a.doctor_id), ...(prescriptions || []).map((p) => p.doctor_id)]));
   const { data: doctors } = doctorIds.length
@@ -527,8 +528,10 @@ export async function getPrescription(
   db: SupabaseClient,prescriptionId: string): Promise<Prescription | null> {
   const admin = db;
   const { data, error } = await admin.from("prescriptions").select("*").eq("id", prescriptionId).maybeSingle();
-  if (error || !data) return null;
-  return data as Prescription;
+  if (!error && data) return data as Prescription;
+  // Not the doctor: a patient can only see their own SIGNED prescription, via the view.
+  const { data: own } = await admin.from("patient_prescriptions").select("*").eq("id", prescriptionId).maybeSingle();
+  return own ? patientSafePrescription(own as Prescription) : null;
 }
 
 export async function listPendingPrescriptions(

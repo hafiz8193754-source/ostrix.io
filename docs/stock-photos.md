@@ -15,3 +15,11 @@ Pexels license: https://www.pexels.com/license/
 | `public/images/stock/login-desk.webp` | Sign in and create account | Julia M Cameron | https://www.pexels.com/photo/person-writing-on-notebook-4144923/ |
 
 Files are cropped WebP. `next/image` serves AVIF and WebP. The homepage and About photos load immediately so they are painted with the page. The only on-page credit is one footer line: photos are illustrative and do not show Doctiva doctors or patients. Photographer credits stay in this file.
+
+## Homepage hero background (December 2026)
+
+| File | Where used | Source |
+| --- | --- | --- |
+| `public/images/stock/hero-banner.webp` | Homepage hero, full-bleed blurred background | AI-generated image (created with the built-in image generation tool on 2026-12-09), not a stock photo and not a real person |
+
+The image shows a South Asian woman at home on a video call with a doctor on her phone. It was generated because no suitable free Pexels/Unsplash photo with a South Asian telehealth scene could be found. The 1280x720 original was upscaled to 2560x1440 and blurred before it was saved as WebP (about 24 KB), so the browser does no blur work and the LCP stays fast. The photo is decorative (`alt=""`, `aria-hidden`). It is illustrative only and does not show a Doctiva doctor or patient.

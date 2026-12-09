@@ -11,7 +11,7 @@ import { EMERGENCY_NOTICE } from "@/lib/emergency";
 import { siteUrl } from "@/lib/site";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
-import { LICENSING_NOTE } from "@/lib/company";
+import { LICENSING_NOTE, whatsappLink } from "@/lib/company";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
 import { HeaderActions, QuickActions } from "@/components/home/QuickActions";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -135,37 +135,77 @@ export default function Landing() {
       </header>
 
       <main id="main">
-        <section className="relative overflow-hidden bg-mesh px-5 pb-16 pt-10 sm:pb-24 sm:pt-16">
-          <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <div className="home-reveal">
-              <h1 className="font-display text-[2.5rem] font-extrabold sm:text-6xl">
-                See a doctor online, <span className="text-gradient">from home.</span>
+        <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[#2b2a2e]">
+          {/* Full-bleed, pre-blurred background photo (blur is baked into the file so the browser does no filter work). */}
+          <Image
+            src="/images/stock/hero-banner.webp"
+            alt=""
+            aria-hidden
+            fill
+            priority
+            decoding="sync"
+            sizes="100vw"
+            className="-z-20 object-cover object-[28%_center] sm:object-center"
+          />
+          {/* Darkening overlay keeps white text at WCAG AA contrast or better across the photo. */}
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(12,12,14,0.42)_0%,rgba(12,12,14,0.36)_100%)] lg:bg-[linear-gradient(90deg,rgba(12,12,14,0.2)_0%,rgba(12,12,14,0.3)_40%,rgba(12,12,14,0.45)_100%)]"
+          />
+
+          <div className="mx-auto flex max-w-6xl px-5 py-14 sm:py-20 lg:min-h-[620px] lg:items-center lg:justify-end lg:py-24">
+            <div className="home-reveal w-full lg:max-w-[600px]">
+              <h1 id="hero-title" className="font-display text-[2.5rem] font-bold leading-[1.1] tracking-[-0.01em] text-white sm:text-5xl lg:text-[3.5rem]">
+                See a doctor online, from home.
               </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-secondary">
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
                 Describe your symptoms, book a video visit, and leave with a prescription your doctor has signed.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button asChild size="lg">
-                  <Link href="/triage">Start with symptoms <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/doctors">Browse doctors</Link>
-                </Button>
+
+              <div className="mt-8 overflow-hidden rounded-[28px] border border-white/15 bg-white shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:mt-10">
+                <div className="bg-accent px-6 py-5 text-white sm:px-8">
+                  <p className="text-lg font-semibold leading-snug sm:text-xl">Start your visit</p>
+                  <p className="mt-1 text-sm text-white/90 sm:text-base">
+                    Answer a few questions first, or choose a doctor yourself.
+                  </p>
+                </div>
+                <div className="flex flex-col gap-3 px-6 py-6 sm:flex-row sm:px-8 sm:py-7">
+                  <Button
+                    asChild
+                    size="lg"
+                    className="h-14 w-full rounded-full px-7 text-base font-semibold sm:flex-1 focus-visible:ring-offset-white"
+                  >
+                    <Link href="/triage">Start with symptoms <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+                  </Button>
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="h-14 w-full rounded-full border-2 border-accent/30 px-7 text-base font-semibold text-accent hover:border-accent sm:flex-1 focus-visible:ring-offset-white"
+                  >
+                    <Link href="/doctors">Browse doctors</Link>
+                  </Button>
+                </div>
+                {/* Mobile: left-aligned with extra right padding so the floating WhatsApp button (bottom-right) never covers the link. */}
+                <div className="border-t border-border-subtle py-4 pl-6 pr-24 text-left text-sm text-text-secondary sm:px-8 sm:text-center">
+                  Prefer to chat?{" "}
+                  <a
+                    href={whatsappLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    Message us on WhatsApp
+                  </a>
+                </div>
               </div>
-              <p className="mt-6 text-sm text-text-secondary">Licensed doctors · Video visits · Signed prescriptions</p>
+
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-white sm:text-[15px]" aria-label="Why patients use Doctiva">
+                <li className="inline-flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-[#5EEAD4]" aria-hidden /> Licensed doctors</li>
+                <li className="inline-flex items-center gap-2"><Video className="h-4 w-4 text-[#5EEAD4]" aria-hidden /> Video visits</li>
+                <li className="inline-flex items-center gap-2"><FileSignature className="h-4 w-4 text-[#5EEAD4]" aria-hidden /> Signed prescriptions</li>
+              </ul>
               <QuickActions />
-            </div>
-            <div className="home-reveal home-delay-2 relative mx-auto w-full max-w-[560px]">
-              <Image
-                src="/images/stock/hero-consult.webp"
-                alt="A clinician on a laptop video call with someone who is at home, in a bright room."
-                width={1800}
-                height={1350}
-                priority
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift"
-              />
             </div>
           </div>
         </section>

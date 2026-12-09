@@ -105,7 +105,7 @@ const NAV = [
   { href: "#care", label: "What we help with" },
   { href: "#what-you-get", label: "What you get" },
   { href: "#for-doctors", label: "For doctors" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Landing() {
@@ -118,14 +118,18 @@ export default function Landing() {
           <Link href="/" aria-label={`${BRAND.name} home`}><Logo size="sm" compactOnMobile /></Link>
           <nav aria-label="Main" className="hidden items-center gap-6 text-sm font-medium text-text-secondary lg:flex">
             {NAV.map((item) => (
-              <a key={item.href} href={item.href} className="transition-colors hover:text-accent">{item.label}</a>
+              item.href.startsWith("/")
+                ? <Link key={item.href} href={item.href} className="transition-colors hover:text-accent">{item.label}</Link>
+                : <a key={item.href} href={item.href} className="transition-colors hover:text-accent">{item.label}</a>
             ))}
           </nav>
           <HeaderActions />
         </div>
         <nav aria-label="On this page" className="flex flex-wrap gap-x-4 gap-y-1 px-5 pb-3 text-sm font-medium text-text-secondary lg:hidden">
           {NAV.map((item) => (
-            <a key={item.href} href={item.href} className="shrink-0 py-1 hover:text-accent">{item.label}</a>
+            item.href.startsWith("/")
+              ? <Link key={item.href} href={item.href} className="shrink-0 py-1 hover:text-accent">{item.label}</Link>
+              : <a key={item.href} href={item.href} className="shrink-0 py-1 hover:text-accent">{item.label}</a>
           ))}
         </nav>
       </header>

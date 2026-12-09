@@ -74,7 +74,7 @@ export function SiteFooter() {
               <ul className="mt-3 flex flex-col">
                 <li><Link href="/about" className={LINK}>About</Link></li>
                 {email ? (
-                  <li><a href={`mailto:${email}`} className={LINK}>Contact</a></li>
+                  <li><Link href="/contact" className={LINK}>Contact</Link></li>
                 ) : null}
               </ul>
             </nav>

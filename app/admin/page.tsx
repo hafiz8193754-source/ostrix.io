@@ -9,18 +9,21 @@ import { Logo } from "@/components/brand/Logo";
 import { DoctorVerificationPanel } from "@/components/admin/DoctorVerificationPanel";
 import { PaymentsPanel } from "@/components/admin/PaymentsPanel";
 import { Segmented, Skeleton } from "@/components/admin/ui";
+import { ContactMessagesPanel } from "@/components/admin/ContactMessagesPanel";
 
-type Tab = "doctors" | "payments";
+type Tab = "doctors" | "payments" | "messages";
 const TABS: { id: Tab; label: string }[] = [
   { id: "doctors", label: "Doctors" },
   { id: "payments", label: "Payments" },
+  { id: "messages", label: "Messages" },
 ];
 
 function AdminHub() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const tab: Tab = params.get("tab") === "payments" ? "payments" : "doctors";
+  const tabParam = params.get("tab");
+  const tab: Tab = tabParam === "payments" || tabParam === "messages" ? tabParam : "doctors";
   const { session } = useRequireSession();
   const [authorized, setAuthorized] = useState<boolean | null>(null);
   const [summary, setSummary] = useState<{ pendingDoctors: number; pendingPayments: number } | null>(null);
@@ -156,16 +159,18 @@ function AdminHub() {
         <Segmented
           label="Admin sections"
           size="md"
-          items={TABS.map((t) => ({ id: t.id, label: t.label, count: t.id === "doctors" ? summary?.pendingDoctors ?? 0 : summary?.pendingPayments ?? 0 }))}
+          items={TABS.map((t) => ({ id: t.id, label: t.label, count: t.id === "doctors" ? summary?.pendingDoctors ?? 0 : t.id === "payments" ? summary?.pendingPayments ?? 0 : 0 }))}
           value={tab}
           onChange={selectTab}
         />
 
-        <div role="tabpanel" aria-label={tab === "doctors" ? "Doctors" : "Payments"}>
+        <div role="tabpanel" aria-label={tab === "doctors" ? "Doctors" : tab === "payments" ? "Payments" : "Messages"}>
           {tab === "doctors" ? (
             <DoctorVerificationPanel session={session} onUnauthorized={unauthorized} onCountsChange={onDoctorCounts} />
-          ) : (
+          ) : tab === "payments" ? (
             <PaymentsPanel session={session} onUnauthorized={unauthorized} onCountsChange={onPaymentCounts} />
+          ) : (
+            <ContactMessagesPanel session={session} onUnauthorized={unauthorized} />
           )}
         </div>
       </main>

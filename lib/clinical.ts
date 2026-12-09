@@ -147,7 +147,6 @@ export async function registerDoctor(
       qualifications: input.qualifications,
       experience_years: 0,
       city: "",
-      country: "",
       consultation_fee_pkr: 0,
       registration_status: "pending",
       pmdc_verified: false,

@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { ExternalLink, CheckCircle2, HelpCircle, XCircle, Ban, Loader2 } from "lucide-react";
 
-import { supabase } from "@/lib/supabaseClient";
+import { VERIFICATION_CHECKLIST_ITEMS } from "@/lib/verificationChecklist";
 import { VerificationChecklist } from "./VerificationChecklist";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { Doctor } from "@/types";
 
 interface DoctorReviewPanelProps {
@@ -13,13 +12,6 @@ interface DoctorReviewPanelProps {
   accessToken: string;
   onReviewed: (doctor: Doctor) => void;
 }
-
-const DOCS: { key: "pmdc_certificate_url" | "degree_certificate_url" | "cnic_front_url" | "profile_photo_url"; label: string }[] = [
-  { key: "pmdc_certificate_url", label: "Registration certificate" },
-  { key: "degree_certificate_url", label: "Degree certificate" },
-  { key: "cnic_front_url", label: "CNIC front" },
-  { key: "profile_photo_url", label: "Profile photo" },
-];
 
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
@@ -38,19 +30,9 @@ export function DoctorReviewPanel({ doctor, accessToken, onReviewed }: DoctorRev
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [previewLoading, setPreviewLoading] = useState<string | null>(null);
 
   function toggleChecklist(key: string) {
     setChecked((c) => (c.includes(key) ? c.filter((k) => k !== key) : [...c, key]));
-  }
-
-  async function openDocument(path: string) {
-    setPreviewLoading(path);
-    const { data } = await supabase.storage.from("doctor-documents").createSignedUrl(path, 300);
-    setPreviewLoading(null);
-    if (data?.signedUrl) setPreviewUrl(data.signedUrl);
-    else setError("Could not load that document.");
   }
 
   async function act(action: "approve" | "request_info" | "reject" | "suspend") {
@@ -78,7 +60,7 @@ export function DoctorReviewPanel({ doctor, accessToken, onReviewed }: DoctorRev
     setSubmitting(false);
   }
 
-  const allChecked = checked.length >= 7;
+  const allChecked = checked.length >= VERIFICATION_CHECKLIST_ITEMS.length;
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -94,24 +76,6 @@ export function DoctorReviewPanel({ doctor, accessToken, onReviewed }: DoctorRev
           <SummaryRow label="Account holder" value={doctor.payout?.account_holder_name || ""} />
           <SummaryRow label="Bank" value={doctor.payout?.bank_name || ""} />
           <SummaryRow label="Account number" value={doctor.payout?.account_number || ""} />
-        </div>
-
-        <div className="flex flex-col gap-2 rounded-xl border border-border bg-bg-elevated p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">Documents</p>
-          {DOCS.map((doc) => {
-            const path = doctor[doc.key] as string | null;
-            return (
-              <button
-                key={doc.key}
-                disabled={!path || previewLoading === path}
-                onClick={() => path && openDocument(path)}
-                className="flex items-center justify-between rounded-2xl border border-border bg-bg-surface shadow-card px-3 py-2 text-xs text-text-secondary hover:border-accent hover:text-text-primary disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                {doc.label}
-                {previewLoading === path ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ExternalLink className="h-3.5 w-3.5" />}
-              </button>
-            );
-          })}
         </div>
       </div>
 
@@ -192,19 +156,6 @@ export function DoctorReviewPanel({ doctor, accessToken, onReviewed }: DoctorRev
           </div>
         )}
       </div>
-
-      <Dialog open={!!previewUrl} onOpenChange={(open) => !open && setPreviewUrl(null)}>
-        <DialogContent className="max-w-2xl">
-          <DialogTitle>Document preview</DialogTitle>
-          {previewUrl &&
-            (previewUrl.includes(".pdf") ? (
-              <iframe src={previewUrl} className="h-[70vh] w-full rounded-lg border border-border" />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={previewUrl} alt="Document" className="max-h-[70vh] w-full rounded-lg object-contain" />
-            ))}
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

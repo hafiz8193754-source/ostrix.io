@@ -21,6 +21,13 @@ interface Draft {
   full_name: string;
 }
 
+interface SavedDraft {
+  pmdc_number: string;
+  qualifications: string;
+  specialization: string;
+  full_name: string;
+}
+
 const EMPTY: Draft = {
   pmdc_number: "",
   qualifications: "",
@@ -91,15 +98,12 @@ export default function DoctorRegister() {
       try {
         const saved = localStorage.getItem(DRAFT_KEY);
         if (saved) {
-          const parsed = JSON.parse(saved) as Partial<Draft>;
+          const parsed = JSON.parse(saved) as Partial<SavedDraft>;
           setDraft({
             ...EMPTY,
             pmdc_number: String(parsed.pmdc_number || ""),
             qualifications: String(parsed.qualifications || ""),
             specialization: String(parsed.specialization || ""),
-            account_holder_name: String(parsed.account_holder_name || ""),
-            bank_name: String(parsed.bank_name || ""),
-            account_number: String(parsed.account_number || ""),
             full_name: name || String(parsed.full_name || ""),
           });
         } else if (name) {
@@ -114,8 +118,14 @@ export default function DoctorRegister() {
   useEffect(() => {
     if (!session || hasProfile) return;
     const timer = setTimeout(() => {
+      const saved: SavedDraft = {
+        pmdc_number: draft.pmdc_number,
+        qualifications: draft.qualifications,
+        specialization: draft.specialization,
+        full_name: draft.full_name,
+      };
       try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(saved));
       } catch {
         // Draft saving is best-effort.
       }
@@ -211,20 +221,6 @@ export default function DoctorRegister() {
       <div>
         <h1 className="font-display text-2xl font-bold text-text-primary">Register as a doctor</h1>
         <p className="mt-1 text-sm text-text-secondary">Three details, then we review your registration.</p>
-      </div>
-
-      <div>
-        <p id={`${formId}-progress`} className="text-xs font-medium text-text-secondary">Step 1 of 1</p>
-        <div
-          role="progressbar"
-          aria-valuenow={1}
-          aria-valuemin={1}
-          aria-valuemax={1}
-          aria-labelledby={`${formId}-progress`}
-          className="mt-2 h-1.5 overflow-hidden rounded-full bg-bg-elevated"
-        >
-          <div className="h-full w-full bg-accent" />
-        </div>
       </div>
 
       <form onSubmit={submit} className="flex flex-col gap-8" noValidate>

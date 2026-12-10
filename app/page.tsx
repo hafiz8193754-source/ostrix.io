@@ -9,11 +9,11 @@ import {
 import { BRAND } from "@/lib/brand";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
 import { siteUrl } from "@/lib/site";
-import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import { LICENSING_NOTE, whatsappLink } from "@/lib/company";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
-import { HeaderActions, QuickActions } from "@/components/home/QuickActions";
+import { QuickActions } from "@/components/home/QuickActions";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
 const DESCRIPTION =
@@ -100,39 +100,13 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-const NAV = [
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#care", label: "What we help with" },
-  { href: "#what-you-get", label: "What you get" },
-  { href: "#for-doctors", label: "For doctors" },
-  { href: "/contact", label: "Contact" },
-];
 
 export default function Landing() {
   return (
     <div className="min-h-screen text-text-primary">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-bg-surface focus:px-3 focus:py-2">Skip to content</a>
 
-      <header className="sticky top-0 z-40 border-b border-border-subtle/70 bg-bg-base/80 backdrop-blur-lg">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-          <Link href="/" aria-label={`${BRAND.name} home`}><Logo size="sm" compactOnMobile /></Link>
-          <nav aria-label="Main" className="hidden items-center gap-6 text-sm font-medium text-text-secondary lg:flex">
-            {NAV.map((item) => (
-              item.href.startsWith("/")
-                ? <Link key={item.href} href={item.href} className="transition-colors hover:text-accent">{item.label}</Link>
-                : <a key={item.href} href={item.href} className="transition-colors hover:text-accent">{item.label}</a>
-            ))}
-          </nav>
-          <HeaderActions />
-        </div>
-        <nav aria-label="On this page" className="flex flex-wrap gap-x-4 gap-y-1 px-5 pb-3 text-sm font-medium text-text-secondary lg:hidden">
-          {NAV.map((item) => (
-            item.href.startsWith("/")
-              ? <Link key={item.href} href={item.href} className="shrink-0 py-1 hover:text-accent">{item.label}</Link>
-              : <a key={item.href} href={item.href} className="shrink-0 py-1 hover:text-accent">{item.label}</a>
-          ))}
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="main">
         <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[#1c2125]">

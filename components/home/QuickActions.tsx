@@ -2,39 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CalendarDays, MessageSquare, Stethoscope, LogIn } from "lucide-react";
+import { CalendarDays, MessageSquare, Stethoscope } from "lucide-react";
 
 import { supabase } from "@/lib/supabaseClient";
 import { Button } from "@/components/ui/button";
 import { useAuthSession } from "@/lib/useAuthSession";
-
-// Header actions: signed-out visitors see "Sign in"; signed-in users get
-// their quick actions (consult, my care, doctor dashboard for doctors).
-export function HeaderActions() {
-  const { status } = useAuthSession();
-  if (status === "loading") {
-    return <div className="h-8 w-24" aria-hidden />;
-  }
-  if (status === "authenticated") {
-    return (
-      <Button asChild size="sm">
-        <Link href="/my-care">My care</Link>
-      </Button>
-    );
-  }
-  return (
-    <div className="flex items-center gap-2">
-      <Button asChild size="sm" variant="outline">
-        <Link href="/login">
-          <LogIn className="mr-1.5 h-4 w-4" aria-hidden /> Sign in
-        </Link>
-      </Button>
-      <Button asChild size="sm">
-        <Link href="/signup">Register now</Link>
-      </Button>
-    </div>
-  );
-}
 
 export function QuickActions() {
   const { status, session } = useAuthSession();

@@ -1,3 +1,4 @@
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, HelpCircle, Mail, MessageCircle, Phone, Stethoscope, UserPlus } from "lucide-react";
@@ -6,8 +7,6 @@ import { BRAND } from "@/lib/brand";
 import { COMPANY, whatsappLink } from "@/lib/company";
 import { publicPageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
-import { Logo } from "@/components/brand/Logo";
-import { HeaderActions } from "@/components/home/QuickActions";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ContactForm } from "@/components/contact/ContactForm";
 
@@ -18,14 +17,6 @@ export const metadata: Metadata = publicPageMetadata({
   description: DESCRIPTION,
   path: "/contact",
 });
-
-const NAV = [
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/#care", label: "What we help with" },
-  { href: "/#what-you-get", label: "What you get" },
-  { href: "/#for-doctors", label: "For doctors" },
-  { href: "/contact", label: "Contact" },
-];
 
 function displayPhone(raw: string): string {
   const digits = raw.replace(/\D/g, "");
@@ -65,38 +56,7 @@ export default function ContactPage() {
     <div className="flex min-h-screen flex-col text-text-primary">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
-      <header className="sticky top-0 z-40 border-b border-border-subtle/70 bg-bg-base/80 backdrop-blur-lg">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-          <Link href="/" aria-label={`${BRAND.name} home`}>
-            <Logo size="sm" compactOnMobile />
-          </Link>
-          <nav aria-label="Main" className="hidden items-center gap-6 text-sm font-medium text-text-secondary lg:flex">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={item.href === "/contact" ? "page" : undefined}
-                className={item.href === "/contact" ? "text-accent" : "transition-colors hover:text-accent"}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <HeaderActions />
-        </div>
-        <nav aria-label="On this site" className="flex flex-wrap gap-x-4 gap-y-1 px-5 pb-3 text-sm font-medium text-text-secondary lg:hidden">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={item.href === "/contact" ? "page" : undefined}
-              className={item.href === "/contact" ? "shrink-0 py-1 text-accent" : "shrink-0 py-1 hover:text-accent"}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main className="flex-1">
         <section className="relative overflow-hidden bg-mesh px-5 pb-10 pt-10 sm:pb-14 sm:pt-16">
@@ -202,7 +162,7 @@ export default function ContactPage() {
             <h2 id="contact-links" className="font-display text-2xl font-bold sm:text-3xl">Quick links</h2>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               {[
-                { href: "/doctors", icon: Stethoscope, title: "Doctors", body: "See verified doctors and book a visit." },
+                { href: "/doctors", icon: Stethoscope, title: "Find a Doctor", body: "See verified doctors and book a visit." },
                 { href: "/doctor/register", icon: UserPlus, title: "Join Doctiva", body: "Register as a doctor and take online visits." },
                 { href: "/#faq", icon: HelpCircle, title: "FAQ", body: "Answers to common questions before you book." },
               ].map(({ href, icon: Icon, title, body }) => (

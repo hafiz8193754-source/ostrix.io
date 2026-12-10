@@ -7,7 +7,7 @@ import { COMPANY } from "@/lib/company";
 import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = publicPageMetadata({
-  title: "Refunds",
+  title: "Refund Policy",
   description: `When a bank-transfer consultation fee on ${BRAND.name} is refunded, and how to ask for one.`,
   path: "/refund",
 });

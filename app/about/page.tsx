@@ -1,18 +1,18 @@
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, BadgeCheck, FileSignature, Lock, Siren, Video } from "lucide-react";
+import { BadgeCheck, FileSignature, Lock, Siren, Video } from "lucide-react";
 
 import { BRAND } from "@/lib/brand";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
 import { publicPageMetadata } from "@/lib/seo";
-import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
 export const metadata: Metadata = publicPageMetadata({
-  title: "About",
+  title: "About Us",
   description: `${BRAND.name} is an online doctor service. Describe your symptoms, book a video visit, and receive a prescription your doctor signs.`,
   path: "/about",
 });
@@ -27,11 +27,8 @@ const POINTS = [
 export default function AboutPage() {
   return (
     <div className="flex min-h-screen flex-col">
+    <SiteHeader />
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">
-      <div className="flex items-center justify-between">
-        <Link href="/" aria-label={`${BRAND.name} home`}><Logo size="sm" withWordmark /></Link>
-        <Link href="/" className="flex items-center gap-1 text-sm text-text-secondary hover:text-accent"><ArrowLeft className="h-4 w-4" aria-hidden /> Home</Link>
-      </div>
       <header>
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">About</p>
         <h1 className="font-display mt-3 text-4xl font-bold sm:text-5xl">A doctor, on a video call, from wherever you are.</h1>

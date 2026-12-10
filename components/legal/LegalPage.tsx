@@ -1,22 +1,14 @@
-import Link from "next/link";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import type { ReactNode } from "react";
 
-import { Logo } from "@/components/brand/Logo";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BRAND } from "@/lib/brand";
 
 export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
+    <SiteHeader />
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">
-      <div className="flex items-center justify-between">
-        <Link href="/" aria-label={`${BRAND.name} home`}>
-          <Logo size="sm" withWordmark />
-        </Link>
-        <Link href="/" className="text-sm text-text-secondary hover:text-accent">
-          Home
-        </Link>
-      </div>
       <header>
         <h1 className="font-display text-4xl font-bold text-text-primary">{title}</h1>
         <p className="mt-2 text-sm text-text-muted">Last updated {updated}</p>

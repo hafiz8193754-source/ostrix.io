@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowLeft, Loader2, Stethoscope } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { AlertTriangle, Loader2, Stethoscope } from "lucide-react";
 
-import { useRequireSession } from "@/lib/useAuthSession";
-import { Logo } from "@/components/brand/Logo";
+import { useAuthSession } from "@/lib/useAuthSession";
+import { loginPathFor } from "@/lib/authGate";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { VoiceRecordButton } from "@/components/shared/VoiceRecordButton";
 import { DoctorDirectory } from "@/components/doctor/DoctorDirectory";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
@@ -19,6 +22,9 @@ type TriageResponse = {
   doctors: DoctorWithPresence[];
   disclaimer: string;
 };
+
+// Signed-out visitors can run the symptom check. The result is kept in this tab so it survives the sign-in step at booking.
+const PENDING_KEY = "doctiva:triage-pending";
 
 const DISCLAIMER =
   `This is not a diagnosis. Doctiva's AI only suggests which kind of doctor to see — a licensed doctor makes every medical decision. ${EMERGENCY_NOTICE}`;
@@ -44,18 +50,32 @@ function EmergencyCallout({ match }: { match?: string | null }) {
 }
 
 export default function TriagePage() {
-  const { session } = useRequireSession();
+  const { session } = useAuthSession();
+  const router = useRouter();
   const [symptoms, setSymptoms] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<TriageResponse | null>(null);
   const [booked, setBooked] = useState<string | null>(null);
 
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(PENDING_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as { symptoms: string; result: TriageResponse; at: number };
+      if (Date.now() - saved.at > 60 * 60 * 1000) return sessionStorage.removeItem(PENDING_KEY);
+      setSymptoms(saved.symptoms);
+      setResult(saved.result);
+    } catch {
+      /* ignore a corrupt saved result */
+    }
+  }, []);
+
   // Instant client-side net: the banner shows before any network round trip.
   const localMatch = symptoms.trim() ? triageSafetyNet(symptoms) : null;
 
   async function analyse() {
-    if (!session || symptoms.trim().length < 3) return;
+    if (symptoms.trim().length < 3) return;
     setLoading(true);
     setError("");
     setResult(null);
@@ -63,12 +83,17 @@ export default function TriagePage() {
     try {
       const res = await fetch("/api/triage", {
         method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${session.access_token}` },
+        headers: { "content-type": "application/json", ...(session ? { authorization: `Bearer ${session.access_token}` } : {}) },
         body: JSON.stringify({ symptoms }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not analyse symptoms.");
       setResult(data);
+      try {
+        sessionStorage.setItem(PENDING_KEY, JSON.stringify({ symptoms, result: data, at: Date.now() }));
+      } catch {
+        /* storage may be unavailable */
+      }
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -77,6 +102,11 @@ export default function TriagePage() {
   }
 
   async function api(path: string, body: unknown) {
+    // Booking is the step that needs an account: send signed-out visitors to sign in, then back here with the result.
+    if (!session) {
+      router.push(loginPathFor("/triage", ""));
+      throw new Error("Please sign in to book. Your symptom check is saved.");
+    }
     const res = await fetch(path, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${session?.access_token}` },
@@ -90,13 +120,9 @@ export default function TriagePage() {
   const t = result?.triage;
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-5 px-4 py-8 sm:px-6">
-      <div className="flex items-center justify-between">
-        <Logo size="sm" withWordmark />
-        <Link href="/my-care" className="flex items-center gap-1 text-sm text-text-secondary hover:text-text-primary">
-          <ArrowLeft className="h-4 w-4" /> My care
-        </Link>
-      </div>
+    <div className="flex min-h-screen flex-col">
+    <SiteHeader />
+    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 py-8 sm:px-6">
       <div>
         <h1 className="font-display text-3xl font-bold text-text-primary sm:text-4xl">Find the right doctor</h1>
         <p className="text-sm text-text-secondary">Describe your symptoms in your own words. If this sounds like an emergency, we will say so straight away.</p>
@@ -169,11 +195,20 @@ export default function TriagePage() {
               }}
               symptomsDescription={symptoms}
               api={api as (path: string, body: unknown) => Promise<{ appointment: Appointment; confirmation_message: string }>}
-              onBooked={(_a, message) => setBooked(message)}
+              onBooked={(_a, message) => {
+                try {
+                  sessionStorage.removeItem(PENDING_KEY);
+                } catch {
+                  /* ignore */
+                }
+                setBooked(message);
+              }}
             />
           )}
         </div>
       )}
+    </div>
+    <SiteFooter />
     </div>
   );
 }

@@ -18,8 +18,9 @@ import { GoogleButton, OrDivider } from "@/components/auth/GoogleButton";
 import { useAuthSession } from "@/lib/useAuthSession";
 
 // Google sign-in is off until the Google provider is configured in Supabase.
-// Flip to true (or set NEXT_PUBLIC_GOOGLE_LOGIN=1) to show the button again.
-const GOOGLE_LOGIN_ENABLED = process.env.NEXT_PUBLIC_GOOGLE_LOGIN === "1";
+// Set NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true (or NEXT_PUBLIC_GOOGLE_LOGIN=1) once Google is enabled in Supabase.
+const GOOGLE_LOGIN_ENABLED =
+  process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true" || process.env.NEXT_PUBLIC_GOOGLE_LOGIN === "1";
 
 function sameSiteNext(): string {
   return safeNext(new URLSearchParams(window.location.search).get("next"));

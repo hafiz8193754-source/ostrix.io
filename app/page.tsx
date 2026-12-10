@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
 const STEPS = [
   {
-    title: "Tell us what is going on",
+    title: "Describe your symptoms",
     body: "Describe your symptoms in your own words. If something sounds like an emergency, we stop and point you to local emergency care.",
     src: "/images/stock/laptop-home.webp",
     width: 1600,
@@ -53,7 +53,7 @@ const STEPS = [
     alt: "A clinician at a desk on a laptop video call.",
   },
   {
-    title: "Leave with a signed prescription",
+    title: "Get a signed prescription",
     body: "Your doctor reviews and digitally signs the prescription. You can download it, and a pharmacy can check the code.",
     src: "/images/stock/medicine.webp",
     width: 1400,
@@ -76,8 +76,8 @@ const CARE = [
 
 const OUTCOMES = [
   { icon: FileSignature, title: "A signed prescription", body: "Your doctor reviews it and signs it digitally. Each one has a code a pharmacy can check on our verify page." },
-  { icon: Lock, title: "Your record in My care", body: "Appointments and signed prescriptions stay in your account, for you and the doctors you book." },
-  { icon: Video, title: "A follow-up when you need one", body: "Book another video visit if you need to be seen again. There is no separate follow-up plan to join." },
+  { icon: Lock, title: "Your records in My Care", body: "Appointments and signed prescriptions stay in your account, for you and the doctors you book." },
+  { icon: Video, title: "Follow-up visits when you need them", body: "Book another video visit if you need to be seen again. There is no separate follow-up plan to join." },
 ];
 
 const FAQS = [
@@ -194,8 +194,8 @@ export default function Landing() {
         <section id="how-it-works" aria-labelledby="hiw-title" className="scroll-mt-24 border-y border-border-subtle bg-bg-surface px-5 py-20 sm:py-28">
           <div className="mx-auto max-w-6xl">
             <Eyebrow>How it works</Eyebrow>
-            <h2 id="hiw-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">Three steps. A real doctor at the end.</h2>
-            <p className="mt-4 max-w-xl text-text-secondary">AI only helps organise what you wrote. The doctor makes every medical decision.</p>
+            <h2 id="hiw-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">See a doctor in three simple steps</h2>
+            <p className="mt-4 max-w-xl text-text-secondary">AI only helps organise what you write. Your doctor makes every medical decision.</p>
             <ol className="mt-12 grid gap-6 lg:grid-cols-3">
               {STEPS.map((step, i) => (
                 <li key={step.title} className="home-card overflow-hidden rounded-3xl border border-border bg-bg-base shadow-card">
@@ -215,9 +215,9 @@ export default function Landing() {
           <div className="mx-auto max-w-6xl">
             <div className="grid items-end gap-8 lg:grid-cols-[1fr_1fr]">
               <div>
-                <Eyebrow>What we can help with</Eyebrow>
-                <h2 id="care-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">The kinds of visit people book</h2>
-                <p className="mt-4 max-w-xl text-text-secondary">Tell us the problem and we suggest a specialty. You still choose the doctor. This is not a diagnosis.</p>
+                <Eyebrow>Conditions we help with</Eyebrow>
+                <h2 id="care-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Care for everyday health concerns</h2>
+                <p className="mt-4 max-w-xl text-text-secondary">Describe the problem and we suggest a specialty. You choose the doctor. This is not a diagnosis.</p>
               </div>
               <div className="overflow-hidden rounded-3xl border border-border shadow-card">
                 <Image src="/images/stock/family-care.webp" alt="An older woman and her adult daughter smiling together outdoors." width={1800} height={1200} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" className="aspect-[16/9] w-full object-cover" />
@@ -245,8 +245,8 @@ export default function Landing() {
               <Image src="/images/stock/stethoscope.webp" alt="Close-up of a stethoscope on teal medical scrubs." width={1400} height={1000} sizes="(min-width: 1024px) 36vw, 100vw" loading="eager" className="aspect-[4/3] w-full object-cover" />
             </div>
             <div>
-              <Eyebrow>What you get</Eyebrow>
-              <h2 id="get-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">A visit you can take with you</h2>
+              <Eyebrow>What is included</Eyebrow>
+              <h2 id="get-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">What you receive after your visit</h2>
               <ul className="mt-8 space-y-5">
                 {OUTCOMES.map(({ icon: Icon, title, body }) => (
                   <li key={title} className="flex gap-4">
@@ -264,17 +264,17 @@ export default function Landing() {
 
         <section id="trust" aria-labelledby="trust-title" className="scroll-mt-24 px-5 py-20 sm:py-28">
           <div className="mx-auto max-w-6xl">
-            <Eyebrow>Why you can trust it</Eyebrow>
-            <h2 id="trust-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">Clear about who the doctors are</h2>
+            <Eyebrow>Trust and safety</Eyebrow>
+            <h2 id="trust-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">Verified doctors, clear safety guidance</h2>
             <ul className="mt-10 grid gap-4 md:grid-cols-3">
               <li className="home-card rounded-3xl border border-border bg-bg-surface p-6 shadow-card">
                 <BadgeCheck className="h-6 w-6 text-accent" aria-hidden />
-                <h3 className="font-display mt-4 text-xl font-bold">Checked before they consult</h3>
+                <h3 className="font-display mt-4 text-xl font-bold">Registration checked before going live</h3>
                 <p className="mt-2 text-sm leading-relaxed text-text-secondary">We check each doctor&apos;s registration before their profile goes live. Your visits and prescriptions stay in your account.</p>
               </li>
               <li className="home-card rounded-3xl border border-border bg-bg-surface p-6 shadow-card">
                 <Lock className="h-6 w-6 text-accent" aria-hidden />
-                <h3 className="font-display mt-4 text-xl font-bold">Contact</h3>
+                <h3 className="font-display mt-4 text-xl font-bold">Support when you need it</h3>
                 <p className="mt-2 text-sm leading-relaxed text-text-secondary">Email or call if you have a question about a visit or your account.</p>
                 <CompanyInfo className="mt-4" />
               </li>
@@ -291,7 +291,7 @@ export default function Landing() {
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-3xl bg-accent p-8 text-accent-fg shadow-lift sm:p-14 lg:grid-cols-[1.3fr_0.7fr]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-95">For doctors</p>
-              <h2 id="for-doctors-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">See patients by video, on the hours you set</h2>
+              <h2 id="for-doctors-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Join Doctiva and see patients by video, on your own schedule</h2>
               <ul className="mt-6 space-y-3 text-[15px] leading-relaxed opacity-90">
                 {[
                   "Register with your medical registration. We verify it before you go live.",
@@ -315,8 +315,8 @@ export default function Landing() {
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.7fr_1.3fr]">
             <div>
               <Eyebrow>FAQ</Eyebrow>
-              <h2 id="faq-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Questions, before you book</h2>
-              <p className="mt-4 text-text-secondary">Written for patients wherever they are.</p>
+              <h2 id="faq-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Frequently asked questions</h2>
+              <p className="mt-4 text-text-secondary">Answers about visits, payment, prescriptions and safety.</p>
             </div>
             <div className="space-y-3 md:pr-36">
               {FAQS.map(({ q, a }) => (
@@ -336,8 +336,8 @@ export default function Landing() {
           <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-accent px-6 py-16 text-center text-accent-fg shadow-lift sm:py-20">
             <div aria-hidden className="bg-grid absolute inset-0 opacity-20" />
             <div className="relative">
-              <h2 className="font-display text-3xl font-bold sm:text-5xl">Ready to talk to a doctor?</h2>
-              <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed opacity-90">Start with your symptoms. It does not book a visit until you choose a doctor, and the symptom check is free.</p>
+              <h2 className="font-display text-3xl font-bold sm:text-5xl">Ready to see a doctor?</h2>
+              <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed opacity-90">Start with your symptoms. Nothing is booked until you choose a doctor, and the symptom check is free.</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link href="/triage" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-bg-surface px-7 text-[15px] font-semibold text-text-primary shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bg-surface">
                   Start with symptoms <ArrowRight className="h-4 w-4" aria-hidden />

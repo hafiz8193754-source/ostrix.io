@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { LegalContact } from "@/components/legal/LegalContact";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { BRAND } from "@/lib/brand";
+import { EMERGENCY_NOTICE } from "@/lib/emergency";
 import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = publicPageMetadata({
@@ -74,7 +75,7 @@ export default function PrivacyPage() {
       <section className="flex flex-col gap-2">
         <h2>Emergencies</h2>
         <p>
-          {BRAND.name} is not an emergency service. Call the local emergency number where you are — 999 in the UK, 112 in the EU, or 1122 in Pakistan — or go to the nearest emergency department. Do not wait for a message in the app.
+          {BRAND.name} is not an emergency service. {EMERGENCY_NOTICE} Do not wait for a message in the app.
         </p>
       </section>
     </LegalPage>

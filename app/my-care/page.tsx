@@ -3,18 +3,19 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { Session as SupabaseSession } from "@supabase/supabase-js";
-import { ArrowLeft, CalendarDays, FileText, Loader2, MessageSquare, Stethoscope, Video } from "lucide-react";
+import { ArrowLeft, CalendarDays, CheckCircle2, ClipboardList, FileText, Loader2, MessageSquare, Stethoscope, Video } from "lucide-react";
 
 import { useRequireSession } from "@/lib/useAuthSession";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { PrescriptionCard } from "@/components/doctor/PrescriptionCard";
 import { CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
 import { BankTransferPanel } from "@/components/payments/BankTransferPanel";
+import { IntakeForm } from "@/components/intake/IntakeForm";
 import type { Appointment, BankDetails, Doctor, Patient, Payment, Prescription } from "@/types";
 import { doctorName } from "@/lib/doctorDisplay";
 import { formatClinicDateTimeLocal } from "@/lib/slots";
 
-type Care = { patient: Patient | null; appointments: Appointment[]; prescriptions: Prescription[]; doctors: Doctor[] };
+type Care = { patient: Patient | null; appointments: Appointment[]; prescriptions: Prescription[]; doctors: Doctor[]; intake_ids?: string[] };
 
 const STATUS_STYLE: Record<string, string> = {
   pending: "bg-yellow-500/10 text-yellow-700",
@@ -41,6 +42,7 @@ export default function MyCarePage() {
   const [bank, setBank] = useState<BankDetails | null>(null);
   const [payments, setPayments] = useState<Payment[]>([]);
   const [mounted, setMounted] = useState(false);
+  const [intakeOpen, setIntakeOpen] = useState<string | null>(null);
 
   async function load(s: SupabaseSession) {
     const res = await fetch("/api/patient/care", { headers: { authorization: `Bearer ${s.access_token}` } });
@@ -77,7 +79,7 @@ export default function MyCarePage() {
   return (
     <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6">
       <div className="flex items-center justify-between">
-        <OstrixLogo size="sm" withWordmark />
+        <Logo size="sm" withWordmark />
         <Link href="/studio" className="flex items-center gap-1 text-sm text-text-secondary hover:text-text-primary">
           <ArrowLeft className="h-4 w-4" /> Back to assistant
         </Link>
@@ -138,6 +140,25 @@ export default function MyCarePage() {
                         <Link href={`/visit/${a.id}#notes`} className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-text-secondary">
                           <MessageSquare className="h-3.5 w-3.5" /> Voice messages
                         </Link>
+                        <button
+                          type="button"
+                          data-testid="open-intake"
+                          onClick={() => setIntakeOpen(intakeOpen === a.id ? null : a.id)}
+                          className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${care.intake_ids?.includes(a.id) ? "border border-border text-text-secondary" : "bg-warm-soft text-warm-strong"}`}
+                        >
+                          {care.intake_ids?.includes(a.id) ? <CheckCircle2 className="h-3.5 w-3.5" /> : <ClipboardList className="h-3.5 w-3.5" />}
+                          {care.intake_ids?.includes(a.id) ? "Edit health form" : "Fill health form"}
+                        </button>
+                      </div>
+                    )}
+                    {intakeOpen === a.id && session && ["pending", "confirmed", "in_progress"].includes(a.status) && (
+                      <div className="rounded-xl border border-border bg-bg-elevated p-3">
+                        <IntakeForm
+                          appointmentId={a.id}
+                          accessToken={session.access_token}
+                          initialSymptoms={a.symptoms_description}
+                          onSaved={() => setCare((c) => (c ? { ...c, intake_ids: Array.from(new Set([...(c.intake_ids || []), a.id])) } : c))}
+                        />
                       </div>
                     )}
                     {showPay && session && (

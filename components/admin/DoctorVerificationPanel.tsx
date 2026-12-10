@@ -138,7 +138,7 @@ export function DoctorVerificationPanel({ session, onUnauthorized, onCountsChang
                 <MousePointerClick className="h-5 w-5" />
               </span>
               <p className="text-sm font-medium text-text-primary">Select a doctor to review</p>
-              <p className="text-xs text-text-muted">Documents, checklist and actions open here.</p>
+              <p className="text-xs text-text-muted">Checklist and actions open here.</p>
             </div>
           )}
         </div>

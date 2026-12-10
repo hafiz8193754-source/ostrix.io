@@ -16,6 +16,7 @@ import {
 } from "@/lib/clinical";
 import { buildPrescriptionPdf } from "@/lib/prescriptionPdf";
 import { createNotification } from "@/lib/notifications";
+import { stripDraftOnlyFields } from "@/lib/intake";
 
 // The most safety-critical endpoint in this module. A prescription can NEVER
 // reach the patient without passing through here, and this route can only be
@@ -64,7 +65,8 @@ export async function POST(request: Request) {
     const { error: sigErr } = await db.storage.from("signatures").upload(signaturePath, png, { upsert: true, contentType: "image/png" });
     if (sigErr) return NextResponse.json({ error: "Could not store the signature." }, { status: 500 });
 
-    const finalContent = edited_prescription || prescription.doctor_edited_prescription || prescription.ai_generated_prescription;
+    // AI-only fields (e.g. "information the doctor should still ask") never go into the signed prescription.
+    const finalContent = stripDraftOnlyFields(edited_prescription || prescription.doctor_edited_prescription || prescription.ai_generated_prescription);
     const result = await approvePrescription(db, prescription, { doctor, finalContent, signaturePath });
     if (!result) return NextResponse.json({ error: "Could not approve the prescription." }, { status: 500 });
 

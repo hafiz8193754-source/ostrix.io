@@ -4,16 +4,17 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRequireSession } from "@/lib/useAuthSession";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { PrescriptionReviewPanel } from "@/components/doctor/PrescriptionReviewPanel";
 import { PresenceWidget } from "@/components/doctor/PresenceWidget";
 import { ScheduleManager } from "@/components/doctor/ScheduleManager";
 import { TodaySlotsTimeline } from "@/components/doctor/TodaySlotsTimeline";
 import { VisitPanel } from "@/components/doctor/VisitPanel";
+import { IntakeSummary } from "@/components/doctor/IntakeSummary";
 import { useDoctorPresence } from "@/hooks/useDoctorPresence";
 import { CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
-import { AlertTriangle, Ban, Clock, HelpCircle, Loader2, PhoneCall, Play, ShieldCheck, Stethoscope, Video } from "lucide-react";
-import type { Appointment, Doctor, Prescription } from "@/types";
+import { AlertTriangle, Ban, ChevronDown, ChevronRight, ClipboardList, Clock, HelpCircle, Loader2, PhoneCall, Play, ShieldCheck, Sparkles, Stethoscope, Video } from "lucide-react";
+import type { Appointment, AppointmentIntake, Doctor, Prescription } from "@/types";
 
 type UpcomingAppointment = Appointment & {
   patient_name: string | null;
@@ -21,6 +22,7 @@ type UpcomingAppointment = Appointment & {
   patient_age: number | null;
   patient_gender: string | null;
   open_consultation_id: string | null;
+  intake: AppointmentIntake | null;
 };
 
 const EXPIRY_WARNING_DAYS = 60;
@@ -101,6 +103,10 @@ export default function DoctorDashboard() {
   const [phoneCallAvailable, setPhoneCallAvailable] = useState(false);
   const [signed, setSigned] = useState<Prescription[]>([]);
   const [revisingId, setRevisingId] = useState<string | null>(null);
+  const [aiDraftAvailable, setAiDraftAvailable] = useState(false);
+  const [intakeShown, setIntakeShown] = useState<string | null>(null);
+  const [draftingId, setDraftingId] = useState<string | null>(null);
+  const [draftError, setDraftError] = useState<{ id: string; message: string } | null>(null);
 
   useDoctorPresence(doctor ? session : null);
 
@@ -114,6 +120,7 @@ export default function DoctorDashboard() {
     setUpcoming(data.upcomingAppointments || []);
     setPending(data.pendingPrescriptions || []);
     setPhoneCallAvailable(!!data.phoneCallAvailable);
+    setAiDraftAvailable(!!data.aiDraftAvailable);
     setSigned(data.signedPrescriptions || []);
     return data as { pendingPrescriptions?: Prescription[] };
   }, [session]);
@@ -150,6 +157,31 @@ export default function DoctorDashboard() {
       setCallError((e as Error).message);
     } finally {
       setStartingId(null);
+    }
+  }
+
+  // Grok drafts a prescription from the patient's intake form. Doctor-only; the
+  // draft opens in the review panel below and the patient sees nothing until it's signed.
+  async function generateDraft(a: UpcomingAppointment) {
+    if (!session) return;
+    setDraftingId(a.id);
+    setDraftError(null);
+    try {
+      const res = await fetch("/api/doctor/prescription/intake-draft", {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${session.access_token}` },
+        body: JSON.stringify({ appointment_id: a.id }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not generate the draft.");
+      await load();
+      setSelected(data.prescription as Prescription);
+      setNotice(`AI draft ready for ${a.patient_name || "the patient"}. Review and edit it below before signing.`);
+      setTimeout(() => document.getElementById("rx-review-anchor")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    } catch (e) {
+      setDraftError({ id: a.id, message: (e as Error).message });
+    } finally {
+      setDraftingId(null);
     }
   }
 
@@ -194,7 +226,7 @@ export default function DoctorDashboard() {
     <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 overflow-x-hidden px-4 py-8 sm:px-6 sm:py-10">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <OstrixLogo size="sm" withWordmark />
+          <Logo size="sm" withWordmark />
         </div>
         <div className="text-right">
           <p className="text-sm font-medium text-text-primary">Dr. {doctor.full_name.replace(/^\s*dr\.?\s+/i, "")}</p>
@@ -299,6 +331,50 @@ export default function DoctorDashboard() {
                     )}
                   </div>
                 </div>
+                {isVerified && (
+                  <div className="mt-2 flex flex-col gap-2 border-t border-border pt-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {a.intake ? (
+                        <button
+                          type="button"
+                          data-testid="toggle-intake"
+                          onClick={() => setIntakeShown(intakeShown === a.id ? null : a.id)}
+                          className="flex min-h-[36px] items-center gap-1 text-xs font-medium text-text-primary"
+                        >
+                          {intakeShown === a.id ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
+                          <ClipboardList className="h-3.5 w-3.5 text-accent" /> Patient intake form
+                          {a.intake.severity != null && (
+                            <span className={`ml-1 rounded-full px-1.5 text-[11px] ${a.intake.severity >= 8 ? "bg-red-500/10 text-red-600" : "bg-bg-elevated text-text-secondary"}`}>
+                              severity {a.intake.severity}/10
+                            </span>
+                          )}
+                        </button>
+                      ) : (
+                        <span className="flex items-center gap-1 text-xs text-text-muted">
+                          <ClipboardList className="h-3.5 w-3.5" /> Intake form not filled yet
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        data-testid="generate-ai-draft"
+                        onClick={() => generateDraft(a)}
+                        disabled={!aiDraftAvailable || draftingId === a.id || (!a.intake && !a.symptoms_description)}
+                        title={!aiDraftAvailable ? "AI drafting is not configured on the server." : !a.intake && !a.symptoms_description ? "Waiting for the patient's intake form." : undefined}
+                        className="ml-auto flex min-h-[36px] items-center gap-1.5 rounded-full bg-accent px-3 text-xs font-semibold text-accent-fg disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {draftingId === a.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+                        {draftingId === a.id ? "Drafting with Grok…" : "Generate AI prescription draft"}
+                      </button>
+                    </div>
+                    {!aiDraftAvailable && <p className="text-[11px] text-text-muted">AI not configured: an XAI_API_KEY is needed on the server.</p>}
+                    {draftError?.id === a.id && <p role="alert" className="text-xs text-red-600">{draftError.message}</p>}
+                    {intakeShown === a.id && a.intake && (
+                      <div className="rounded-lg border border-border bg-bg-elevated p-3">
+                        <IntakeSummary intake={a.intake} />
+                      </div>
+                    )}
+                  </div>
+                )}
                 {visit?.appointment.id === a.id && session && (
                   <VisitPanel
                     consultationId={visit.consultationId}
@@ -352,7 +428,7 @@ export default function DoctorDashboard() {
         )}
 
         {selected && isVerified && (
-          <div className="mt-4">
+          <div id="rx-review-anchor" className="mt-4 scroll-mt-4">
             <PrescriptionReviewPanel
               prescription={selected}
               doctor={doctor}

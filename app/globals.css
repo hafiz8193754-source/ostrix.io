@@ -27,7 +27,7 @@
 
   --text-primary: #0B1F1D;
   --text-secondary: #4A5E5B;
-  --text-muted: #6F817E;
+  --text-muted: #5B6D6A;
 
   --border: #DCE7E4;
   --border-subtle: #E9F0EE;
@@ -40,6 +40,14 @@
   --whatsapp: #25D366;
   --whatsapp-ink: #FFFFFF;
   --whatsapp-ring: #075E54;
+
+  /* Public footer stays navy in both themes. */
+  --footer-bg: #0B1F33;
+  --footer-text: #CBD5E1;
+  --footer-muted: #94A3B8;
+  --footer-heading: #FFFFFF;
+  --footer-accent: #14B8A6;
+  --footer-line: rgba(255, 255, 255, 0.12);
 }
 
 /* Dark theme — set via data-theme="dark" on <html>, applied by lib/theme.ts
@@ -77,6 +85,13 @@
   --whatsapp: #25D366;
   --whatsapp-ink: #FFFFFF;
   --whatsapp-ring: #075E54;
+
+  --footer-bg: #0B1F33;
+  --footer-text: #CBD5E1;
+  --footer-muted: #94A3B8;
+  --footer-heading: #FFFFFF;
+  --footer-accent: #14B8A6;
+  --footer-line: rgba(255, 255, 255, 0.12);
 }
 
 html[data-hide-whatsapp] .whatsapp-fab {

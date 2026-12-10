@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { doctorPhoto, isPubliclyListable, type PublicDoctor } from "@/lib/publicDoctors";
+import { doctorPhoto, isPubliclyListable, PUBLIC_DOCTOR_COLUMNS, type PublicDoctor } from "@/lib/publicDoctors";
 
 function doctor(patch: Partial<PublicDoctor>): PublicDoctor {
   return {
@@ -31,6 +31,10 @@ describe("public doctor listing", () => {
     expect(isPubliclyListable(doctor({ full_name: "Dr. Test (Ostrix QA)", bio: "Not a real doctor" }))).toBe(false);
     expect(isPubliclyListable(doctor({ full_name: "Dr.Ahmad Raza", bio: "let me in", pmdc_number: "12345-p" }))).toBe(false);
     expect(isPubliclyListable(doctor({ pmdc_number: "99999-T" }))).toBe(false);
+  });
+
+  it("does not select payout bank details", () => {
+    expect(PUBLIC_DOCTOR_COLUMNS).not.toMatch(/account_number|bank_name|account_holder/);
   });
 
   it("ignores PDF and non-URL photos so the avatar placeholder is used", () => {

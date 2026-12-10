@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle } from "lucide-react";
-import { EMERGENCY_HOSPITALS, firstAidFor, CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
+import { firstAidFor, CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
 
 interface EmergencyBannerProps {
@@ -21,20 +21,6 @@ export function EmergencyBanner({ matchedKeyword }: EmergencyBannerProps) {
       <div>
         <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">While waiting for help</p>
         <p className="text-sm text-text-secondary">{firstAidFor(matchedKeyword)}</p>
-      </div>
-
-      <div>
-        <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-text-muted">If you are in Lahore, these emergency departments publish these numbers</p>
-        <ul className="flex flex-col gap-1">
-          {EMERGENCY_HOSPITALS.map((h) => (
-            <li key={h.name} className="flex items-center justify-between text-sm text-text-secondary">
-              <span>{h.name}</span>
-              <a href={`tel:${h.phone}`} className="font-medium text-accent hover:underline">
-                {h.phone}
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
 
       <p className="rounded-lg bg-red-500/10 px-3 py-2 text-xs font-medium text-red-600">

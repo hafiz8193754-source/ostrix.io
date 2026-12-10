@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, BadgeCheck } from "lucide-react";
 
 import { PublicHeader } from "@/components/booking/PublicHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { DoctorAvatar } from "@/components/booking/DoctorAvatar";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { createAnonAuthClient } from "@/lib/serverAuth";
@@ -19,9 +20,15 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   const doctor = await getApprovedDoctor(createAnonAuthClient(), params.id);
   if (!doctor) return { title: "Doctor" };
   const title = doctorName(doctor.full_name);
-  const description = `${title}, ${specialtyLabel(doctor.specialization)} in ${doctor.city}. Book an online or walk-in visit on Ostrix.`;
+  const description = `${title}, ${specialtyLabel(doctor.specialization)} in ${doctor.city}. Book an online or walk-in visit on Doctiva.`;
   const url = `${siteUrl()}/doctors/${doctor.id}`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title: `${title} — Doctiva`, description, url, type: "profile", siteName: "Doctiva" },
+    twitter: { card: "summary_large_image", title: `${title} — Doctiva`, description },
+  };
 }
 
 export default async function DoctorProfilePage({ params }: { params: { id: string } }) {
@@ -30,9 +37,20 @@ export default async function DoctorProfilePage({ params }: { params: { id: stri
   const doctor = await getApprovedDoctor(db, params.id);
   if (!doctor) notFound();
   const days = await getDoctorSlots(db, doctor.id);
+  // Facts from the verified profile only. No ratings or reviews.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    name: doctorName(doctor.full_name),
+    url: `${siteUrl()}/doctors/${doctor.id}`,
+    medicalSpecialty: specialtyLabel(doctor.specialization),
+    address: { "@type": "PostalAddress", addressLocality: doctor.city, ...(doctor.country ? { addressCountry: doctor.country } : {}) },
+    ...(doctor.languages?.length ? { knowsLanguage: doctor.languages } : {}),
+  };
 
   return (
     <div className="min-h-screen bg-bg-base">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PublicHeader />
       <main className="mx-auto grid max-w-5xl grid-cols-1 gap-5 px-4 py-6 md:grid-cols-[1fr_1.2fr]">
         <section className="flex min-w-0 flex-col gap-4">
@@ -65,6 +83,7 @@ export default async function DoctorProfilePage({ params }: { params: { id: stri
           <BookingForm doctor={doctor} initialDays={days} />
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

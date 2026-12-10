@@ -1,4 +1,5 @@
 import { prescriptionHash, newVerifyCode } from "@/lib/signing";
+import { listIntakes, patientSafePrescription } from "@/lib/intake";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -10,6 +11,7 @@ import { requireServiceClient } from "@/lib/serverAuth";
 export { VERIFICATION_CHECKLIST_ITEMS } from "@/lib/verificationChecklist";
 import type {
   Appointment,
+  AppointmentIntake,
   AvailabilityException,
   Consultation,
   Doctor,
@@ -133,51 +135,38 @@ function deriveLegacyAvailability(rows: { day_of_week: number; start_time: strin
 // runs, so there is no path by which a doctor can self-verify) plus their
 // initial weekly schedule.
 export async function registerDoctor(
-  db: SupabaseClient,userId: string, input: DoctorRegisterInput): Promise<Doctor | null> {
+  db: SupabaseClient,userId: string, input: DoctorRegisterInput & { full_name: string; email: string }): Promise<Doctor | null> {
   const admin = db;
-  const legacy = deriveLegacyAvailability(input.schedule);
   const { data, error } = await admin
     .from("doctors")
     .insert({
       user_id: userId,
       full_name: input.full_name,
-      cnic: input.cnic || null,
       email: input.email,
-      phone: input.phone,
-      whatsapp: input.whatsapp || null,
+      phone: "",
       pmdc_number: input.pmdc_number,
-      pmdc_registration_type: input.pmdc_registration_type,
-      pmdc_expiry_date: input.pmdc_expiry_date,
       specialization: input.specialization,
-      sub_specialization: input.sub_specialization || null,
       qualifications: input.qualifications,
-      year_of_graduation: input.year_of_graduation,
-      experience_years: input.experience_years,
-      languages: input.languages,
-      clinic_name: input.clinic_name,
-      clinic_address: input.clinic_address,
-      city: input.city,
-      country: input.country,
-      accepts_online: input.accepts_online,
-      accepts_walk_in: input.accepts_walk_in,
-      consultation_fee_pkr: input.consultation_fee_pkr,
-      max_daily_appointments: input.max_daily_appointments,
-      bio: input.bio || null,
-      pmdc_certificate_url: input.pmdc_certificate_url,
-      degree_certificate_url: input.degree_certificate_url,
-      cnic_front_url: input.cnic_front_url,
-      profile_photo_url: input.profile_photo_url || null,
+      experience_years: 0,
+      city: "",
+      consultation_fee_pkr: 0,
       registration_status: "pending",
       pmdc_verified: false,
       is_active: false,
-      ...legacy,
     })
     .select("*")
     .single();
   if (error || !data) return null;
 
-  if (input.schedule.length) {
-    await admin.from("doctor_schedules").insert(input.schedule.map((s) => ({ doctor_id: data.id, ...s })));
+  const payout = await admin.from("doctor_payout_details").insert({
+    doctor_id: data.id,
+    account_holder_name: input.account_holder_name,
+    bank_name: input.bank_name,
+    account_number: input.account_number,
+  });
+  if (payout.error) {
+    await admin.from("doctors").delete().eq("id", data.id);
+    return null;
   }
   return data as Doctor;
 }
@@ -329,6 +318,7 @@ export type UpcomingAppointment = Appointment & {
   patient_age: number | null;
   patient_gender: string | null;
   open_consultation_id: string | null;
+  intake: AppointmentIntake | null;
 };
 
 // Every active booking from today onward (not just today) so future bookings
@@ -346,9 +336,10 @@ export async function listDoctorUpcomingAppointments(db: SupabaseClient, doctorI
   if (error || !data?.length) return [];
   const patientIds = Array.from(new Set(data.map((a) => a.patient_id)));
   const apptIds = data.map((a) => a.id);
-  const [{ data: patients }, { data: consults }] = await Promise.all([
+  const [{ data: patients }, { data: consults }, intakes] = await Promise.all([
     db.from("patients").select("id, full_name, phone, age, gender").in("id", patientIds),
     db.from("consultations").select("id, appointment_id, created_at").in("appointment_id", apptIds).order("created_at", { ascending: false }),
+    listIntakes(db, apptIds),
   ]);
   return (data as Appointment[]).map((a) => {
     const p = (patients || []).find((x) => x.id === a.patient_id);
@@ -360,6 +351,7 @@ export async function listDoctorUpcomingAppointments(db: SupabaseClient, doctorI
       patient_age: p?.age ?? null,
       patient_gender: p?.gender ?? null,
       open_consultation_id: c?.id ?? null,
+      intake: intakes.find((i) => i.appointment_id === a.id) ?? null,
     };
   });
 }
@@ -386,19 +378,29 @@ export async function getOrCreateConsultation(
 // Patient-side view: their appointments (with doctor) and approved prescriptions.
 export async function listPatientCare(db: SupabaseClient, userId: string) {
   const { data: patient } = await db.from("patients").select("*").eq("user_id", userId).maybeSingle();
-  if (!patient) return { patient: null, appointments: [], prescriptions: [], doctors: [] };
-  const [{ data: appointments }, { data: prescriptions }] = await Promise.all([
+  if (!patient) return { patient: null, appointments: [], prescriptions: [], doctors: [], intake_ids: [] as string[] };
+  const [{ data: appointments }, { data: prescriptionRows }] = await Promise.all([
     db.from("appointments").select("*").eq("patient_id", patient.id).order("appointment_date", { ascending: false }).order("appointment_time", { ascending: false }).limit(50),
     db.from("prescriptions").select("*").eq("patient_id", patient.id).eq("status", "approved").order("created_at", { ascending: false }).limit(50),
   ]);
+  // The server client may be the service role (reads the base table); a plain patient
+  // token can only read signed prescriptions through the doctor-content-only view.
+  let prescriptions = prescriptionRows;
+  if (!prescriptions?.length) {
+    const { data: viaView } = await db.from("patient_prescriptions").select("*").eq("patient_id", patient.id).order("created_at", { ascending: false }).limit(50);
+    if (viaView?.length) prescriptions = viaView;
+  }
   const doctorIds = Array.from(new Set([...(appointments || []).map((a) => a.doctor_id), ...(prescriptions || []).map((p) => p.doctor_id)]));
   const { data: doctors } = doctorIds.length
     ? await db.from("doctors").select("id, user_id, full_name, specialization, qualifications, pmdc_number, clinic_name, clinic_address, city, phone, signature_url").in("id", doctorIds)
     : { data: [] };
+  const intakes = await listIntakes(db, (appointments || []).map((a) => a.id));
   return {
+    intake_ids: intakes.map((i) => i.appointment_id),
     patient: patient as Patient,
     appointments: (appointments || []) as Appointment[],
-    prescriptions: (prescriptions || []) as Prescription[],
+    // Signed content only: the raw AI draft never leaves the server for a patient.
+    prescriptions: ((prescriptions || []) as Prescription[]).map(patientSafePrescription),
     doctors: (doctors || []) as Doctor[],
   };
 }
@@ -532,8 +534,10 @@ export async function getPrescription(
   db: SupabaseClient,prescriptionId: string): Promise<Prescription | null> {
   const admin = db;
   const { data, error } = await admin.from("prescriptions").select("*").eq("id", prescriptionId).maybeSingle();
-  if (error || !data) return null;
-  return data as Prescription;
+  if (!error && data) return data as Prescription;
+  // Not the doctor: a patient can only see their own SIGNED prescription, via the view.
+  const { data: own } = await admin.from("patient_prescriptions").select("*").eq("id", prescriptionId).maybeSingle();
+  return own ? patientSafePrescription(own as Prescription) : null;
 }
 
 export async function listPendingPrescriptions(
@@ -964,7 +968,28 @@ export async function listDoctorsByStatus(status: RegistrationStatus): Promise<D
     .eq("registration_status", status)
     .order("created_at", { ascending: false });
   if (error) return [];
-  return (data || []) as Doctor[];
+  const doctors = (data || []) as Doctor[];
+  const ids = doctors.map((doctor) => doctor.id);
+  if (!ids.length) return doctors;
+  const { data: payouts, error: payoutError } = await admin
+    .from("doctor_payout_details")
+    .select("doctor_id, account_holder_name, bank_name, account_number")
+    .in("doctor_id", ids);
+  if (payoutError || !payouts) return doctors;
+  const byDoctor = new Map(payouts.map((row) => [row.doctor_id as string, row]));
+  return doctors.map((doctor) => {
+    const payout = byDoctor.get(doctor.id);
+    return payout
+      ? {
+          ...doctor,
+          payout: {
+            account_holder_name: payout.account_holder_name as string,
+            bank_name: payout.bank_name as string,
+            account_number: payout.account_number as string,
+          },
+        }
+      : doctor;
+  });
 }
 
 export async function countDoctorsByStatus(): Promise<Record<RegistrationStatus, number>> {

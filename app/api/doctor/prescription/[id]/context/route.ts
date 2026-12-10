@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireVerifiedDoctor } from "@/lib/doctorGuard";
 import { getPrescription, getConsultation, getAppointmentWithParties } from "@/lib/clinical";
+import { getIntake } from "@/lib/intake";
 
 interface RouteParams {
   params: { id: string };
@@ -19,8 +20,11 @@ export async function GET(request: Request, { params }: RouteParams) {
     return NextResponse.json({ error: "You are not the doctor for this prescription." }, { status: 403 });
 
   const consultation = await getConsultation(guard.db, prescription.consultation_id);
-  if (!consultation) return NextResponse.json({ consultation: null, appointment: null });
+  if (!consultation) return NextResponse.json({ consultation: null, appointment: null, intake: null });
 
-  const parties = await getAppointmentWithParties(guard.db, consultation.appointment_id);
-  return NextResponse.json({ consultation, appointment: parties?.appointment || null });
+  const [parties, intake] = await Promise.all([
+    getAppointmentWithParties(guard.db, consultation.appointment_id),
+    getIntake(guard.db, consultation.appointment_id),
+  ]);
+  return NextResponse.json({ consultation, appointment: parties?.appointment || null, intake });
 }

@@ -117,7 +117,7 @@ export function SiteHeader() {
         scrolled ? "border-border-subtle shadow-[0_4px_16px_rgba(11,31,29,0.08)]" : "border-transparent"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 lg:h-[72px] lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 lg:h-[72px] lg:px-8">
         <Link href="/" aria-label={`${BRAND.name} home`} className={cn("inline-flex shrink-0 rounded-md", FOCUS)}>
           <Logo size="sm" withWordmark />
         </Link>
@@ -177,18 +177,18 @@ export function SiteHeader() {
         </div>
 
         {/* Mobile / tablet: one primary action + hamburger */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-1 sm:gap-2 lg:hidden">
           {!signedIn && status !== "loading" && (
             <Link
               href="/triage"
-              className={cn("inline-flex h-10 items-center whitespace-nowrap rounded-full bg-accent px-4 text-sm font-semibold text-accent-fg", FOCUS)}
+              className={cn("inline-flex h-10 items-center whitespace-nowrap rounded-full bg-accent px-3 max-[349px]:hidden text-[13px] min-[400px]:px-3.5 min-[400px]:text-sm font-semibold text-accent-fg", FOCUS)}
             >
               Book a Visit
             </Link>
           )}
           <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
             <DialogPrimitive.Trigger
-              className={cn("inline-flex h-11 w-11 items-center justify-center rounded-md text-text-primary transition-colors hover:bg-accent-soft", FOCUS)}
+              className={cn("inline-flex h-10 w-10 items-center justify-center rounded-md text-text-primary transition-colors hover:bg-accent-soft", FOCUS)}
               aria-label="Open menu"
             >
               <Menu className="h-6 w-6" aria-hidden />

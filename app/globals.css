@@ -94,6 +94,75 @@
   --footer-line: rgba(255, 255, 255, 0.12);
 }
 
+/* ---------- Colour palettes (public brand colours) ----------
+   Switch by setting data-palette on <html> in app/layout.tsx.
+   No attribute (or "a") = A, "b" = B, "c" = C. Each block also overrides the
+   dark theme so the palette stays consistent. Tokens mirror :root. */
+html[data-palette="a"],
+html[data-palette="a"][data-theme="dark"] {
+  /* A: Navy & Aqua */
+  --bg-base: #F3F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #E9EFF6;
+  --bg-overlay: #DCE5EF;
+  --accent: #0E7490;
+  --accent-hover: #0B5D74;
+  --accent-glow: rgba(14, 116, 144, 0.16);
+  --accent-fg: #FFFFFF;
+  --accent-soft: #E0F3F8;
+  --text-primary: #0B1F3A;
+  --text-secondary: #46586E;
+  --text-muted: #56677C;
+  --border: #D6E0EA;
+  --border-subtle: #E4EBF2;
+  --footer-bg: #0B1F3A;
+  --footer-accent: #22D3EE;
+}
+
+html[data-palette="b"],
+html[data-palette="b"][data-theme="dark"] {
+  /* B: Forest & Amber */
+  --bg-base: #F7F6F1;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EFEEE6;
+  --bg-overlay: #E5E3D8;
+  --accent: #166534;
+  --accent-hover: #14532D;
+  --accent-glow: rgba(22, 101, 52, 0.16);
+  --accent-fg: #FFFFFF;
+  --accent-soft: #E6F2EA;
+  --warm: #D97706;
+  --warm-strong: #B45309;
+  --text-primary: #14261C;
+  --text-secondary: #4B5B51;
+  --text-muted: #5A6A60;
+  --border: #DEDDD2;
+  --border-subtle: #E9E8DF;
+  --footer-bg: #10261B;
+  --footer-accent: #E0A94A;
+}
+
+html[data-palette="c"],
+html[data-palette="c"][data-theme="dark"] {
+  /* C: Slate & Royal Blue */
+  --bg-base: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1F5F9;
+  --bg-overlay: #E2E8F0;
+  --accent: #1D4ED8;
+  --accent-hover: #1E40AF;
+  --accent-glow: rgba(29, 78, 216, 0.16);
+  --accent-fg: #FFFFFF;
+  --accent-soft: #E8EEFC;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #56637A;
+  --border: #D9E0EA;
+  --border-subtle: #E6EBF2;
+  --footer-bg: #0F172A;
+  --footer-accent: #60A5FA;
+}
+
 html[data-hide-whatsapp] .whatsapp-fab {
   display: none;
 }

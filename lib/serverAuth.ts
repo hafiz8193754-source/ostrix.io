@@ -47,7 +47,7 @@ const authOptions = { persistSession: false, autoRefreshToken: false, detectSess
 const noStoreFetch: typeof fetch = (input, init) => fetch(input, { ...init, cache: "no-store" });
 
 export function createAnonAuthClient(): SupabaseClient {
-  return createClient(supabaseUrl(), anonKey(), { auth: authOptions });
+  return createClient(supabaseUrl(), anonKey(), { auth: authOptions, global: { fetch: noStoreFetch } });
 }
 
 export function createUserClient(accessToken: string): SupabaseClient {

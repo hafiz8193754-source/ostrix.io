@@ -5,7 +5,7 @@ import { BRAND } from "@/lib/brand";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
 import { publicPageMetadata } from "@/lib/seo";
 
-const PRIVACY_EMAIL = "hello@doctivahealth.com";
+const PRIVACY_EMAIL = "hello@doctiva.health";
 
 export const metadata: Metadata = publicPageMetadata({
   title: "Privacy policy",

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AlertTriangle, Mail, MessageCircle } from "lucide-react";
 
 import { Logo } from "@/components/brand/Logo";
+import { PaymentLogos } from "@/components/payments/PaymentLogos";
 import { FooterColumn } from "@/components/layout/FooterColumn";
 import { SocialIcons } from "@/components/layout/SocialIcons";
 import { BRAND } from "@/lib/brand";
@@ -31,7 +32,6 @@ const LEGAL = [
   { href: "/refund", label: "Refund policy" },
   { href: "/payment-terms", label: "Payment terms" },
 ];
-const PAYMENTS = ["Easypaisa", "JazzCash", "Bank transfer"];
 
 function LinkList({ items }: { items: { href: string; label: string }[] }) {
   return (
@@ -104,11 +104,7 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-footer-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm font-medium text-footer-heading">We accept</p>
-          <ul className="flex flex-wrap gap-2 sm:justify-end" aria-label="Accepted payment methods">
-            {PAYMENTS.map((p) => (
-              <li key={p} className="rounded-lg border border-footer-line bg-white/5 px-3 py-1.5 text-sm text-footer-text">{p}</li>
-            ))}
-          </ul>
+          <PaymentLogos align="end" />
         </div>
 
         <div className="mt-6 flex items-start gap-3 rounded-2xl border border-footer-line bg-white/5 px-4 py-3.5">

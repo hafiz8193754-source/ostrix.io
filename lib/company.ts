@@ -8,7 +8,7 @@ export const COMPANY = {
   companyName: "Doctiva",
   registeredAddress: "",
   companyNumber: "",
-  email: "hafiz8193754@gmail.com",
+  email: "hello@doctiva.health",
   phone: "+447878268504",
   whatsapp: "+447878268504",
 };

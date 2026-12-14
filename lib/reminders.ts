@@ -33,7 +33,7 @@ export function reminderVariables(kind: ReminderKind, a: ReminderFacts): Record<
   const care = `${appUrl()}/my-care`;
   let headline = "Your visit is booked";
   let next = `Details: ${care}`;
-  if (kind === "booked" && a.fee > 0 && !a.paid) next = `Pay PKR ${a.fee} by bank transfer in My care to confirm: ${care}`;
+  if (kind === "booked" && a.fee > 0 && !a.paid) next = `Pay PKR ${a.fee} by Easypaisa, JazzCash, or bank transfer in My care to confirm: ${care}`;
   if (kind === "confirmed") headline = "Your visit is confirmed";
   if (kind === "one_hour") {
     headline = "Your visit starts in about 1 hour";

@@ -65,7 +65,7 @@ export default function ContactPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Contact</p>
             <h1 className="font-display mt-3 text-4xl font-bold sm:text-5xl">We&apos;re here to help.</h1>
             <p className="mt-4 text-lg leading-relaxed text-text-secondary">
-              Questions about booking a visit, bank-transfer payment, your prescription, or joining {BRAND.name} as a doctor? Message or email us and
+              Questions about booking a visit, Easypaisa, JazzCash, or bank-transfer payment, your prescription, or joining {BRAND.name} as a doctor? Message or email us and
               we&apos;ll get back to you.
             </p>
           </div>

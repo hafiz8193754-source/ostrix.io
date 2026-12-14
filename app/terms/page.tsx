@@ -77,7 +77,7 @@ export default function TermsPage() {
 
       <section className="flex flex-col gap-2">
         <h2>7. The services</h2>
-        <p>7.1 The Services currently include: an AI symptom check that suggests a suitable specialty; doctor listings and profiles; booking an online visit in an available time slot, or a walk-in visit where a doctor offers it; online video visits with visit chat and voice notes; intake forms; doctor-signed digital prescriptions with a verification code; appointment reminders; and payment by bank transfer.</p>
+        <p>7.1 The Services currently include: an AI symptom check that suggests a suitable specialty; doctor listings and profiles; booking an online visit in an available time slot, or a walk-in visit where a doctor offers it; online video visits with visit chat and voice notes; intake forms; doctor-signed digital prescriptions with a verification code; appointment reminders; and payment by Easypaisa, JazzCash, or bank transfer.</p>
         <p>7.2 Payments, refunds, cancellations, and how the service is delivered are covered by the <Link href="/payment-terms">Payment Terms</Link> and the <Link href="/refund">Refund Policy</Link>. If those policies conflict with these Terms on a payment, refund, or cancellation matter, the policy prevails for that matter. The Privacy Policy governs personal data.</p>
         <p>7.3 We may add, change, suspend, or withdraw features of the Services.</p>
       </section>
@@ -134,8 +134,8 @@ export default function TermsPage() {
 
       <section className="flex flex-col gap-2">
         <h2>16. Payments</h2>
-        <p>16.1 Consultation fees are paid by bank transfer to the account shown in My care, where you submit the transfer reference and receipt. A booking is confirmed once we approve your transfer, or straight away when no fee is due. Details are in the <Link href="/payment-terms">Payment Terms</Link>.</p>
-        <p>16.2 Refunds are sent back to the bank account the transfer came from, as described in the <Link href="/refund">Refund Policy</Link>.</p>
+        <p>16.1 Consultation fees are paid by Easypaisa, JazzCash, or bank transfer, using the payment details shown in My care. After paying, you submit the transaction reference or ID and a receipt or screenshot in My care. A booking is confirmed once we approve your payment, or straight away when no fee is due. Details are in the <Link href="/payment-terms">Payment Terms</Link>.</p>
+        <p>16.2 Refunds are sent back to the same account or wallet the payment came from, as described in the <Link href="/refund">Refund Policy</Link>.</p>
         <p>16.3 The doctor&apos;s consultation fee is shown before you book.</p>
       </section>
 

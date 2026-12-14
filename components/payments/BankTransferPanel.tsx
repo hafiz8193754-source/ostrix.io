@@ -34,7 +34,7 @@ export function BankTransferPanel({ appointment, bank, lastPayment, accessToken,
   if (appointment.payment_status === "pending")
     return (
       <div data-testid="payment-pending" className="rounded-lg border border-yellow-500/30 bg-yellow-500/5 px-3 py-2 text-xs text-text-secondary">
-        Bank transfer submitted{lastPayment ? ` (ref ${lastPayment.transfer_reference})` : ""}. We&apos;ll confirm once it&apos;s verified.
+        Payment submitted{lastPayment ? ` (ref ${lastPayment.transfer_reference})` : ""}. We&apos;ll confirm once it&apos;s verified.
       </div>
     );
 
@@ -69,14 +69,14 @@ export function BankTransferPanel({ appointment, bank, lastPayment, accessToken,
     <div data-testid="bank-transfer" className="flex flex-col gap-3 rounded-xl border border-border bg-bg-elevated p-4 text-sm">
       <div className="flex items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 font-medium text-text-primary">
-          <Landmark className="h-4 w-4" /> Pay by bank transfer
+          <Landmark className="h-4 w-4" /> Pay by Easypaisa, JazzCash, or bank transfer
         </p>
         <span className="font-display font-bold text-text-primary">PKR {appointment.fee_pkr.toLocaleString()}</span>
       </div>
 
       {appointment.payment_status === "rejected" && (
         <p className="rounded-md bg-red-500/10 px-3 py-2 text-xs text-red-600">
-          Your last transfer couldn&apos;t be verified{lastPayment?.admin_note ? `: ${lastPayment.admin_note}` : "."} Please check and submit again.
+          Your last payment couldn&apos;t be verified{lastPayment?.admin_note ? `: ${lastPayment.admin_note}` : "."} Please check and submit again.
         </p>
       )}
 
@@ -96,7 +96,7 @@ export function BankTransferPanel({ appointment, bank, lastPayment, accessToken,
         </dl>
       ) : (
         <p data-testid="bank-coming-soon" className="rounded-lg border border-dashed border-border bg-bg-surface p-3 text-center text-text-muted">
-          Bank details coming soon
+          Payment details coming soon
         </p>
       )}
       {bank?.bank_instructions && <p className="whitespace-pre-line text-xs text-text-secondary">{bank.bank_instructions}</p>}
@@ -112,7 +112,7 @@ export function BankTransferPanel({ appointment, bank, lastPayment, accessToken,
       </label>
       <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
         <Upload className="h-3.5 w-3.5" />
-        <span>{file ? file.name : "Attach receipt (optional, image or PDF)"}</span>
+        <span>{file ? file.name : "Attach receipt or screenshot (optional, image or PDF)"}</span>
         <input type="file" accept="image/*,application/pdf" className="hidden" onChange={(e) => setFile(e.target.files?.[0] || null)} />
       </label>
       {error && <p className="text-xs text-red-600">{error}</p>}

@@ -83,7 +83,7 @@ const FAQS = [
   { q: "What is Doctiva?", a: "Doctiva is an online doctor service. You describe your symptoms, book a video visit, and receive a prescription your doctor has signed." },
   { q: "Is the AI my doctor?", a: "No. AI helps sort what you wrote and suggest a specialty. It does not diagnose, and it does not issue a prescription. A licensed doctor reviews, edits, and signs every prescription." },
   { q: "What does it cost?", a: "The symptom check is free. You pay the consultation fee shown on that doctor's profile. Doctiva does not add a separate platform fee on top." },
-  { q: "How do I pay?", a: "By bank transfer. After you book, My care shows the account details. Upload your transfer receipt and the team confirms it. Card payments are not available." },
+  { q: "How do I pay?", a: "By Easypaisa, JazzCash, or bank transfer. After you book, My care shows the payment details. Submit your transaction reference or ID and upload your receipt or screenshot, and the team confirms it. Card payments are not available." },
   { q: "Who are the doctors?", a: LICENSING_NOTE },
   { q: "What if it is an emergency?", a: EMERGENCY_NOTICE },
   { q: "Which devices work?", a: "A current browser on a phone, tablet, or computer. For the visit, allow the microphone, and the camera if you want video." },

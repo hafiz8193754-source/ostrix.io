@@ -46,7 +46,7 @@ export default function PrivacyPage() {
           <li>Health data (sensitive personal data): the symptoms, age, gender, and city you enter in the symptom check or intake form, allergies, medicines, visit notes, chat messages and voice notes in a visit, consultation records, and prescriptions.</li>
           <li>Call recordings and transcripts: only when both you and the doctor agree to recording for that visit.</li>
           <li>Doctor application data: professional details, PMDC registration, qualifications, CNIC and certificate documents, signature, clinic details, and payout details. These are reviewed by our team, and documents such as CNIC and certificates are never shown on the public doctor profile.</li>
-          <li>Payment data: bank-transfer references and the receipt you upload, and refund details. We do not collect or store card numbers.</li>
+          <li>Payment data: payment references or transaction IDs and the receipt or screenshot you upload, and refund details. We do not collect or store card numbers.</li>
           <li>Messages you send us through the contact form or WhatsApp.</li>
           <li>Usage and technical data: server logs and the IP address, device, and browser information needed to run and secure the site, and reminder logs (which channel was used and whether the message was sent).</li>
           <li>Cookies and browser storage, as described in section 7.</li>
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
           <li>To provide the service: checking your symptoms, suggesting a suitable specialty, connecting you with a doctor, running video visits, and delivering doctor-signed prescriptions.</li>
           <li>To run the AI features, such as the symptom check and draft notes for the doctor.</li>
           <li>To verify doctors before their profile goes live.</li>
-          <li>To confirm bank-transfer payments and handle refunds, send appointment reminders and service messages, provide support, keep the platform secure, and comply with law.</li>
+          <li>To confirm Easypaisa, JazzCash, and bank-transfer payments and handle refunds, send appointment reminders and service messages, provide support, keep the platform secure, and comply with law.</li>
         </ul>
       </section>
 

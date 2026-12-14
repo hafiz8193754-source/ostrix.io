@@ -9,7 +9,7 @@ const LEGAL_EMAIL = "hello@doctiva.health";
 
 export const metadata: Metadata = publicPageMetadata({
   title: "Payment Terms & Conditions",
-  description: `How consultation fees on ${BRAND.name} are paid by bank transfer, how the service is delivered, and the refund and cancellation rules.`,
+  description: `How consultation fees on ${BRAND.name} are paid by Easypaisa, JazzCash, or bank transfer, how the service is delivered, and the refund and cancellation rules.`,
   path: "/payment-terms",
 });
 
@@ -41,16 +41,16 @@ export default function PaymentTermsPage() {
       <section id="payment-terms" className={`flex flex-col gap-2 ${ANCHOR}`}>
         <h2>Payment Terms</h2>
         <h3 className="font-display text-lg font-bold text-text-primary">1. How payment works</h3>
-        <p>1.1 Consultation fees on {BRAND.name} are paid by bank transfer. After you book, My care shows the account name, account number, and the amount due. You transfer the fee from your bank, then enter the transfer reference and upload your receipt in My care. We do not take card payments on the site.</p>
+        <p>1.1 Consultation fees on {BRAND.name} can be paid by Easypaisa, JazzCash, or bank transfer. After you book, My care shows the payment details and the amount due. You pay the fee by Easypaisa, JazzCash, or bank transfer, then enter the transaction reference or ID and upload your receipt or screenshot in My care. We do not take card payments on the site.</p>
         <p>1.2 Our team checks the transfer. Your booking is confirmed once the payment is approved, or straight away when no fee is due. If a payment is rejected, you can submit it again with the correct details.</p>
-        <p>1.3 You are responsible for entering the correct reference, paying the correct amount, and making sure you are allowed to use the bank account you pay from.</p>
+        <p>1.3 You are responsible for entering the correct reference, paying the correct amount, and making sure you are allowed to use the account or wallet you pay from.</p>
 
         <h3 className="font-display text-lg font-bold text-text-primary">2. Prices and fees</h3>
         <p>2.1 The doctor&apos;s consultation fee is shown in Pakistani rupees (PKR) on the doctor&apos;s profile and before you book. You pay the fee shown for your booking. We do not add a separate online payment charge.</p>
 
         <h3 className="font-display text-lg font-bold text-text-primary">3. Failed or incorrect payments</h3>
-        <p>3.1 Please keep a record of each bank transfer. If you think a payment is wrong, was not matched to your booking, or was made twice, email <Mail /> with the appointment date, the doctor&apos;s name, and the transfer reference. A duplicate or incorrect payment that we confirm will be refunded to the account it came from.</p>
-        <p>3.2 For your own security, do not share your banking passwords or one-time codes with anyone. {BRAND.name} will never ask for them.</p>
+        <p>3.1 Please keep a record of each payment. If you think a payment is wrong, was not matched to your booking, or was made twice, email <Mail /> with the appointment date, the doctor&apos;s name, and the transaction reference or ID. A duplicate or incorrect payment that we confirm will be refunded to the account it came from.</p>
+        <p>3.2 For your own security, do not share your banking or wallet passwords or one-time codes with anyone. {BRAND.name} will never ask for them.</p>
       </section>
 
       <section id="cancellation-policy" className={`flex flex-col gap-2 ${ANCHOR}`}>
@@ -60,13 +60,13 @@ export default function PaymentTermsPage() {
         <h3 className="font-display text-lg font-bold text-text-primary">1. Cancelling a booking</h3>
         <p>1.1 You can cancel a booking from your account. You can also ask us to cancel by emailing <Mail /> from the address on your account.</p>
         <p>1.2 If you cancel at least 24 hours before the appointment time, you receive a refund of the fee you paid.</p>
-        <p>1.3 If you cancel less than 24 hours before the appointment time, a refund is not guaranteed.</p>
+        <p>1.3 If you cancel less than 24 hours before the appointment time, there is no refund.</p>
 
         <h3 className="font-display text-lg font-bold text-text-primary">2. Rescheduling</h3>
         <p>2.1 {BRAND.name} does not currently have a reschedule option. To change the time, cancel the booking and book a new slot. The cancellation rules above decide whether the fee for the cancelled booking is refunded.</p>
 
         <h3 className="font-display text-lg font-bold text-text-primary">3. No-shows</h3>
-        <p>3.1 If you do not join your visit, the doctor may mark the booking as a no-show. A refund is not guaranteed for a no-show.</p>
+        <p>3.1 If you do not join your visit, the doctor may mark the booking as a no-show. There is no refund for a no-show.</p>
         <p>3.2 If the doctor does not join the visit, you receive a full refund.</p>
 
         <h3 className="font-display text-lg font-bold text-text-primary">4. Cancellation by the doctor</h3>
@@ -87,7 +87,7 @@ export default function PaymentTermsPage() {
           <li>You receive a refund if you cancel at least 24 hours before the appointment time.</li>
           <li>A consultation that has been completed is not refunded.</li>
         </ul>
-        <p>Approved refunds are sent back to the bank account the transfer came from. To ask for a refund, email <Mail /> from the address on your account with the appointment date, the doctor&apos;s name, and the bank-transfer reference.</p>
+        <p>If you cancel less than 24 hours before the appointment time, or you do not attend the visit, there is no refund. Approved refunds are sent back to the same account or wallet the payment came from. To ask for a refund, email <Mail /> from the address on your account with the appointment date, the doctor&apos;s name, and the transaction reference or ID.</p>
       </section>
 
       <section id="delivery-policy" className={`flex flex-col gap-2 ${ANCHOR}`}>
@@ -95,7 +95,7 @@ export default function PaymentTermsPage() {
         <p>This Delivery Policy explains how the {BRAND.name} service is delivered to you. {BRAND.name} is a digital service, so there is no physical delivery of any product.</p>
 
         <h3 className="font-display text-lg font-bold text-text-primary">1. How your consultation is delivered</h3>
-        <p>1.1 After you book, the appointment appears in My care. If a fee is due, it is confirmed once your bank transfer is approved.</p>
+        <p>1.1 After you book, the appointment appears in My care. If a fee is due, it is confirmed once your payment is approved.</p>
         <p>1.2 At the appointment time, you join the online video visit from your account, on a device with a camera, microphone, and internet connection. You are responsible for your device and connection.</p>
         <p>1.3 We send appointment reminders by WhatsApp or, if WhatsApp is not available, by SMS, to the phone number on your account, about an hour before the visit. Booking updates also appear in your notifications on the Platform.</p>
 

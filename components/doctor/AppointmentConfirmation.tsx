@@ -62,7 +62,7 @@ export function AppointmentConfirmation({ appointment, confirmationMessage, doct
           data-testid="pay-bank-transfer"
           className="flex items-center justify-between rounded-xl border border-border bg-bg-surface p-3.5 text-sm hover:border-accent"
         >
-          <span className="text-text-primary">Pay PKR {appointment.fee_pkr.toLocaleString()} by bank transfer</span>
+          <span className="text-text-primary">Pay PKR {appointment.fee_pkr.toLocaleString()} by Easypaisa, JazzCash, or bank transfer</span>
           <span className="text-xs font-medium text-accent">Pay now →</span>
         </a>
       )}

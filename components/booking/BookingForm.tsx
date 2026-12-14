@@ -134,7 +134,7 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
               {slot && (
                 <p className="text-sm text-text-secondary">
                   {doctorName(doctor.full_name)} · {formatClinicDateTimeLocal(slot.date, slot.time)}
-                  {doctor.consultation_fee_pkr > 0 ? ` · PKR ${doctor.consultation_fee_pkr.toLocaleString("en-GB")} by bank transfer` : " · No fee listed"}
+                  {doctor.consultation_fee_pkr > 0 ? ` · PKR ${doctor.consultation_fee_pkr.toLocaleString("en-GB")} by Easypaisa, JazzCash, or bank transfer` : " · No fee listed"}
                 </p>
               )}
               {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
@@ -146,7 +146,7 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
               >
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" />} Confirm booking
               </button>
-              <p className="text-xs text-text-muted">The doctor confirms once your bank-transfer payment is approved.</p>
+              <p className="text-xs text-text-muted">The doctor confirms once your Easypaisa, JazzCash, or bank-transfer payment is approved.</p>
             </>
           )}
         </>

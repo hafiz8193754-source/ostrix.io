@@ -12,7 +12,7 @@ describe("company details", () => {
     expect(labels).toContain("Phone");
     expect(labels).not.toContain("Address");
     expect(labels).not.toContain("Company number");
-    expect(companyFields().find((field) => field.label === "Email")?.value).toBe("hafiz8193754@gmail.com");
+    expect(companyFields().find((field) => field.label === "Email")?.value).toBe("hello@doctiva.health");
     expect(companyFields().find((field) => field.label === "Phone")?.value).toBe("+447878268504");
     expect(COMPANY.whatsapp).toBe("+447878268504");
     expect(whatsappLink()).toBe("https://wa.me/447878268504?text=Hi%20Doctiva%2C%20I%20need%20help%20booking%20a%20doctor");

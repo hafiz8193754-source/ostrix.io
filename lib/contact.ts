@@ -1,7 +1,7 @@
 export const CONTACT_TOPICS = [
   { value: "general", label: "General question" },
   { value: "booking", label: "Booking a visit" },
-  { value: "payment", label: "Payment / bank transfer" },
+  { value: "payment", label: "Payment / Easypaisa, JazzCash, bank transfer" },
   { value: "prescription", label: "Prescription" },
   { value: "doctor_joining", label: "Joining as a doctor" },
   { value: "technical", label: "Technical problem" },

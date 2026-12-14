@@ -5,7 +5,7 @@ import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { CONTACT_TOPICS } from "@/lib/contact";
 
 const input =
-  "h-12 w-full min-w-0 rounded-xl border border-border bg-bg-elevated px-3 text-base text-text-primary placeholder:text-text-muted outline-none focus-visible:border-accent";
+  "h-12 w-full min-w-0 rounded-xl border border-border bg-bg-elevated px-3 text-base text-text-primary placeholder:text-text-muted outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30";
 const label = "flex min-w-0 flex-col gap-1.5 text-sm font-medium text-text-primary";
 
 export function ContactForm() {
@@ -49,7 +49,7 @@ export function ContactForm() {
           <CheckCircle2 className="h-6 w-6 text-accent" aria-hidden /> Message sent
         </p>
         <p className="text-sm leading-relaxed text-text-secondary">Thank you for contacting us. Our team will reply to your email as soon as possible.</p>
-        <button type="button" onClick={() => setSent(false)} className="text-sm font-semibold text-accent hover:underline">
+        <button type="button" onClick={() => setSent(false)} className="rounded text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
           Send another message
         </button>
       </div>
@@ -113,7 +113,7 @@ export function ContactForm() {
         type="submit"
         disabled={sending}
         data-testid="contact-submit"
-        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent px-6 text-base font-semibold text-accent-fg disabled:opacity-60"
+        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent px-6 text-base font-semibold text-accent-fg transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-60"
       >
         {sending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
         {sending ? "Sending…" : "Send message"}

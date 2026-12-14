@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { hasServiceRoleKey, requireServiceClient } from "@/lib/serverAuth";
 import { enforceRateLimit, rateLimited } from "@/lib/rateLimit";
-import { CONTACT_TOPIC_VALUES } from "@/lib/contact";
+import { CONTACT_TOPICS, CONTACT_TOPIC_VALUES } from "@/lib/contact";
+import { sendContactNotification } from "@/lib/contactEmail";
 
 // Per-email limit (the proxy in front of Vercel rotates the client IP, so an
 // IP-only limit can be bypassed). Stored in api_rate_limits via the service role.
@@ -53,8 +54,28 @@ export async function POST(request: Request) {
 
   const { name, email, phone, topic, message } = parsed.data;
   const db = requireServiceClient();
-  const { error } = await db.from("contact_messages").insert({ name, email: email.toLowerCase(), phone: phone || null, topic, message });
+  const { data: saved, error } = await db
+    .from("contact_messages")
+    .insert({ name, email: email.toLowerCase(), phone: phone || null, topic, message })
+    .select("created_at")
+    .maybeSingle();
   if (error) return NextResponse.json({ error: "Could not send your message. Please try again, or use WhatsApp or email." }, { status: 500 });
+
+  // Notify the site owner by email. The message is already saved, so a
+  // failed email is only logged and the visitor still gets a success.
+  try {
+    await sendContactNotification({
+      name,
+      email: email.toLowerCase(),
+      phone: phone || null,
+      topic,
+      topicLabel: CONTACT_TOPICS.find((t) => t.value === topic)?.label,
+      message,
+      createdAt: saved?.created_at ? new Date(saved.created_at as string) : new Date(),
+    });
+  } catch (e) {
+    console.error("[contact] notification email error:", (e as Error).message);
+  }
 
   return NextResponse.json({ ok: true });
 }

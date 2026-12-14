@@ -13,6 +13,20 @@ export const COMPANY = {
   whatsapp: "+447878268504",
 };
 
+// Official Doctiva social profiles shown as icons in the footer.
+// Leave a URL empty until the real profile link is confirmed; an empty URL shows the icon as a non-clickable placeholder.
+// Never add a guessed or placeholder URL here.
+export const SOCIAL = {
+  facebook: "",
+  instagram: "",
+  youtube: "",
+  linkedin: "",
+  x: "",
+  tiktok: "",
+} as const;
+
+export type SocialNetwork = keyof typeof SOCIAL;
+
 export const WHATSAPP_GREETING = "Hi Doctiva, I need help booking a doctor";
 
 export function whatsappLink(text = WHATSAPP_GREETING): string {

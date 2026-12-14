@@ -1,35 +1,64 @@
 import Link from "next/link";
-import { AlertTriangle, Mail, Phone } from "lucide-react";
+import { AlertTriangle, Mail, MessageCircle } from "lucide-react";
 
 import { Logo } from "@/components/brand/Logo";
+import { FooterColumn } from "@/components/layout/FooterColumn";
+import { SocialIcons } from "@/components/layout/SocialIcons";
 import { BRAND } from "@/lib/brand";
-import { COMPANY } from "@/lib/company";
+import { COMPANY, whatsappLink } from "@/lib/company";
+import { CONDITION_TILES, SPECIALTY_TILES, doctorsHref } from "@/lib/discovery";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
 
-const LINK = "inline-flex min-h-11 items-center rounded-md text-sm text-footer-text transition-colors hover:text-footer-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-footer-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer-bg";
+const LINK = "inline-flex min-h-10 items-center rounded-md text-sm text-footer-text transition-colors hover:text-footer-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-footer-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer-bg lg:min-h-9";
 
-function displayPhone(raw: string): string {
-  const digits = raw.replace(/\D/g, "");
-  if (digits.startsWith("44") && digits.length === 12) return `+44 ${digits.slice(2, 6)} ${digits.slice(6)}`;
-  return raw;
+// Every link below points at a route that exists in app/ (or a homepage anchor).
+const PATIENTS = [
+  { href: "/doctors", label: "Find a Doctor" },
+  { href: "/triage", label: "Book a Visit" },
+  { href: "/my-care", label: "My care" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#faq", label: "FAQ" },
+];
+const COMPANY_LINKS = [
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/doctor/register", label: "Join as a doctor" },
+  { href: "/login", label: "Doctor login" },
+];
+const LEGAL = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/refund", label: "Refund policy" },
+  { href: "/payment-terms", label: "Payment terms" },
+];
+const PAYMENTS = ["Easypaisa", "JazzCash", "Bank transfer"];
+
+function LinkList({ items }: { items: { href: string; label: string }[] }) {
+  return (
+    <ul className="flex flex-col">
+      {items.map((l) => (
+        <li key={l.href + l.label}><Link href={l.href} className={LINK}>{l.label}</Link></li>
+      ))}
+    </ul>
+  );
 }
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
   const email = COMPANY.email.trim();
-  const phone = COMPANY.phone.trim();
-  const phoneHref = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "";
 
   return (
     <footer className="border-t border-footer-line bg-footer-bg text-footer-text">
-      <div className="mx-auto max-w-6xl px-5 pt-12 pb-28 md:pt-16 md:pb-16">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-10">
-          <div className="lg:col-span-4">
+      <div className="mx-auto max-w-7xl px-5 pt-12 pb-28 md:pt-14 lg:pb-14">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-8">
+          <div className="lg:col-span-3">
             <Link href="/" aria-label={`${BRAND.name} home`} className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-footer-accent focus-visible:ring-offset-2 focus-visible:ring-offset-footer-bg">
               <Logo size="sm" withWordmark tone="dark" />
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-footer-muted">{BRAND.tagline}</p>
-            <ul className="mt-5 flex flex-col">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-footer-muted">
+              {BRAND.tagline} Book a video visit with a PMDC-verified doctor and receive a prescription your doctor signs.
+            </p>
+            <ul className="mt-4 flex flex-col">
               {email ? (
                 <li>
                   <a href={`mailto:${email}`} className={LINK}>
@@ -38,67 +67,58 @@ export function SiteFooter() {
                   </a>
                 </li>
               ) : null}
-              {phone ? (
+              {COMPANY.whatsapp.trim() ? (
                 <li>
-                  <a href={phoneHref} className={LINK}>
-                    <Phone className="mr-2.5 h-4 w-4 shrink-0 text-footer-accent" aria-hidden />
-                    {displayPhone(phone)}
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={LINK}>
+                    <MessageCircle className="mr-2.5 h-4 w-4 shrink-0 text-footer-accent" aria-hidden />
+                    Chat with us on WhatsApp
                   </a>
                 </li>
               ) : null}
             </ul>
+            <SocialIcons />
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-8 lg:grid-cols-4 lg:gap-x-8">
-            <nav aria-label="Patients">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-footer-heading">Patients</h2>
-              <ul className="mt-3 flex flex-col">
-                <li><Link href="/triage" className={LINK}>Start a visit</Link></li>
-                <li><Link href="/doctors" className={LINK}>Find a doctor</Link></li>
-                <li><Link href="/#how-it-works" className={LINK}>How it works</Link></li>
-                <li><Link href="/#faq" className={LINK}>FAQ</Link></li>
-                <li><Link href="/my-care" className={LINK}>My care</Link></li>
-              </ul>
+          <div className="grid grid-cols-1 border-t border-footer-line lg:col-span-9 lg:grid-cols-5 lg:gap-x-6 lg:border-0">
+            <nav aria-label="For patients">
+              <FooterColumn title="For Patients"><LinkList items={PATIENTS} /></FooterColumn>
             </nav>
-
-            <nav aria-label="Doctors">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-footer-heading">Doctors</h2>
-              <ul className="mt-3 flex flex-col">
-                <li><Link href="/doctor/register" className={LINK}>Join as a doctor</Link></li>
-                <li><Link href="/login" className={LINK}>Doctor login</Link></li>
-              </ul>
+            <nav aria-label="Specialties">
+              <FooterColumn title="Specialties">
+                <LinkList items={SPECIALTY_TILES.map((t) => ({ href: doctorsHref(t.specialty), label: t.title }))} />
+              </FooterColumn>
             </nav>
-
+            <nav aria-label="Top conditions">
+              <FooterColumn title="Top Conditions">
+                <LinkList items={CONDITION_TILES.map((t) => ({ href: doctorsHref(t.specialty), label: t.title }))} />
+              </FooterColumn>
+            </nav>
             <nav aria-label="Company">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-footer-heading">Company</h2>
-              <ul className="mt-3 flex flex-col">
-                <li><Link href="/about" className={LINK}>About</Link></li>
-                {email ? (
-                  <li><Link href="/contact" className={LINK}>Contact</Link></li>
-                ) : null}
-              </ul>
+              <FooterColumn title="Company"><LinkList items={COMPANY_LINKS} /></FooterColumn>
             </nav>
-
             <nav aria-label="Legal">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-footer-heading">Legal</h2>
-              <ul className="mt-3 flex flex-col">
-                <li><Link href="/privacy" className={LINK}>Privacy</Link></li>
-                <li><Link href="/terms" className={LINK}>Terms</Link></li>
-                <li><Link href="/refund" className={LINK}>Refund policy</Link></li>
-                <li><Link href="/payment-terms" className={LINK}>Payment terms</Link></li>
-              </ul>
+              <FooterColumn title="Legal"><LinkList items={LEGAL} /></FooterColumn>
             </nav>
           </div>
         </div>
 
-        <div className="mt-12 flex items-start gap-3 rounded-2xl border border-footer-line bg-white/5 px-4 py-3.5">
+        <div className="mt-10 flex flex-col gap-3 border-t border-footer-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm font-medium text-footer-heading">We accept</p>
+          <ul className="flex flex-wrap gap-2 sm:justify-end" aria-label="Accepted payment methods">
+            {PAYMENTS.map((p) => (
+              <li key={p} className="rounded-lg border border-footer-line bg-white/5 px-3 py-1.5 text-sm text-footer-text">{p}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-6 flex items-start gap-3 rounded-2xl border border-footer-line bg-white/5 px-4 py-3.5">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-footer-accent" aria-hidden />
           <p className="text-sm leading-relaxed text-footer-text">
             <span className="font-medium text-footer-heading">Not for emergencies.</span> {EMERGENCY_NOTICE}
           </p>
         </div>
 
-        <div className="mt-10 border-t border-footer-line pt-6 text-center sm:text-left">
+        <div className="mt-8 border-t border-footer-line pt-6 text-center sm:text-left">
           <p className="text-sm text-footer-muted">© {year} {BRAND.name}. All rights reserved.</p>
         </div>
       </div>

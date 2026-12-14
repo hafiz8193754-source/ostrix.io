@@ -85,6 +85,7 @@ export function SiteFooter() {
                 <li><Link href="/privacy" className={LINK}>Privacy</Link></li>
                 <li><Link href="/terms" className={LINK}>Terms</Link></li>
                 <li><Link href="/refund" className={LINK}>Refund policy</Link></li>
+                <li><Link href="/payment-terms" className={LINK}>Payment terms</Link></li>
               </ul>
             </nav>
           </div>

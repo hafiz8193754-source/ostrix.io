@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/refund`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/payment-terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
   try {
     const doctors = await listApprovedDoctors(createAnonAuthClient());

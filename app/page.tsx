@@ -9,7 +9,6 @@ import {
 import { BRAND } from "@/lib/brand";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
 import { siteUrl } from "@/lib/site";
-import { Button } from "@/components/ui/button";
 import { LICENSING_NOTE, whatsappLink } from "@/lib/company";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
 import { QuickActions } from "@/components/home/QuickActions";
@@ -109,84 +108,67 @@ export default function Landing() {
       <SiteHeader />
 
       <main id="main">
-        <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[#1c2125]">
-          {/* Full-bleed, sharp Pexels photo (no blur). Mobile: the photo fills the top band and melts into the same dark tone; desktop: it fills the whole hero. */}
-          <div className="absolute inset-x-0 top-0 -z-10 h-[400px] lg:inset-0 lg:h-auto">
-            <Image
-              src="/images/stock/hero-doctor-on-phone.webp"
-              alt="A patient holding a smartphone with a doctor in a white coat on the screen during a video visit."
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-[18%_50%] lg:object-[50%_52%]"
-            />
-            {/* Mobile: fade the photo into the section colour. */}
-            <div
-              aria-hidden
-              className="absolute inset-x-0 bottom-0 h-44 bg-[linear-gradient(180deg,rgba(28,33,37,0)_0%,#1c2125_100%)] lg:hidden"
-            />
-            {/* Desktop: light shade only on the text side, so the phone and doctor stay bright. */}
-            <div
-              aria-hidden
-              className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(8,13,17,0)_0%,rgba(8,13,17,0)_36%,rgba(8,13,17,0.58)_50%,rgba(8,13,17,0.66)_100%)] lg:block"
-            />
-          </div>
-
-          <div className="mx-auto flex max-w-[1600px] flex-col justify-center px-5 pb-14 pt-[320px] sm:pt-[330px] lg:min-h-[clamp(680px,42vw,1000px)] lg:py-12 xl:py-16 lg:pl-[48%] lg:pr-[4%]">
-            <div className="home-reveal w-full max-w-xl lg:max-w-none">
-              <h1 id="hero-title" className="font-display text-[2.5rem] font-bold leading-[1.1] tracking-[-0.01em] text-white sm:text-5xl lg:text-[2.75rem] xl:text-[3.5rem]">
-                See a doctor online, from home.
+        <section aria-labelledby="hero-title" className="relative overflow-hidden bg-bg-base">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 pb-12 pt-6 sm:gap-10 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-14 lg:px-8 lg:py-16 xl:py-20">
+            {/* Copy first on desktop; on mobile the photo comes first. */}
+            <div className="home-reveal order-2 lg:order-1">
+              <p className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+                <Video className="h-3.5 w-3.5" aria-hidden /> Online doctor consultations
+              </p>
+              <h1 id="hero-title" className="font-display mt-5 text-[2.35rem] font-bold leading-[1.08] tracking-[-0.02em] text-text-primary sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem]">
+                See a doctor online, <span className="text-accent">from home.</span>
               </h1>
-              {/* Mobile: right padding keeps this line clear of the floating WhatsApp button. */}
-              <p className="mt-5 max-w-xl pr-16 text-lg leading-relaxed text-white sm:pr-0 sm:text-xl">
-                Describe your symptoms, book a video visit, and leave with a prescription your doctor has signed.
+              <p className="mt-5 max-w-lg pr-14 text-[17px] leading-relaxed text-text-secondary sm:pr-0 sm:text-lg">
+                Describe your symptoms, book a video visit with a licensed doctor, and receive a prescription your doctor has signed.
               </p>
 
-              <div className="mt-6 overflow-hidden rounded-[28px] border border-white/15 bg-white shadow-[0_24px_60px_rgba(0,0,0,0.28)] xl:mt-8">
-                {/* Mobile: right padding keeps the subtitle clear of the floating WhatsApp button. */}
-                <div className="bg-accent py-5 pl-6 pr-20 text-white sm:px-8">
-                  <p className="text-lg font-semibold leading-snug sm:text-xl">Start your visit</p>
-                  <p className="mt-1 text-sm text-white sm:text-base">
-                    Answer a few questions first, or choose a doctor yourself.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-3 px-6 py-6 sm:flex-row sm:px-8 sm:py-7">
-                  <Button
-                    asChild
-                    size="lg"
-                    className="h-14 w-full rounded-full px-7 text-base font-semibold sm:flex-1 focus-visible:ring-offset-white"
-                  >
-                    <Link href="/triage">Start with symptoms <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-                  </Button>
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className="h-14 w-full rounded-full border-2 border-accent/30 px-7 text-base font-semibold text-accent hover:border-accent sm:flex-1 focus-visible:ring-offset-white"
-                  >
-                    <Link href="/doctors">Browse doctors</Link>
-                  </Button>
-                </div>
-                {/* Mobile: left-aligned with extra right padding so the floating WhatsApp button (bottom-right) never covers the link. */}
-                <div className="border-t border-border-subtle py-4 pl-6 pr-24 text-left text-sm text-text-secondary sm:px-8 sm:text-center">
-                  Prefer to chat?{" "}
-                  <a
-                    href={whatsappLink()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    Message us on WhatsApp
-                  </a>
-                </div>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  href="/triage"
+                  className="inline-flex h-13 min-h-[52px] items-center justify-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base sm:min-w-[190px]"
+                >
+                  Book a Visit <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+                <Link
+                  href="/doctors"
+                  className="inline-flex h-13 min-h-[52px] items-center justify-center rounded-full border border-border bg-bg-surface px-7 text-base font-semibold text-text-primary transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base sm:min-w-[190px]"
+                >
+                  Find a Doctor
+                </Link>
               </div>
 
-              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-white sm:text-[15px]" aria-label="Why patients use Doctiva">
-                <li className="inline-flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-[#5EEAD4]" aria-hidden /> Licensed doctors</li>
-                <li className="inline-flex items-center gap-2"><Video className="h-4 w-4 text-[#5EEAD4]" aria-hidden /> Video visits</li>
-                <li className="inline-flex items-center gap-2"><FileSignature className="h-4 w-4 text-[#5EEAD4]" aria-hidden /> Signed prescriptions</li>
+              <p className="mt-4 pr-20 text-sm text-text-secondary sm:pr-0">
+                Prefer to chat?{" "}
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  Message us on WhatsApp
+                </a>
+              </p>
+
+              <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-3 border-t border-border-subtle pr-16 pt-6 text-sm font-medium text-text-primary sm:pr-0" aria-label="Why patients use Doctiva">
+                <li className="inline-flex items-center gap-2"><BadgeCheck className="h-[18px] w-[18px] text-accent" aria-hidden /> PMDC-verified doctors</li>
+                <li className="inline-flex items-center gap-2"><Video className="h-[18px] w-[18px] text-accent" aria-hidden /> Video visits</li>
+                <li className="inline-flex items-center gap-2"><FileSignature className="h-[18px] w-[18px] text-accent" aria-hidden /> Doctor-signed prescriptions</li>
               </ul>
               <QuickActions />
+            </div>
+
+            {/* One real stock photo, shown sharp with no overlay. */}
+            <div className="relative order-1 lg:order-2">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-[0_24px_60px_-24px_rgba(11,31,29,0.35)] ring-1 ring-black/5 sm:aspect-[3/2] lg:aspect-[5/4]">
+                <Image
+                  src="/images/stock/hero-online-consultation.webp"
+                  alt="A patient at home on a sofa during an online video consultation, with a doctor wearing a headset visible on the laptop screen."
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 52vw, 100vw"
+                  className="object-cover object-[62%_50%]"
+                />
+              </div>
             </div>
           </div>
         </section>

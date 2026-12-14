@@ -18,11 +18,10 @@ Files are cropped WebP. `next/image` serves AVIF and WebP. The homepage and Abou
 
 ## Homepage hero photo (December 2026)
 
-The hero image is a composite of two real Pexels photos. It is not AI-generated. It is shown sharp, with no blur, full-bleed.
+The hero uses one real Pexels photo. It is not AI-generated and not a composite. It is shown sharp, with no overlay.
 
 | File | Where used | Photographer | Source |
 | --- | --- | --- | --- |
-| `public/images/stock/hero-doctor-on-phone.webp` | Homepage hero, base photo (hand holding a phone) | Mikhail Nilov | https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-cellphone-7681013/ |
-| `public/images/stock/hero-doctor-on-phone.webp` | Homepage hero, portrait placed on the phone screen | Usman Yousaf | https://www.pexels.com/photo/a-man-in-white-coat-shirt-wearing-black-framed-eyeglasses-6762866/ |
+| `public/images/stock/hero-online-consultation.webp` | Homepage hero, rounded photo on the right (desktop) or above the text (mobile) | Kaboompics (Karolina Grabowska) | https://www.pexels.com/photo/woman-looking-at-the-laptop-screen-7195087/ |
 
-How it was made: the phone screen of 7681013 was replaced with a perspective-matched crop of 6762866 (rounded screen corners, slightly dimmed, soft glass glare). The right edge of the background was extended by about 600 px so the phone sits left of the text. Saved as one 3000x1601 WebP. The doctor on screen is a stock portrait and does not show a Doctiva doctor, which the footer photo line already states. It replaced the earlier 9159663 photo (Mikhail Nilov), whose file was deleted.
+Pexels description: "Woman having an online medical consultation on a laptop from her cozy sofa." Original 6720x4480, saved as a 2800x1867 WebP. It replaced the earlier composite `hero-doctor-on-phone.webp` (Pexels 7681013 + 6762866), which was removed at the owner's request for a more professional single photo.

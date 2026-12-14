@@ -2,39 +2,36 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { BadgeCheck, Search } from "lucide-react";
+import { ArrowRight, BadgeCheck, MessageCircle, Search, Stethoscope } from "lucide-react";
 
 import { DoctorAvatar } from "@/components/booking/DoctorAvatar";
 import { SPECIALIZATIONS } from "@/components/doctor/registration/types";
+import { doctorMatchesQuery } from "@/lib/discovery";
 import { doctorName, specialtyLabel } from "@/lib/doctorDisplay";
+import { whatsappLink } from "@/lib/company";
 import { formatPkr } from "@/lib/fees";
 import { doctorPhoto, type PublicDoctor } from "@/lib/publicDoctors";
 
 // The list arrives server-rendered; search and the specialty filter run in
 // the browser so the page never shows a bare loading state to crawlers.
-export function DoctorsDirectory({ doctors, initialSpecialty = "" }: { doctors: PublicDoctor[]; initialSpecialty?: string }) {
+export function DoctorsDirectory({ doctors, initialSpecialty = "", initialQuery = "" }: { doctors: PublicDoctor[]; initialSpecialty?: string; initialQuery?: string }) {
   const [specialty, setSpecialty] = useState(initialSpecialty);
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(initialQuery);
 
   const shown = useMemo(() => {
-    const term = q.trim().toLowerCase();
-    return doctors.filter(
-      (d) =>
-        (!specialty || d.specialization === specialty) &&
-        (!term || `${d.full_name} ${d.city} ${d.clinic_name || ""}`.toLowerCase().includes(term))
-    );
+    return doctors.filter((d) => (!specialty || d.specialization === specialty) && doctorMatchesQuery(d, q));
   }, [doctors, specialty, q]);
 
   return (
     <>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className="relative block">
-          <span className="sr-only">Search by name or city</span>
+          <span className="sr-only">Search by name, specialty or city</span>
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" aria-hidden />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search name or city"
+            placeholder="Doctor, specialty or city"
             className="h-12 w-full rounded-xl border border-border bg-bg-surface pl-9 pr-3 text-base text-text-primary outline-none focus-visible:border-accent"
           />
         </label>
@@ -54,8 +51,30 @@ export function DoctorsDirectory({ doctors, initialSpecialty = "" }: { doctors: 
       </div>
 
       {shown.length === 0 && (
-        <div data-testid="doctors-empty" className="rounded-2xl border border-border bg-bg-surface p-6 text-base text-text-secondary">
-          No verified doctors match this search yet. Try another specialty or clear the search.
+        <div data-testid="doctors-empty" className="rounded-2xl border border-border bg-bg-surface p-5 sm:p-8">
+          <h2 className="font-display text-xl font-semibold text-text-primary sm:text-2xl">
+            {specialty && !q.trim() ? `No ${specialtyLabel(specialty)} is listed yet` : "No doctors match this search yet"}
+          </h2>
+          <p className="mt-2 text-base leading-relaxed text-text-secondary">
+            {specialty && !q.trim()
+              ? "We only list doctors after their registration has been checked, so this specialty is not available to book right now. You can describe your symptoms and we will suggest the right kind of doctor, or message us and we will help."
+              : "Try a different word, another specialty or city, or clear the filters. You can also describe your symptoms and we will suggest a specialty."}
+          </p>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <Link href="/triage" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-[15px] font-semibold text-accent-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+              <Stethoscope className="h-4 w-4" aria-hidden /> Book a Visit <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <button
+              type="button"
+              onClick={() => { setSpecialty(""); setQ(""); }}
+              className="inline-flex h-12 items-center justify-center rounded-xl border border-border px-6 text-[15px] font-semibold text-text-primary hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            >
+              Show all doctors
+            </button>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border px-6 text-[15px] font-semibold text-text-primary hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+              <MessageCircle className="h-4 w-4" aria-hidden /> Ask us on WhatsApp
+            </a>
+          </div>
         </div>
       )}
 

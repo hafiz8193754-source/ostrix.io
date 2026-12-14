@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight, Baby, BadgeCheck, Bone, Brain, Check, Eye, FileSignature, Flower2,
-  HeartPulse, Lock, Siren, Smile, Stethoscope, Utensils, Video,
+  HeartPulse, Lock, Search, Siren, Smile, Stethoscope, Utensils, Video,
 } from "lucide-react";
 
 import { BRAND } from "@/lib/brand";
@@ -12,6 +12,7 @@ import { siteUrl } from "@/lib/site";
 import { LICENSING_NOTE, whatsappLink } from "@/lib/company";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
 import { QuickActions } from "@/components/home/QuickActions";
+import { DiscoverDoctors } from "@/components/home/DiscoverDoctors";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
@@ -108,48 +109,68 @@ export default function Landing() {
       <SiteHeader />
 
       <main id="main">
-        <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-bg-base lg:flex lg:min-h-[640px] lg:items-center xl:min-h-[680px]">
+        <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-bg-base lg:flex lg:min-h-[540px] lg:items-center xl:min-h-[560px]">
           {/* Full-bleed photo on desktop (edge to edge). On mobile it is a full-width band above the text. */}
-          <div className="relative h-[280px] w-full sm:h-[380px] lg:absolute lg:inset-0 lg:h-auto">
+          <div className="relative h-[150px] w-full sm:h-[240px] lg:absolute lg:inset-0 lg:h-auto">
             <Image
               src="/images/stock/hero-online-consultation.webp"
               alt="A patient at home on a sofa during an online video consultation, with a doctor wearing a headset visible on the laptop screen."
               fill
               priority
               sizes="100vw"
-              className="object-cover object-[60%_50%] lg:object-[50%_50%]"
+              className="object-cover object-[62%_40%] lg:object-[50%_50%]"
             />
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-12 pt-7 sm:pt-9 lg:px-8 lg:py-14">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-8 pt-5 sm:pt-6 lg:px-8 lg:py-9">
             {/* Desktop: frosted panel sits in the calm gap between the patient and the laptop, so it never covers her face or the doctor on the screen. */}
-            <div className="home-reveal lg:ml-[35%] lg:w-[31%] lg:min-w-[350px] lg:max-w-[470px] lg:rounded-[28px] lg:border lg:border-white/60 lg:bg-white/[0.84] lg:p-8 lg:shadow-[0_30px_70px_-30px_rgba(11,31,29,0.45)] lg:backdrop-blur-xl xl:p-9">
+            <div className="home-reveal lg:ml-[33%] lg:w-[36%] lg:min-w-[400px] lg:max-w-[520px] lg:rounded-[28px] lg:border lg:border-white/60 lg:bg-white/[0.86] lg:p-6 lg:shadow-[0_30px_70px_-30px_rgba(11,31,58,0.45)] lg:backdrop-blur-xl xl:p-7">
               <p className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                 <Video className="h-3.5 w-3.5" aria-hidden /> Online doctor consultations
               </p>
-              <h1 id="hero-title" className="font-display mt-5 text-[2.35rem] font-bold leading-[1.08] tracking-[-0.02em] text-text-primary sm:text-5xl lg:mt-4 lg:text-[2.5rem] xl:text-[2.9rem]">
+              <h1 id="hero-title" className="font-display mt-3 text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] text-text-primary sm:text-4xl lg:mt-3 lg:text-[2.2rem] xl:text-[2.4rem]">
                 See a doctor online, <span className="text-accent">from home.</span>
               </h1>
-              <p className="mt-4 max-w-lg pr-14 text-[17px] leading-relaxed text-text-secondary sm:pr-0 sm:text-lg lg:text-[17px]">
+              <p className="mt-3 max-w-lg text-base leading-relaxed text-text-secondary lg:text-[15px]">
                 Describe your symptoms, book a video visit with a licensed doctor, and receive a prescription your doctor has signed.
               </p>
 
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-6 lg:flex-col lg:items-stretch">
+              <form action="/doctors" method="get" role="search" aria-label="Search for a doctor" className="mt-4 sm:max-w-xl lg:max-w-none">
+                <label htmlFor="hero-search" className="sr-only">Doctor name, specialty or city</label>
+                <div className="flex h-[52px] items-center rounded-full border border-border bg-bg-surface pl-4 pr-1.5 shadow-sm focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/40">
+                  <Search className="h-4 w-4 shrink-0 text-text-muted" aria-hidden />
+                  <input
+                    id="hero-search"
+                    name="q"
+                    type="search"
+                    enterKeyHint="search"
+                    autoComplete="off"
+                    maxLength={80}
+                    placeholder="Doctor, specialty or city"
+                    className="h-full min-w-0 flex-1 bg-transparent px-3 text-base text-text-primary placeholder:text-text-muted focus:outline-none"
+                  />
+                  <button type="submit" className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-accent px-4 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+                    Search
+                  </button>
+                </div>
+              </form>
+
+              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-3 lg:items-stretch">
                 <Link
                   href="/triage"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-7 text-base font-semibold text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-w-[190px] lg:min-w-0 lg:flex-1"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 text-[15px] font-semibold text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-w-[190px] lg:min-w-0 lg:flex-1"
                 >
                   Book a Visit <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
                 <Link
                   href="/doctors"
-                  className="inline-flex min-h-[52px] items-center justify-center whitespace-nowrap rounded-full border border-border bg-bg-surface px-7 text-base font-semibold text-text-primary transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-w-[190px] lg:min-w-0 lg:flex-1"
+                  className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-full border border-border bg-bg-surface px-6 text-[15px] font-semibold text-text-primary transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-w-[190px] lg:min-w-0 lg:flex-1"
                 >
                   Find a Doctor
                 </Link>
               </div>
 
-              <p className="mt-4 pr-20 text-sm text-text-secondary sm:pr-0">
+              <p className="mt-3 text-sm text-text-secondary">
                 Prefer to chat?{" "}
                 <a
                   href={whatsappLink()}
@@ -161,7 +182,7 @@ export default function Landing() {
                 </a>
               </p>
 
-              <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-3 border-t border-border-subtle pr-16 pt-5 text-sm font-medium text-text-primary sm:pr-0 lg:mt-6" aria-label="Why patients use Doctiva">
+              <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-border-subtle pt-4 text-sm font-medium text-text-primary lg:mt-3 lg:pt-3" aria-label="Why patients use Doctiva">
                 <li className="inline-flex items-center gap-2"><BadgeCheck className="h-[18px] w-[18px] text-accent" aria-hidden /> PMDC-verified doctors</li>
                 <li className="inline-flex items-center gap-2"><Video className="h-[18px] w-[18px] text-accent" aria-hidden /> Video visits</li>
                 <li className="inline-flex items-center gap-2"><FileSignature className="h-[18px] w-[18px] text-accent" aria-hidden /> Doctor-signed prescriptions</li>
@@ -170,6 +191,8 @@ export default function Landing() {
             </div>
           </div>
         </section>
+
+        <DiscoverDoctors />
 
         <section id="how-it-works" aria-labelledby="hiw-title" className="scroll-mt-24 border-y border-border-subtle bg-bg-surface px-5 py-20 sm:py-28">
           <div className="mx-auto max-w-6xl">

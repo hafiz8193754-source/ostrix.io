@@ -114,7 +114,7 @@ export function SiteHeader() {
     <header
       className={cn(
         "sticky top-0 z-40 border-b bg-bg-surface backdrop-blur-md transition-shadow duration-200",
-        scrolled ? "border-border-subtle shadow-[0_4px_16px_rgba(11,31,29,0.08)]" : "border-transparent"
+        scrolled ? "border-border-subtle shadow-[var(--header-shadow,0_4px_16px_rgba(11,31,29,0.08))]" : "border-transparent"
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 lg:h-[72px] lg:px-8">

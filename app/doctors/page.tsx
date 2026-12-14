@@ -8,6 +8,7 @@ import { createAnonAuthClient } from "@/lib/serverAuth";
 import { listApprovedDoctors, type PublicDoctor } from "@/lib/publicDoctors";
 import { LICENSING_NOTE, whatsappLink } from "@/lib/company";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
+import { parseQueryParam, parseSpecialtyParam } from "@/lib/discovery";
 
 // Server-rendered so search engines and link previews see the real list
 // (or the real "being verified" explanation), never a loading spinner.
@@ -61,9 +62,10 @@ function EmptyState() {
   );
 }
 
-export default async function DoctorsPage({ searchParams }: { searchParams?: { specialization?: string } }) {
+export default async function DoctorsPage({ searchParams }: { searchParams?: { specialty?: string; specialization?: string; q?: string } }) {
   const doctors = await loadDoctors();
-  const initialSpecialty = typeof searchParams?.specialization === "string" ? searchParams.specialization : "";
+  const initialSpecialty = parseSpecialtyParam(searchParams);
+  const initialQuery = parseQueryParam(searchParams?.q);
 
   return (
     <div className="min-h-screen bg-bg-base">
@@ -73,7 +75,7 @@ export default async function DoctorsPage({ searchParams }: { searchParams?: { s
           <h1 className="font-display text-2xl font-bold text-text-primary sm:text-3xl">Find a doctor</h1>
           <p className="mt-1 text-base text-text-secondary">Every doctor listed has been checked by the Doctiva team before their profile goes live. Choose a doctor, pick a time, and see them by video from home.</p>
         </div>
-        {doctors.length > 0 ? <DoctorsDirectory doctors={doctors} initialSpecialty={initialSpecialty} /> : <EmptyState />}
+        {doctors.length > 0 ? <DoctorsDirectory key={`${initialSpecialty}|${initialQuery}`} doctors={doctors} initialSpecialty={initialSpecialty} initialQuery={initialQuery} /> : <EmptyState />}
         <p className="text-sm text-text-secondary"><span className="font-semibold text-text-primary">Not for emergencies.</span> {EMERGENCY_NOTICE}</p>
       </main>
       <SiteFooter />

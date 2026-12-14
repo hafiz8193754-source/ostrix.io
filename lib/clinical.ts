@@ -5,6 +5,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { computePresence, type PresenceResult } from "@/lib/presence";
 import { isPubliclyListable } from "@/lib/publicDoctors";
+import { normalizeSpecialization } from "@/lib/specialtyMatch";
 import { createNotification } from "@/lib/notifications";
 import { requireServiceClient } from "@/lib/serverAuth";
 
@@ -49,8 +50,11 @@ export async function getDoctorById(
 }
 
 export interface DoctorSearchFilters {
+  /** A specialty key ("general_physician") or a label ("General Physician"); both are accepted. */
   specialization?: string;
   city?: string;
+  /** Restrict to these doctor ids (used for name searches). */
+  ids?: string[];
   online_only?: boolean;
   available_now?: boolean;
 }
@@ -65,8 +69,14 @@ export async function searchDoctors(
   let query = admin.from("public_doctors").select(
     "id, full_name, specialization, sub_specialization, qualifications, experience_years, clinic_name, city, country, consultation_fee_pkr, accepts_online, accepts_walk_in, bio, avatar_url, profile_photo_url, pmdc_number, languages, rating, pmdc_verified, accepting_new_patients, last_seen_at, manual_status_override, override_expires_at, availability_status, is_online"
   );
-  if (filters.specialization) query = query.eq("specialization", filters.specialization);
-  if (filters.city) query = query.eq("city", filters.city);
+  // doctors.specialization stores the key ("general_physician"). Callers may pass a label such as
+  // "General Physician" (the AI triage does), which would match nothing, so normalise first.
+  if (filters.specialization) query = query.eq("specialization", normalizeSpecialization(filters.specialization) ?? filters.specialization);
+  if (filters.city) query = query.ilike("city", filters.city.trim().replace(/[%_,()]/g, ""));
+  if (filters.ids) {
+    if (!filters.ids.length) return [];
+    query = query.in("id", filters.ids);
+  }
   const { data, error } = await query.order("rating", { ascending: false }).limit(30);
   if (error || !data || !data.length) return [];
 

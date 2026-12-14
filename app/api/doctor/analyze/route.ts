@@ -3,7 +3,8 @@ import { complete, extractJson } from "@/lib/ai";
 import { getUserFromRequest } from "@/lib/serverAuth";
 import { symptomAnalysisSchema } from "@/lib/schemas";
 import { detectEmergency, firstAidFor, CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
-import { searchDoctors, logClinicalAudit } from "@/lib/clinical";
+import { logClinicalAudit } from "@/lib/clinical";
+import { matchDoctorsForMessage } from "@/lib/doctorMatch";
 import { runPresenceSweep } from "@/lib/presenceSweep";
 import type { SymptomAnalysis, Urgency } from "@/types";
 import { ROUTING_SYSTEM, resolveRoute, DEFAULT_SPECIALIZATION } from "@/lib/routing";
@@ -106,12 +107,10 @@ export async function POST(request: Request) {
   } catch {
     /* non-blocking */
   }
-  let matching_doctors = await searchDoctors(db, { specialization, city });
-  let fallback_to_general = false;
-  if (!matching_doctors.length && specialization !== DEFAULT_SPECIALIZATION) {
-    matching_doctors = await searchDoctors(db, { specialization: DEFAULT_SPECIALIZATION, city });
-    fallback_to_general = matching_doctors.length > 0;
-  }
+  // Verified doctors only: anyone named in the message first, then the specialty, then General Physicians.
+  const match = await matchDoctorsForMessage(db, { text: symptoms, specialization, city });
+  const matching_doctors = match.doctors;
+  const fallback_to_general = matching_doctors.length > 0 && match.matched_specialty !== specialization && match.matched_specialty === DEFAULT_SPECIALIZATION;
 
   await logClinicalAudit(db, null, null, "ai", "symptom_analysis", { symptoms, patientAge, patientGender, analysis });
 

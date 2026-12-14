@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { complete, extractJson } from "@/lib/ai";
 import { createAnonAuthClient, createServiceClient, getUserFromRequest, hasServiceRoleKey } from "@/lib/serverAuth";
-import { searchDoctors, logClinicalAudit } from "@/lib/clinical";
+import { logClinicalAudit } from "@/lib/clinical";
+import { findDoctorsNamedIn, matchDoctorsForMessage } from "@/lib/doctorMatch";
+import { routeByKeywords, specializationLabel } from "@/lib/routing";
+import { specialtyLabel } from "@/lib/specialtyMatch";
 import { runPresenceSweep } from "@/lib/presenceSweep";
 import { CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
 import { FALLBACK_SPECIALTY, TRIAGE_SYSTEM, normalizeTriage, triageSafetyNet, type TriageResult } from "@/lib/triage";
@@ -37,6 +40,7 @@ export async function POST(request: Request) {
   // Deterministic net first: an emergency never waits on (or depends on) the model.
   const safetyNet = triageSafetyNet(symptoms);
   let triage: TriageResult;
+  let nameSearch: { ids: string[]; nameOnly: boolean } | undefined;
   if (safetyNet) {
     triage = normalizeTriage(
       {
@@ -46,12 +50,17 @@ export async function POST(request: Request) {
       },
       safetyNet
     );
+  } else if ((nameSearch = await findDoctorsNamedIn(db, symptoms)).nameOnly && nameSearch.ids.length) {
+    // The patient only typed a doctor's name ("Dr Ifrah Ashraf"): no symptoms to analyse, so skip the AI call.
+    triage = normalizeTriage({ specialty: FALLBACK_SPECIALTY, urgency: "routine", summary: "Showing the doctor you searched for.", red_flags: [] }, null);
   } else {
     try {
       const raw = await complete({ system: TRIAGE_SYSTEM, content: symptoms, maxTokens: 700, fast: true });
       triage = normalizeTriage(extractJson(raw), null);
     } catch {
-      return NextResponse.json({ error: "Could not analyse symptoms right now. Please try again." }, { status: 502 });
+      // The model is unavailable: route by keywords (general physician when unclear) instead of failing the search.
+      const route = routeByKeywords(symptoms);
+      triage = normalizeTriage({ specialty: specializationLabel(route.specialization), urgency: "routine", summary: route.reason, red_flags: [] }, null);
     }
   }
 
@@ -63,11 +72,13 @@ export async function POST(request: Request) {
   }
 
   if (auth) await runPresenceSweep().catch(() => undefined);
-  let doctors = await searchDoctors(db, { specialization: triage.specialty });
-  let matched_specialty = triage.specialty;
-  if (!doctors.length && triage.specialty !== FALLBACK_SPECIALTY) {
-    doctors = await searchDoctors(db, { specialization: FALLBACK_SPECIALTY });
-    matched_specialty = FALLBACK_SPECIALTY;
-  }
+  // Verified doctors only (public_doctors): anyone named in the message first, then the recommended
+  // specialty, then General Physicians as the fallback. searchDoctors accepts the label the AI returns.
+  const match = await matchDoctorsForMessage(db, { text: symptoms, specialization: triage.specialty, nameSearch });
+  // A pure name search shows just the doctor(s) asked for, under their own specialty.
+  const nameOnly = match.name_only && match.named.length > 0;
+  const doctors = nameOnly ? match.named : match.doctors;
+  if (nameOnly) triage = { ...triage, specialty: specialtyLabel(match.named[0].specialization) };
+  const matched_specialty = nameOnly ? triage.specialty : specialtyLabel(match.matched_specialty);
   return NextResponse.json({ triage, emergency: false, matched_specialty, doctors, disclaimer: CLINICAL_DISCLAIMER });
 }

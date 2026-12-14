@@ -22,11 +22,11 @@ const PATHS: Record<SocialNetwork, string> = {
 // All six icons are always shown. When a URL is set in SOCIAL the icon is a real
 // link; while it is empty the icon is a non-clickable span (no href, no "#").
 export function SocialIcons({ urls = SOCIAL }: { urls?: Partial<Record<SocialNetwork, string>> }) {
-  const base = "flex h-10 w-10 items-center justify-center rounded-full border border-footer-line bg-white/5 text-footer-text";
+  const base = "flex h-9 w-9 items-center justify-center rounded-full border border-footer-line bg-white/5 text-footer-text";
   return (
     <div className="mt-6">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-footer-heading">Follow Doctiva</p>
-      <ul className="mt-3 flex flex-wrap gap-2.5" aria-label="Doctiva on social media">
+      <ul className="mt-3 flex flex-wrap gap-2" aria-label="Doctiva on social media">
         {(Object.keys(LABELS) as SocialNetwork[]).map((key) => {
           const url = (urls[key] || "").trim();
           const icon = (

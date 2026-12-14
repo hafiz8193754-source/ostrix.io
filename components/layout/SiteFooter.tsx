@@ -104,7 +104,7 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-footer-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm font-medium text-footer-heading">We accept</p>
-          <PaymentLogos align="end" />
+          <PaymentLogos align="end" variant="dark" />
         </div>
 
         <div className="mt-6 flex items-start gap-3 rounded-2xl border border-footer-line bg-white/5 px-4 py-3.5">

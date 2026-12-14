@@ -149,7 +149,7 @@ export default function Landing() {
                     placeholder="Doctor, specialty or city"
                     className="h-full min-w-0 flex-1 bg-transparent px-3 text-base text-text-primary placeholder:text-text-muted focus:outline-none"
                   />
-                  <button type="submit" className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-accent px-4 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+                  <button type="submit" className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-cta px-4 text-sm font-semibold text-cta-fg transition-colors hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
                     Search
                   </button>
                 </div>
@@ -158,7 +158,7 @@ export default function Landing() {
               <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-3 lg:items-stretch">
                 <Link
                   href="/triage"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 text-[15px] font-semibold text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-w-[190px] lg:min-w-0 lg:flex-1"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-cta px-6 text-[15px] font-semibold text-cta-fg shadow-sm transition-colors hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-w-[190px] lg:min-w-0 lg:flex-1"
                 >
                   Book a Visit <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>

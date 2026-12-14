@@ -192,7 +192,7 @@ export default function DoctorRegister() {
         <CheckCircle2 className="h-10 w-10 text-emerald-500" />
         <h1 className="font-display text-xl font-bold text-text-primary">You're already registered</h1>
         <p className="max-w-md text-sm text-text-secondary">Head to your dashboard to check your verification status.</p>
-        <button onClick={() => router.push("/doctor/dashboard")} className="h-11 rounded-lg bg-accent px-4 text-sm font-medium text-accent-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <button onClick={() => router.push("/doctor/dashboard")} className="h-11 rounded-lg bg-cta px-4 text-sm font-medium text-cta-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
           Go to dashboard
         </button>
       </div>
@@ -208,7 +208,7 @@ export default function DoctorRegister() {
           Our team will verify your registration within 24-48 hours. You&apos;ll be notified once verified. Until then you
           can complete your profile but cannot accept patients or sign prescriptions.
         </p>
-        <button onClick={() => router.push("/doctor/dashboard")} className="h-11 rounded-lg bg-accent px-4 text-sm font-medium text-accent-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <button onClick={() => router.push("/doctor/dashboard")} className="h-11 rounded-lg bg-cta px-4 text-sm font-medium text-cta-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
           Go to dashboard
         </button>
       </div>
@@ -356,7 +356,7 @@ export default function DoctorRegister() {
         <button
           type="submit"
           disabled={submitting || !knownEmail}
-          className="h-12 rounded-xl bg-accent text-sm font-semibold text-accent-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
+          className="h-12 rounded-xl bg-cta text-sm font-semibold text-cta-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
         >
           {submitting ? "Submitting…" : "Submit for verification"}
         </button>

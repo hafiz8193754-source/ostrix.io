@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: BRAND.tagline,
     start_url: "/",
     display: "standalone",
-    background_color: "#F6FAF9",
-    theme_color: "#0B2540",
+    background_color: "#EBF4F3",
+    theme_color: "#112337",
     icons: [
       { src: "/brand/favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
       { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

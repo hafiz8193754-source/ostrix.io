@@ -113,7 +113,7 @@ export function ContactForm() {
         type="submit"
         disabled={sending}
         data-testid="contact-submit"
-        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent px-6 text-base font-semibold text-accent-fg transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-60"
+        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-cta px-6 text-base font-semibold text-cta-fg transition-colors hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-60"
       >
         {sending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
         {sending ? "Sending…" : "Send message"}

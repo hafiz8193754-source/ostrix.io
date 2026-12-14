@@ -14,6 +14,11 @@ const config: Config = {
           elevated: "var(--bg-elevated)",
           overlay: "var(--bg-overlay)",
         },
+        cta: {
+          DEFAULT: "var(--cta)",
+          hover: "var(--cta-hover)",
+          fg: "var(--cta-fg)",
+        },
         accent: {
           DEFAULT: "var(--accent)",
           hover: "var(--accent-hover)",

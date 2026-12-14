@@ -213,7 +213,7 @@ export default function DoctorDashboard() {
         <Stethoscope className="h-10 w-10 text-text-muted" />
         <h1 className="font-display text-xl font-bold text-text-primary">You're not registered as a doctor yet</h1>
         <p className="max-w-md text-sm text-text-secondary">Register your medical registration number to receive patient bookings and manage prescriptions.</p>
-        <button onClick={() => router.push("/doctor/register")} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg">
+        <button onClick={() => router.push("/doctor/register")} className="rounded-lg bg-cta px-4 py-2 text-sm font-medium text-cta-fg">
           Register now
         </button>
       </div>
@@ -306,7 +306,7 @@ export default function DoctorDashboard() {
                           <Link
                             href={`/visit/${a.id}`}
                             data-testid="join-video-visit"
-                            className="flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-fg"
+                            className="flex items-center gap-1 rounded-full bg-cta px-2.5 py-0.5 text-xs font-medium text-cta-fg"
                           >
                             <Video className="h-3 w-3" /> Join video visit
                           </Link>
@@ -360,7 +360,7 @@ export default function DoctorDashboard() {
                         onClick={() => generateDraft(a)}
                         disabled={!aiDraftAvailable || draftingId === a.id || (!a.intake && !a.symptoms_description)}
                         title={!aiDraftAvailable ? "AI drafting is not configured on the server." : !a.intake && !a.symptoms_description ? "Waiting for the patient's intake form." : undefined}
-                        className="ml-auto flex min-h-[36px] items-center gap-1.5 rounded-full bg-accent px-3 text-xs font-semibold text-accent-fg disabled:cursor-not-allowed disabled:opacity-50"
+                        className="ml-auto flex min-h-[36px] items-center gap-1.5 rounded-full bg-cta px-3 text-xs font-semibold text-cta-fg disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {draftingId === a.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
                         {draftingId === a.id ? "Drafting with Grok…" : "Generate AI prescription draft"}

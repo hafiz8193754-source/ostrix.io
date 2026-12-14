@@ -181,7 +181,7 @@ export function PaymentsPanel({ session, onUnauthorized, onCountsChange }: Panel
                         <button
                           onClick={() => review(p.id, "approve")}
                           disabled={busyId === p.id}
-                          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 sm:flex-none"
+                          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-accent-fg hover:bg-accent-hover disabled:opacity-60 sm:flex-none"
                         >
                           {busyId === p.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCircle2 className="h-3.5 w-3.5" />} Approve
                         </button>
@@ -228,7 +228,7 @@ export function PaymentsPanel({ session, onUnauthorized, onCountsChange }: Panel
           <button
             onClick={saveBank}
             disabled={saving}
-            className="flex items-center justify-center gap-1.5 rounded-lg bg-accent px-3 py-2.5 text-sm font-semibold text-accent-fg hover:bg-accent-hover disabled:opacity-60"
+            className="flex items-center justify-center gap-1.5 rounded-lg bg-cta px-3 py-2.5 text-sm font-semibold text-cta-fg hover:bg-cta-hover disabled:opacity-60"
           >
             {saving && <Loader2 className="h-4 w-4 animate-spin" />} Save bank details
           </button>

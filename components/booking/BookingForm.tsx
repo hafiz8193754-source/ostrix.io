@@ -72,7 +72,7 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
         <p className="text-sm text-text-secondary">
           We&apos;ll text you on {normalizePhone(phone)} when it&apos;s confirmed and about 1 hour before your visit.
         </p>
-        <Link href="/my-care" className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-accent px-5 text-base font-semibold text-accent-fg">
+        <Link href="/my-care" className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-cta px-5 text-base font-semibold text-cta-fg">
           Go to My care to pay &amp; join
         </Link>
       </div>
@@ -110,7 +110,7 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
           {status === "loading" ? null : !session ? (
             <Link
               href={`/login?next=/doctors/${doctor.id}`}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-accent px-5 text-base font-semibold text-accent-fg"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-cta px-5 text-base font-semibold text-cta-fg"
             >
               Sign in to book
             </Link>
@@ -142,7 +142,7 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
                 type="button"
                 onClick={submit}
                 disabled={submitting}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent px-5 text-base font-semibold text-accent-fg disabled:opacity-60"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-cta px-5 text-base font-semibold text-cta-fg disabled:opacity-60"
               >
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" />} Confirm booking
               </button>

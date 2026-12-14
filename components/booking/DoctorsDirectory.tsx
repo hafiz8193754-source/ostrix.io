@@ -61,7 +61,7 @@ export function DoctorsDirectory({ doctors, initialSpecialty = "", initialQuery 
               : "Try a different word, another specialty or city, or clear the filters. You can also describe your symptoms and we will suggest a specialty."}
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <Link href="/triage" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-[15px] font-semibold text-accent-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+            <Link href="/triage" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-cta px-6 text-[15px] font-semibold text-cta-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
               <Stethoscope className="h-4 w-4" aria-hidden /> Book a Visit <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <button
@@ -97,7 +97,7 @@ export function DoctorsDirectory({ doctors, initialSpecialty = "", initialQuery 
                   <span className="text-sm font-semibold text-text-primary">
                     {d.consultation_fee_pkr > 0 ? formatPkr(d.consultation_fee_pkr) : "Fee not listed"}
                   </span>
-                  <span className="inline-flex min-h-[40px] items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-fg">View times</span>
+                  <span className="inline-flex min-h-[40px] items-center rounded-lg bg-cta px-4 text-sm font-semibold text-cta-fg">View times</span>
                 </div>
               </div>
             </Link>

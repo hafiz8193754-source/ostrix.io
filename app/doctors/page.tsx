@@ -48,7 +48,7 @@ function EmptyState() {
       </ol>
       <p className="text-sm leading-relaxed text-text-secondary">{LICENSING_NOTE}</p>
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Link href="/triage" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-[15px] font-semibold text-accent-fg">
+        <Link href="/triage" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-cta px-6 text-[15px] font-semibold text-cta-fg">
           <Stethoscope className="h-4 w-4" aria-hidden /> Start with your symptoms <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
         <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border px-6 text-[15px] font-semibold text-text-primary hover:border-accent">

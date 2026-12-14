@@ -167,7 +167,7 @@ export function SiteHeader() {
               {primaryCta && (
                 <Link
                   href={primaryCta.href}
-                  className={cn("inline-flex h-10 items-center rounded-full bg-accent px-5 text-[15px] font-semibold text-accent-fg shadow-sm transition-colors hover:bg-accent-hover", FOCUS)}
+                  className={cn("inline-flex h-10 items-center rounded-full bg-cta px-5 text-[15px] font-semibold text-cta-fg shadow-sm transition-colors hover:bg-cta-hover", FOCUS)}
                 >
                   {primaryCta.label}
                 </Link>
@@ -181,7 +181,7 @@ export function SiteHeader() {
           {!signedIn && status !== "loading" && (
             <Link
               href="/triage"
-              className={cn("inline-flex h-10 items-center whitespace-nowrap rounded-full bg-accent px-3 max-[349px]:hidden text-[13px] min-[400px]:px-3.5 min-[400px]:text-sm font-semibold text-accent-fg", FOCUS)}
+              className={cn("inline-flex h-10 items-center whitespace-nowrap rounded-full bg-cta px-3 max-[349px]:hidden text-[13px] min-[400px]:px-3.5 min-[400px]:text-sm font-semibold text-cta-fg", FOCUS)}
             >
               Book a Visit
             </Link>
@@ -249,7 +249,7 @@ export function SiteHeader() {
                       <Link
                         href="/triage"
                         onClick={() => setOpen(false)}
-                        className={cn("inline-flex h-12 items-center justify-center rounded-full bg-accent text-base font-semibold text-accent-fg", FOCUS)}
+                        className={cn("inline-flex h-12 items-center justify-center rounded-full bg-cta text-base font-semibold text-cta-fg", FOCUS)}
                       >
                         Book a Visit
                       </Link>

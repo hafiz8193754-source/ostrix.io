@@ -206,7 +206,7 @@ export function IntakeForm({
           type="submit"
           disabled={saving}
           data-testid="intake-save"
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent px-5 text-base font-semibold text-accent-fg disabled:opacity-60"
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-cta px-5 text-base font-semibold text-cta-fg disabled:opacity-60"
         >
           {saving && <Loader2 className="h-4 w-4 animate-spin" />} {savedAt ? "Update health form" : "Save health form"}
         </button>

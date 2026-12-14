@@ -149,7 +149,7 @@ function Composer({
         aria-label={disabled ? "Send, enter a problem first" : "Send"}
         className={cn(
           "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
-          disabled ? "cursor-not-allowed bg-accent-soft text-accent" : "bg-accent text-white hover:bg-accent-hover"
+          disabled ? "cursor-not-allowed bg-accent-soft text-accent" : "bg-cta text-cta-fg hover:bg-cta-hover"
         )}
       >
         <ArrowUp className="h-5 w-5" aria-hidden />

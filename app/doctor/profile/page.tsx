@@ -155,7 +155,7 @@ export default function DoctorProfileEditPage() {
                 <label className="inline-flex min-h-[44px] items-center gap-2"><input type="checkbox" className="h-5 w-5" checked={form.accepts_walk_in} onChange={(e) => setForm({ ...form, accepts_walk_in: e.target.checked })} /> Walk-in</label>
               </div>
               {msg && <p className="text-sm text-accent">{msg}</p>}
-              <button onClick={() => save()} disabled={saving} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent px-5 text-base font-semibold text-accent-fg disabled:opacity-60">
+              <button onClick={() => save()} disabled={saving} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-cta px-5 text-base font-semibold text-cta-fg disabled:opacity-60">
                 {saving && <Loader2 className="h-4 w-4 animate-spin" />} Save profile
               </button>
             </section>

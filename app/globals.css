@@ -96,7 +96,7 @@
 
 /* ---------- Colour palettes (public brand colours) ----------
    Switch by setting data-palette on <html> in app/layout.tsx.
-   No attribute (or "a") = A, "b" = B, "c" = C. Each block also overrides the
+   No attribute (or "a") = A, "b" = B, "c" = C, "coridion" = Coridion-inspired. Each block also overrides the
    dark theme so the palette stays consistent. Tokens mirror :root. */
 html[data-palette="a"],
 html[data-palette="a"][data-theme="dark"] {
@@ -121,6 +121,48 @@ html[data-palette="a"][data-theme="dark"] {
   --shadow-card: 0 1px 2px rgba(11,31,58,0.04), 0 8px 24px -12px rgba(11,31,58,0.14);
   --shadow-lift: 0 2px 4px rgba(11,31,58,0.05), 0 24px 48px -20px rgba(14,116,144,0.3);
   --header-shadow: 0 4px 16px rgba(11,31,58,0.08);
+}
+
+html[data-palette="coridion"],
+html[data-palette="coridion"][data-theme="dark"] {
+  /* Coridion-inspired: deep teal, dark navy, gold CTAs, soft aqua/mint tints */
+  --bg-base: #EBF4F3;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #E2EEEC;
+  --bg-overlay: #D3E5E2;
+  --accent: #034C5F;
+  --accent-hover: #003F51;
+  --accent-glow: rgba(3, 76, 95, 0.16);
+  --accent-fg: #FFFFFF;
+  --accent-soft: #DDF3F3;
+  --warm: #FFC037;
+  --warm-strong: #8A5A00;
+  --warm-soft: #FFF4D6;
+  --text-primary: #112337;
+  --text-secondary: #585E6A;
+  --text-muted: #686E77;
+  --border: #D3E2E0;
+  --border-subtle: #E1ECEA;
+  --footer-bg: #112337;
+  --footer-text: #D5DEE6;
+  --footer-muted: #A3B1BF;
+  --footer-heading: #FFFFFF;
+  --footer-accent: #A3E8E8;
+  --footer-line: rgba(255, 255, 255, 0.12);
+  --shadow-card: 0 1px 2px rgba(17,35,55,0.04), 0 8px 24px -12px rgba(17,35,55,0.14);
+  --shadow-lift: 0 2px 4px rgba(17,35,55,0.05), 0 24px 48px -20px rgba(3,76,95,0.3);
+  --header-shadow: 0 4px 16px rgba(17,35,55,0.08);
+  /* Gold call-to-action buttons with navy text (white on gold fails contrast). */
+  --cta: #FFC037;
+  --cta-hover: #FFBD32;
+  --cta-fg: #112337;
+}
+
+/* Palette A and the others keep teal buttons: CTA tokens fall back to the accent. */
+:root {
+  --cta: var(--accent);
+  --cta-hover: var(--accent-hover);
+  --cta-fg: var(--accent-fg);
 }
 
 html[data-palette="b"],

@@ -92,7 +92,7 @@ export function LoginForm({ initialMode = "signin" }: { initialMode?: "signin" |
           sizes="46vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B2A27]/70 via-[#0B2A27]/15 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#112337]/70 via-[#112337]/15 to-transparent" />
         <p className="absolute bottom-10 left-8 right-8 font-display text-3xl font-bold leading-tight text-white">{BRAND.tagline}</p>
       </div>
       <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-10">

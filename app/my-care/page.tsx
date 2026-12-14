@@ -86,7 +86,7 @@ export default function MyCarePage() {
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="font-display text-2xl font-bold text-text-primary">My care</h1>
-        <Link href="/triage" data-testid="find-doctor" className="flex items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-sm font-medium text-accent-fg">
+        <Link href="/triage" data-testid="find-doctor" className="flex items-center gap-1.5 rounded-lg bg-cta px-3 py-2 text-sm font-medium text-cta-fg">
           <Stethoscope className="h-4 w-4" /> Find a doctor for my symptoms
         </Link>
       </div>
@@ -133,7 +133,7 @@ export default function MyCarePage() {
                     {["pending", "confirmed", "in_progress"].includes(a.status) && (
                       <div className="flex flex-wrap gap-2">
                         {a.type === "online" && (
-                          <Link data-testid="join-video-visit" href={`/visit/${a.id}`} className="flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-accent-fg">
+                          <Link data-testid="join-video-visit" href={`/visit/${a.id}`} className="flex items-center gap-1.5 rounded-lg bg-cta px-3 py-1.5 text-xs font-medium text-cta-fg">
                             <Video className="h-3.5 w-3.5" /> Join video visit
                           </Link>
                         )}

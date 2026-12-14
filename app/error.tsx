@@ -8,7 +8,7 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
       <Logo size="sm" withWordmark />
       <h1 className="font-display text-3xl font-bold text-text-primary">Something went wrong</h1>
       <p className="max-w-md text-sm text-text-secondary">The page could not be loaded. You can try again.</p>
-      <button type="button" onClick={() => reset()} className="inline-flex h-11 items-center rounded-xl bg-accent px-5 text-sm font-semibold text-accent-fg">
+      <button type="button" onClick={() => reset()} className="inline-flex h-11 items-center rounded-xl bg-cta px-5 text-sm font-semibold text-cta-fg">
         Try again
       </button>
     </div>

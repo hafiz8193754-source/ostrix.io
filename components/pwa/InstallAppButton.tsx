@@ -99,7 +99,9 @@ export function InstallAppButton({ variant, onNavigate, className }: { variant: 
               <div>
                 <Dialog.Title className="font-display text-lg font-bold">Install Doctiva</Dialog.Title>
                 <Dialog.Description className="mt-1 text-sm leading-relaxed text-text-secondary">
-                  Your browser did not offer a one-click install. Follow these steps for {current.title}.
+                  {guide === "ios"
+                    ? "Add Doctiva to your home screen in a few taps:"
+                    : "Follow these steps to add Doctiva to your device:"}
                 </Dialog.Description>
               </div>
               <Dialog.Close

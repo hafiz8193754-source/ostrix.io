@@ -112,7 +112,7 @@ export function SiteFooter() {
               <h2 id="footer-app-title" className="text-base font-semibold text-footer-heading">Get the {BRAND.name} app</h2>
               <p className="mt-1 max-w-xl text-sm leading-relaxed text-footer-text">
                 Install {BRAND.name} on your phone or laptop for faster access. No app store needed.{" "}
-                <Link href="/install" className="rounded-sm font-medium text-footer-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-footer-accent">
+                <Link href="/install" className="whitespace-nowrap rounded-sm font-medium text-footer-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-footer-accent">
                   How to install
                 </Link>
               </p>

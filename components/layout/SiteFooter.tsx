@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { AlertTriangle, Mail, MessageCircle } from "lucide-react";
+import { AlertTriangle, Download, Mail, MessageCircle } from "lucide-react";
 
 import { Logo } from "@/components/brand/Logo";
 import { PaymentLogos } from "@/components/payments/PaymentLogos";
 import { FooterColumn } from "@/components/layout/FooterColumn";
 import { SocialIcons } from "@/components/layout/SocialIcons";
+import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 import { BRAND } from "@/lib/brand";
 import { COMPANY, whatsappLink } from "@/lib/company";
 import { CONDITION_TILES, SPECIALTY_TILES, doctorsHref } from "@/lib/discovery";
@@ -101,6 +102,24 @@ export function SiteFooter() {
             </nav>
           </div>
         </div>
+
+        <section aria-labelledby="footer-app-title" className="mt-10 flex flex-col gap-5 rounded-2xl border border-footer-line bg-white/5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex items-start gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-footer-heading">
+              <Download className="h-5 w-5" aria-hidden />
+            </span>
+            <div>
+              <h2 id="footer-app-title" className="text-base font-semibold text-footer-heading">Get the {BRAND.name} app</h2>
+              <p className="mt-1 max-w-xl text-sm leading-relaxed text-footer-text">
+                Install {BRAND.name} on your phone or laptop for faster access. No app store needed.{" "}
+                <Link href="/install" className="rounded-sm font-medium text-footer-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-footer-accent">
+                  How to install
+                </Link>
+              </p>
+            </div>
+          </div>
+          <InstallAppButton variant="footer" className="w-full sm:w-auto" />
+        </section>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-footer-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm font-medium text-footer-heading">We accept</p>

@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { supabase } from "@/lib/supabaseClient";
 import { useAuthSession } from "@/lib/useAuthSession";
 import { Logo } from "@/components/brand/Logo";
+import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 
 type NavItem = { href: string; label: string };
 type Role = "guest" | "patient" | "doctor" | "admin";
@@ -146,6 +147,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <InstallAppButton variant="header" className="mr-1" />
           {status === "loading" ? (
             <div className="h-10 w-40" aria-hidden />
           ) : signedIn ? (
@@ -234,6 +236,9 @@ export function SiteHeader() {
                       );
                     })}
                   </ul>
+                  <div className="mt-3 border-t border-border-subtle px-0 pt-3">
+                    <InstallAppButton variant="menu" onNavigate={() => setOpen(false)} />
+                  </div>
                 </nav>
                 <div className="flex flex-col gap-3 border-t border-border-subtle px-5 py-5">
                   {signedIn ? (

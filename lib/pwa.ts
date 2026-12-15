@@ -30,3 +30,15 @@ export function installBannerAllowedOnPath(pathname: string): boolean {
   const p = (pathname.split("?")[0] || "/").replace(/\/+$/, "") || "/";
   return !HIDDEN_PREFIXES.some((x) => p === x || p.startsWith(x + "/"));
 }
+
+export type InstallGuide = "ios" | "android" | "desktop" | "mac-safari" | "firefox";
+
+// Which set of install steps fits this browser. Used to highlight the right card on /install and in the help dialog.
+export function installGuideFor(ua: string, maxTouchPoints = 0): InstallGuide {
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && maxTouchPoints > 1);
+  if (ios) return "ios";
+  if (/Android/i.test(ua)) return "android";
+  if (/Firefox\//i.test(ua)) return "firefox";
+  if (/Macintosh/i.test(ua) && /Safari/i.test(ua) && !/Chrome|Chromium|Edg\//i.test(ua)) return "mac-safari";
+  return "desktop";
+}

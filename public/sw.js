@@ -22,7 +22,7 @@ const PRECACHE_FILES = [
   "/brand/icon.svg",
 ];
 // Public, non-personal pages that may be served stale while they refresh. Exact paths, no query string.
-const PUBLIC_PAGES = new Set(["/", "/doctors", "/contact", "/about", "/privacy", "/terms", "/refund", "/payment-terms", "/offline"]);
+const PUBLIC_PAGES = new Set(["/", "/doctors", "/contact", "/about", "/privacy", "/terms", "/refund", "/payment-terms", "/install", "/offline"]);
 // Prefixes that must always go to the network.
 const NEVER = ["/api/", "/auth", "/admin", "/my-care", "/doctor/", "/visit", "/studio", "/login", "/signup", "/forgot-password", "/reset-password", "/welcome", "/rx", "/verify", "/sw.js"];
 

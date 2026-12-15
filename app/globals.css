@@ -96,7 +96,7 @@
 
 /* ---------- Colour palettes (public brand colours) ----------
    Switch by setting data-palette on <html> in app/layout.tsx.
-   No attribute (or "a") = A, "b" = B, "c" = C, "coridion" = Coridion-inspired. Each block also overrides the
+   No attribute (or "a") = A, "b" = B, "c" = C, "coridion" = Coridion-inspired, "clean" = white/blue. Each block also overrides the
    dark theme so the palette stays consistent. Tokens mirror :root. */
 html[data-palette="a"],
 html[data-palette="a"][data-theme="dark"] {
@@ -163,6 +163,37 @@ html[data-palette="coridion"][data-theme="dark"] {
   --cta: var(--accent);
   --cta-hover: var(--accent-hover);
   --cta-fg: var(--accent-fg);
+}
+
+html[data-palette="clean"],
+html[data-palette="clean"][data-theme="dark"] {
+  /* Clean: white / light grey sections, blue primary, slate headings and footer */
+  --bg-base: #FFFFFF;
+  --bg-surface: #F9FAFB;
+  --bg-elevated: #F3F4F6;
+  --bg-overlay: #E5E7EB;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-glow: rgba(37, 99, 235, 0.14);
+  --accent-fg: #FFFFFF;
+  --accent-soft: #EFF6FF;
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+  --border: #E5E7EB;
+  --border-subtle: #EEF0F3;
+  --footer-bg: #111827;
+  --footer-text: #D1D5DB;
+  --footer-muted: #9CA3AF;
+  --footer-heading: #FFFFFF;
+  --footer-accent: #93C5FD;
+  --footer-line: rgba(255, 255, 255, 0.12);
+  --shadow-card: 0 1px 2px rgba(17,24,39,0.04), 0 8px 24px -12px rgba(17,24,39,0.12);
+  --shadow-lift: 0 2px 4px rgba(17,24,39,0.05), 0 24px 48px -20px rgba(37,99,235,0.28);
+  --header-shadow: 0 4px 16px rgba(17,24,39,0.08);
+  --cta: #2563EB;
+  --cta-hover: #1D4ED8;
+  --cta-fg: #FFFFFF;
 }
 
 html[data-palette="b"],
@@ -288,6 +319,11 @@ h3.font-display {
   .home-reveal, .home-float { animation: none; }
   .home-card, .home-card:hover { transition: none; transform: none; }
 }
+
+.home-readable { line-height: 1.7; }
+.home-readable p, .home-readable li, .home-readable dd { line-height: 1.7; }
+.home-readable h1, .home-readable h2, .home-readable h3 { line-height: 1.2; }
+.home-readable .leading-tight, .home-readable .leading-snug { line-height: 1.35; }
 
 /* ---------- v3 surfaces ---------- */
 .bg-mesh {

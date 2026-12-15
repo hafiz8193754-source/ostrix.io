@@ -78,7 +78,7 @@ const WHATSAPP_SCRIPT = `(function(){try{
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-palette="coridion" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" data-palette="clean" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: WHATSAPP_SCRIPT }} />

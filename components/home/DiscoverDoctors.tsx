@@ -12,12 +12,12 @@ const ICONS: Record<string, LucideIcon> = {
 };
 
 const tileClass =
-  "home-card group flex min-h-[64px] items-center gap-3 rounded-2xl border border-border bg-bg-surface p-3.5 shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
+  "home-card group flex min-h-[72px] items-center gap-3.5 rounded-2xl border border-border bg-bg-surface p-4 shadow-card sm:p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
 
 // Links only. No doctor counts are shown, because tiles must never claim numbers we do not have live.
 export function DiscoverDoctors() {
   return (
-    <section id="find-by-specialty" aria-labelledby="specialty-title" className="scroll-mt-24 border-b border-border-subtle bg-bg-base px-5 py-14 sm:py-20">
+    <section id="find-by-specialty" aria-labelledby="specialty-title" className="scroll-mt-24 border-b border-border-subtle bg-bg-base px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl">
         <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
           <span aria-hidden className="h-px w-6 bg-accent" /> Find a doctor
@@ -25,7 +25,7 @@ export function DiscoverDoctors() {
         <h2 id="specialty-title" className="font-display mt-3 text-3xl font-bold sm:text-4xl">Choose a specialty</h2>
         <p className="mt-3 max-w-xl text-text-secondary">Pick the kind of doctor you need and see who is available for a video visit.</p>
 
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {SPECIALTY_TILES.map(({ specialty, title, hint, icon }) => {
             const Icon = ICONS[icon] ?? Stethoscope;
             return (
@@ -46,9 +46,9 @@ export function DiscoverDoctors() {
           <Link href="/doctors" className="font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">See all doctors</Link>
         </p>
 
-        <h3 id="condition-title" className="font-display mt-12 text-2xl font-bold sm:text-3xl">Search by condition</h3>
+        <h3 id="condition-title" className="font-display mt-14 text-2xl font-bold sm:text-3xl">Search by condition</h3>
         <p className="mt-2 max-w-xl text-text-secondary">Not sure which specialist? Start from what you are feeling.</p>
-        <ul aria-labelledby="condition-title" className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <ul aria-labelledby="condition-title" className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
           {CONDITION_TILES.map(({ title, specialty, icon }) => {
             const Icon = ICONS[icon] ?? Stethoscope;
             return (

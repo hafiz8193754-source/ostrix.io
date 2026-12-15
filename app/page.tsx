@@ -103,7 +103,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export default function Landing() {
   return (
-    <div className="min-h-screen text-text-primary">
+    <div className="home-readable min-h-screen bg-bg-base text-text-primary">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-bg-surface focus:px-3 focus:py-2">Skip to content</a>
 
       <SiteHeader />
@@ -122,20 +122,20 @@ export default function Landing() {
             />
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-8 pt-5 sm:pt-6 lg:px-8 lg:py-9">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 pt-6 sm:px-8 sm:pt-8 lg:px-10 lg:py-12">
             {/* Desktop: frosted panel sits in the calm gap between the patient and the laptop, so it never covers her face or the doctor on the screen. */}
-            <div className="home-reveal lg:ml-[33%] lg:w-[36%] lg:min-w-[400px] lg:max-w-[520px] lg:rounded-[28px] lg:border lg:border-white/60 lg:bg-white/[0.86] lg:p-6 lg:shadow-[0_30px_70px_-30px_rgba(11,31,58,0.45)] lg:backdrop-blur-xl xl:p-7">
+            <div className="home-reveal lg:ml-[33%] lg:w-[36%] lg:min-w-[400px] lg:max-w-[520px] lg:rounded-[28px] lg:border lg:border-white/60 lg:bg-white/[0.88] lg:p-8 lg:shadow-[0_30px_70px_-30px_rgba(17,24,39,0.40)] lg:backdrop-blur-xl xl:p-9">
               <p className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                 <Video className="h-3.5 w-3.5" aria-hidden /> Online doctor consultations
               </p>
-              <h1 id="hero-title" className="font-display mt-3 text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] text-text-primary sm:text-4xl lg:mt-3 lg:text-[2.2rem] xl:text-[2.4rem]">
+              <h1 id="hero-title" className="font-display mt-4 text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] text-text-primary sm:text-4xl lg:mt-5 lg:text-[2.2rem] xl:text-[2.4rem]">
                 See a doctor online, <span className="text-accent">from home.</span>
               </h1>
-              <p className="mt-3 max-w-lg text-base leading-relaxed text-text-secondary lg:text-[15px]">
+              <p className="mt-4 max-w-lg text-base leading-[1.7] text-text-secondary lg:text-[15px]">
                 Describe your symptoms, book a video visit with a licensed doctor, and receive a prescription your doctor has signed.
               </p>
 
-              <form action="/doctors" method="get" role="search" aria-label="Search for a doctor" className="mt-4 sm:max-w-xl lg:max-w-none">
+              <form action="/doctors" method="get" role="search" aria-label="Search for a doctor" className="mt-6 sm:max-w-xl lg:max-w-none">
                 <label htmlFor="hero-search" className="sr-only">Doctor name, specialty or city</label>
                 <div className="flex h-[52px] items-center rounded-full border border-border bg-bg-surface pl-4 pr-1.5 shadow-sm focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/40">
                   <Search className="h-4 w-4 shrink-0 text-text-muted" aria-hidden />
@@ -155,7 +155,7 @@ export default function Landing() {
                 </div>
               </form>
 
-              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-3 lg:items-stretch">
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-4 lg:items-stretch">
                 <Link
                   href="/triage"
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-cta px-6 text-[15px] font-semibold text-cta-fg shadow-sm transition-colors hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-w-[190px] lg:min-w-0 lg:flex-1"
@@ -170,7 +170,7 @@ export default function Landing() {
                 </Link>
               </div>
 
-              <p className="mt-3 text-sm text-text-secondary">
+              <p className="mt-4 text-sm text-text-secondary">
                 Prefer to chat?{" "}
                 <a
                   href={whatsappLink()}
@@ -182,7 +182,7 @@ export default function Landing() {
                 </a>
               </p>
 
-              <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-border-subtle pt-4 text-sm font-medium text-text-primary lg:mt-3 lg:pt-3" aria-label="Why patients use Doctiva">
+              <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-border-subtle pt-5 text-sm font-medium text-text-primary lg:mt-5 lg:pt-4" aria-label="Why patients use Doctiva">
                 <li className="inline-flex items-center gap-2"><BadgeCheck className="h-[18px] w-[18px] text-accent" aria-hidden /> PMDC-verified doctors</li>
                 <li className="inline-flex items-center gap-2"><Video className="h-[18px] w-[18px] text-accent" aria-hidden /> Video visits</li>
                 <li className="inline-flex items-center gap-2"><FileSignature className="h-[18px] w-[18px] text-accent" aria-hidden /> Doctor-signed prescriptions</li>
@@ -194,16 +194,16 @@ export default function Landing() {
 
         <DiscoverDoctors />
 
-        <section id="how-it-works" aria-labelledby="hiw-title" className="scroll-mt-24 border-y border-border-subtle bg-bg-surface px-5 py-20 sm:py-28">
+        <section id="how-it-works" aria-labelledby="hiw-title" className="scroll-mt-24 border-y border-border-subtle bg-bg-surface px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
           <div className="mx-auto max-w-6xl">
             <Eyebrow>How it works</Eyebrow>
             <h2 id="hiw-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">See a doctor in three simple steps</h2>
             <p className="mt-4 max-w-xl text-text-secondary">AI only helps organise what you write. Your doctor makes every medical decision.</p>
-            <ol className="mt-12 grid gap-6 lg:grid-cols-3">
+            <ol className="mt-12 grid gap-6 lg:gap-8 lg:grid-cols-3">
               {STEPS.map((step, i) => (
                 <li key={step.title} className="home-card overflow-hidden rounded-3xl border border-border bg-bg-base shadow-card">
                   <Image src={step.src} alt={step.alt} width={step.width} height={step.height} sizes="(min-width: 1024px) 30vw, 100vw" loading="eager" className="aspect-[3/2] w-full object-cover" />
-                  <div className="p-6">
+                  <div className="p-6 sm:p-7">
                     <p className="text-xs font-semibold text-accent">Step {i + 1}</p>
                     <h3 className="font-display mt-1 text-xl font-bold">{step.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-text-secondary">{step.body}</p>
@@ -214,7 +214,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="care" aria-labelledby="care-title" className="scroll-mt-24 px-5 py-20 sm:py-28">
+        <section id="care" aria-labelledby="care-title" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
           <div className="mx-auto max-w-6xl">
             <div className="grid items-end gap-8 lg:grid-cols-[1fr_1fr]">
               <div>
@@ -226,9 +226,9 @@ export default function Landing() {
                 <Image src="/images/stock/family-care.webp" alt="An older woman and her adult daughter smiling together outdoors." width={1800} height={1200} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" className="aspect-[16/9] w-full object-cover" />
               </div>
             </div>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {CARE.map(({ icon: Icon, title, body }) => (
-                <li key={title} className="home-card rounded-2xl border border-border bg-bg-surface p-5 shadow-card">
+                <li key={title} className="home-card rounded-2xl border border-border bg-bg-surface p-6 shadow-card">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent"><Icon className="h-5 w-5" aria-hidden /></span>
                   <h3 className="font-display mt-4 text-lg font-semibold">{title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">{body}</p>
@@ -242,7 +242,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="what-you-get" aria-labelledby="get-title" className="scroll-mt-24 bg-bg-surface px-5 py-20 sm:py-28">
+        <section id="what-you-get" aria-labelledby="get-title" className="scroll-mt-24 bg-bg-surface px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="overflow-hidden rounded-3xl border border-border shadow-card">
               <Image src="/images/stock/stethoscope.webp" alt="Close-up of a stethoscope on teal medical scrubs." width={1400} height={1000} sizes="(min-width: 1024px) 36vw, 100vw" loading="eager" className="aspect-[4/3] w-full object-cover" />
@@ -265,11 +265,11 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="trust" aria-labelledby="trust-title" className="scroll-mt-24 px-5 py-20 sm:py-28">
+        <section id="trust" aria-labelledby="trust-title" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
           <div className="mx-auto max-w-6xl">
             <Eyebrow>Trust and safety</Eyebrow>
             <h2 id="trust-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">Verified doctors, clear safety guidance</h2>
-            <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            <ul className="mt-12 grid gap-5 md:grid-cols-3">
               <li className="home-card rounded-3xl border border-border bg-bg-surface p-6 shadow-card">
                 <BadgeCheck className="h-6 w-6 text-accent" aria-hidden />
                 <h3 className="font-display mt-4 text-xl font-bold">Registration checked before going live</h3>
@@ -290,8 +290,8 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="for-doctors" aria-labelledby="for-doctors-title" className="scroll-mt-24 px-5 pb-20 sm:pb-28">
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-3xl bg-accent p-8 text-accent-fg shadow-lift sm:p-14 lg:grid-cols-[1.3fr_0.7fr]">
+        <section id="for-doctors" aria-labelledby="for-doctors-title" className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-28 lg:pb-32">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-3xl bg-accent p-8 text-accent-fg shadow-lift sm:p-14 lg:p-16 lg:grid-cols-[1.3fr_0.7fr]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-95">For doctors</p>
               <h2 id="for-doctors-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Join Doctiva and see patients by video, on your own schedule</h2>
@@ -314,16 +314,16 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 border-t border-border-subtle bg-bg-surface px-5 py-20 sm:py-28">
+        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 border-t border-border-subtle bg-bg-surface px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.7fr_1.3fr]">
             <div>
               <Eyebrow>FAQ</Eyebrow>
               <h2 id="faq-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Frequently asked questions</h2>
               <p className="mt-4 text-text-secondary">Answers about visits, payment, prescriptions and safety.</p>
             </div>
-            <div className="space-y-3 md:pr-36">
+            <div className="space-y-4 md:pr-36">
               {FAQS.map(({ q, a }) => (
-                <details key={q} className="group rounded-2xl border border-border bg-bg-base p-5 open:border-accent/40 open:bg-accent-soft/40">
+                <details key={q} className="group rounded-2xl border border-border bg-bg-base p-5 sm:p-6 open:border-accent/40 open:bg-accent-soft/40">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden">
                     {q}
                     <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-bg-surface text-lg leading-none text-accent shadow-card transition-transform group-open:rotate-45">+</span>
@@ -335,7 +335,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="px-5 py-20">
+        <section className="px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
           <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-accent px-6 py-16 text-center text-accent-fg shadow-lift sm:py-20">
             <div aria-hidden className="bg-grid absolute inset-0 opacity-20" />
             <div className="relative">

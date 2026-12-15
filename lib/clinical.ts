@@ -504,9 +504,33 @@ export async function saveCallRecording(
 }
 
 export async function saveDoctorSignature(
-  db: SupabaseClient,doctorId: string, signaturePath: string): Promise<void> {
+  db: SupabaseClient,doctorId: string, signaturePath: string): Promise<boolean> {
   const admin = db;
-  await admin.from("doctors").update({ signature_url: signaturePath }).eq("id", doctorId);
+  const { error } = await admin.from("doctors").update({ signature_url: signaturePath }).eq("id", doctorId);
+  return !error;
+}
+
+// Stores the doctor's reusable signature PNG in the private "signatures" bucket (folder = their user id)
+// and records the path on their profile. Done on the server: the browser cannot fetch() a data: URL
+// (our CSP connect-src forbids it), which is why "save for next time" used to silently never save.
+export async function storeDoctorSignature(
+  db: SupabaseClient, doctorId: string, userId: string, png: Uint8Array): Promise<string | null> {
+  const path = `${userId}/signature.png`;
+  const { error } = await db.storage.from("signatures").upload(path, png, { upsert: true, contentType: "image/png" });
+  if (error) return null;
+  return (await saveDoctorSignature(db, doctorId, path)) ? path : null;
+}
+
+export async function downloadSignaturePng(
+  db: SupabaseClient, path: string | null | undefined): Promise<Uint8Array | null> {
+  if (!path) return null;
+  try {
+    const { data, error } = await db.storage.from("signatures").download(path);
+    if (error || !data) return null;
+    return new Uint8Array(await data.arrayBuffer());
+  } catch {
+    return null;
+  }
 }
 
 // ---------- Prescriptions ----------

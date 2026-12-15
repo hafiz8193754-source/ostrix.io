@@ -118,6 +118,10 @@ export const prescriptionReviewSchema = z.object({
   edited_prescription: prescriptionDataSchema.optional(),
   rejection_reason: z.string().trim().max(1000).optional(),
   signature_data: z.string().optional(),
+  // Approve with the signature saved on the doctor profile (the server reads it; nothing big travels from the browser).
+  use_saved_signature: z.boolean().optional(),
+  // Also keep the freshly drawn signature as the doctor's saved signature.
+  save_signature: z.boolean().optional(),
 });
 export type PrescriptionReviewInput = z.infer<typeof prescriptionReviewSchema>;
 

@@ -13,7 +13,9 @@ import {
   uploadPrescriptionPdf,
   savePrescriptionPdfUrl,
   createPrescriptionRevision,
+  storeDoctorSignature,
 } from "@/lib/clinical";
+import { MAX_SIGNATURE_BYTES, isPngBytes, pngDataUrlToBytes } from "@/lib/signatureStrokes";
 import { buildPrescriptionPdf } from "@/lib/prescriptionPdf";
 import { createNotification } from "@/lib/notifications";
 import { stripDraftOnlyFields } from "@/lib/intake";
@@ -30,7 +32,7 @@ export async function POST(request: Request) {
   const parsed = prescriptionReviewSchema.safeParse(body);
   if (!parsed.success)
     return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid request." }, { status: 400 });
-  const { prescription_id, action, edited_prescription, rejection_reason, signature_data } = parsed.data;
+  const { prescription_id, action, edited_prescription, rejection_reason, signature_data, use_saved_signature, save_signature } = parsed.data;
 
   const verified = await verifyDoctorForPrescription(db, user.id, prescription_id);
   if (!verified)
@@ -53,13 +55,23 @@ export async function POST(request: Request) {
     );
 
   if (action === "approve") {
-    if (!signature_data || !signature_data.trim())
-      return NextResponse.json({ error: "A signature is required to approve a prescription." }, { status: 400 });
-
-    const m = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(signature_data.trim());
-    if (!m) return NextResponse.json({ error: "The signature must be a PNG image." }, { status: 400 });
-    const png = Buffer.from(m[1], "base64");
-    if (png.length < 100 || png.length > 600_000) return NextResponse.json({ error: "Invalid signature image." }, { status: 400 });
+    let png: Uint8Array;
+    if (use_saved_signature) {
+      // Reuse the signature saved on the doctor's profile; the server reads it, the browser sends nothing big.
+      if (!doctor.signature_url)
+        return NextResponse.json({ error: "You have no saved signature yet. Please draw one." }, { status: 400 });
+      const { data: saved, error: savedErr } = await db.storage.from("signatures").download(doctor.signature_url);
+      const bytes = saved && !savedErr ? new Uint8Array(await saved.arrayBuffer()) : null;
+      if (!bytes || !isPngBytes(bytes) || bytes.length > MAX_SIGNATURE_BYTES)
+        return NextResponse.json({ error: "Could not load your saved signature. Please draw it again." }, { status: 400 });
+      png = bytes;
+    } else {
+      if (!signature_data || !signature_data.trim())
+        return NextResponse.json({ error: "A signature is required to approve a prescription." }, { status: 400 });
+      const decoded = pngDataUrlToBytes(signature_data);
+      if (!decoded) return NextResponse.json({ error: "The signature must be a valid PNG image." }, { status: 400 });
+      png = decoded;
+    }
     // A per-prescription copy of the exact signature used, in the private bucket.
     const signaturePath = `${doctor.user_id}/signed/${prescription_id}.png`;
     const { error: sigErr } = await db.storage.from("signatures").upload(signaturePath, png, { upsert: true, contentType: "image/png" });
@@ -74,13 +86,23 @@ export async function POST(request: Request) {
       changedFromAiDraft: JSON.stringify(finalContent) !== JSON.stringify(prescription.ai_generated_prescription),
     });
 
+    // Keep a freshly drawn signature as the doctor's saved one (best effort, never blocks the approval).
+    let savedSignaturePath: string | null = null;
+    if (!use_saved_signature && save_signature) {
+      try {
+        savedSignaturePath = await storeDoctorSignature(db, doctor.id, user.id, png);
+      } catch {
+        savedSignaturePath = null;
+      }
+    }
+
     // Best-effort: the approval itself already succeeded above. Storing a
     // durable PDF copy, notifying the patient, and dropping a message into
     // their chat are conveniences — a failure here must never undo the approval.
     try {
       const patient = await getPatientById(db, result.prescription.patient_id);
       if (patient) {
-        const pdfBytes = await buildPrescriptionPdf(result.prescription, doctor, patient);
+        const pdfBytes = await buildPrescriptionPdf(result.prescription, doctor, patient, png);
         const pdfPath = `${doctor.id}/${result.prescription.id}.pdf`;
         await uploadPrescriptionPdf(db, pdfPath, Buffer.from(pdfBytes));
         await savePrescriptionPdfUrl(db, result.prescription.id, pdfPath);
@@ -109,7 +131,7 @@ export async function POST(request: Request) {
       // Non-fatal — approval stands even if PDF storage/notification/chat delivery fails.
     }
 
-    return NextResponse.json({ prescription: result.prescription });
+    return NextResponse.json({ prescription: result.prescription, signature_url: savedSignaturePath });
   }
 
   if (action === "reject") {

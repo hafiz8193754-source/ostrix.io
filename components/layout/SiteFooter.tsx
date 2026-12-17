@@ -103,7 +103,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <section aria-labelledby="footer-app-title" className="mt-10 flex flex-col gap-5 rounded-2xl border border-footer-line bg-white/5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <section data-install-cta="" aria-labelledby="footer-app-title" className="mt-10 flex flex-col gap-5 rounded-2xl border border-footer-line bg-white/5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex items-start gap-4">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-footer-heading">
               <Download className="h-5 w-5" aria-hidden />

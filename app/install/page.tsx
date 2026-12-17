@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Maximize, Smartphone, Zap } from "lucide-react";
 
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -25,6 +26,23 @@ export default function InstallPage() {
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
       <main id="main" className="flex-1">
+        {/* Shown only inside the installed app (html[data-app-mode="standalone"]). */}
+        <section data-standalone-only="" className="bg-bg-elevated">
+          <div className="mx-auto max-w-2xl px-5 py-16 text-center sm:py-24">
+            <h1 className="font-display text-3xl font-bold sm:text-4xl">You are using the {BRAND.name} app</h1>
+            <p className="mt-4 text-lg leading-[1.7] text-text-secondary">Everything is ready. Find a doctor or book a visit from the home page.</p>
+            <div className="mt-8 flex justify-center">
+              <Link
+                href="/"
+                className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-cta px-8 text-base font-semibold text-cta-fg shadow-sm transition-colors hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              >
+                Go to home page
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <div data-browser-only="">
         <section className="border-b border-border-subtle bg-bg-elevated">
           <div className="mx-auto max-w-5xl px-5 py-12 text-center sm:py-16 lg:py-20">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Doctiva app</p>
@@ -64,6 +82,7 @@ export default function InstallPage() {
             </div>
           </div>
         </section>
+        </div>
       </main>
       <SiteFooter />
     </div>

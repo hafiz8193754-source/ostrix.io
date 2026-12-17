@@ -236,7 +236,7 @@ export function SiteHeader() {
                       );
                     })}
                   </ul>
-                  <div className="mt-3 border-t border-border-subtle px-0 pt-3">
+                  <div data-install-cta="" className="mt-3 border-t border-border-subtle px-0 pt-3">
                     <InstallAppButton variant="menu" onNavigate={() => setOpen(false)} />
                   </div>
                 </nav>

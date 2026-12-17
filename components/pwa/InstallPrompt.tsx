@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Download, Share, X } from "lucide-react";
 
 import { Logo } from "@/components/brand/Logo";
+import { APP_INSTALLED_KEY } from "@/lib/installStore";
 import { INSTALL_DISMISS_KEY, installBannerAllowedOnPath, isDismissed, isIosSafari, isMobileUA } from "@/lib/pwa";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
@@ -23,7 +24,8 @@ export function InstallPrompt() {
   const [dismissed, setDismissed] = useState(true);
 
   useEffect(() => {
-    if (isStandalone()) return;
+    if (isStandalone() || document.documentElement.hasAttribute("data-app-mode")) return;
+    try { if (localStorage.getItem(APP_INSTALLED_KEY) === "1") return; } catch { /* private mode */ }
     const ua = navigator.userAgent;
     if (!isMobileUA(ua, navigator.maxTouchPoints)) return;
     let stored: string | null = null;

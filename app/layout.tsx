@@ -10,6 +10,7 @@ import { siteUrl } from "@/lib/site";
 import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 import { InstallPrompt } from "@/components/pwa/InstallPrompt";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
+import { INSTALL_MODE_SCRIPT } from "@/lib/installStore";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 // Self-hosted Latin subsets so production builds do not download Google Fonts.
@@ -92,6 +93,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: WHATSAPP_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_MODE_SCRIPT }} />
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }} />

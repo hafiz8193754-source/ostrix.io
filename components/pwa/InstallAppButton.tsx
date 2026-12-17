@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Check, Download, X } from "lucide-react";
+import { Download, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { installGuideFor, type InstallGuide } from "@/lib/pwa";
@@ -28,15 +28,9 @@ const STYLES: Record<Variant, string> = {
     "inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-cta px-8 text-base font-semibold text-cta-fg shadow-sm transition-colors hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:w-auto",
 };
 
-const INSTALLED: Record<Variant, string> = {
-  header: "inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-[14px] font-medium text-text-secondary",
-  menu: "flex min-h-12 w-full items-center gap-2.5 rounded-lg px-3 text-base font-medium text-text-secondary",
-  footer: "inline-flex min-h-11 items-center gap-2 rounded-full border border-footer-line px-5 text-sm font-medium text-footer-heading",
-  hero: "inline-flex min-h-[52px] items-center gap-2 rounded-full border border-border bg-bg-surface px-6 text-base font-semibold text-text-primary",
-};
-
 // One "Install app" control used in the header, mobile menu, footer and /install page.
 // If the browser gave us an install prompt, the click opens it. Otherwise a small dialog shows the steps for this device.
+// Inside the installed app, or in a browser where the app is already installed, CSS hides it (data-install-cta).
 export function InstallAppButton({ variant, onNavigate, className }: { variant: Variant; onNavigate?: () => void; className?: string }) {
   const state = useInstallState();
   const pathname = usePathname() || "/";
@@ -47,14 +41,6 @@ export function InstallAppButton({ variant, onNavigate, className }: { variant: 
   useEffect(() => {
     setGuide(installGuideFor(navigator.userAgent, navigator.maxTouchPoints));
   }, []);
-
-  if (state.installed) {
-    return (
-      <span className={cn(INSTALLED[variant], className)} data-testid={"install-" + variant + "-installed"}>
-        <Check className="h-4 w-4" aria-hidden /> App installed
-      </span>
-    );
-  }
 
   async function onClick() {
     const result = await promptInstall();
@@ -81,6 +67,7 @@ export function InstallAppButton({ variant, onNavigate, className }: { variant: 
         type="button"
         onClick={onClick}
         data-testid={"install-" + variant}
+        data-install-cta=""
         aria-haspopup={state.canPrompt ? undefined : "dialog"}
         className={cn(STYLES[variant], className)}
       >

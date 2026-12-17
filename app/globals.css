@@ -345,3 +345,18 @@ h3.font-display {
 }
 .home-delay-2 { animation-delay: 0.3s; }
 .home-delay-3 { animation-delay: 0.45s; }
+
+/* Install CTAs disappear inside the installed app and in browsers where Doctiva is already installed.
+   data-app-mode is set on <html> before first paint by INSTALL_MODE_SCRIPT, so nothing flashes. */
+html[data-app-mode] [data-install-cta] {
+  display: none !important;
+}
+[data-standalone-only] {
+  display: none !important;
+}
+html[data-app-mode="standalone"] [data-standalone-only] {
+  display: block !important;
+}
+html[data-app-mode="standalone"] [data-browser-only] {
+  display: none !important;
+}

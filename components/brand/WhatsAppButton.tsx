@@ -14,7 +14,6 @@ function syncHideFlag(visible: boolean) {
 export function WhatsAppButton() {
   const pathname = usePathname() || "/";
   const visible = showWhatsAppButton(pathname);
-  const compact = pathname === "/studio" || pathname.startsWith("/studio/");
 
   useEffect(() => {
     syncHideFlag(visible);
@@ -26,16 +25,11 @@ export function WhatsAppButton() {
     <div
       className="whatsapp-fab fixed z-40 flex items-center bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))]"
     >
-      {!compact && (
-        <span className="pointer-events-none mr-3 hidden whitespace-nowrap rounded-full bg-bg-surface px-3 py-1.5 text-sm font-medium text-text-primary shadow-card md:inline-flex">
-          Chat with us
-        </span>
-      )}
       <a
         href={whatsappLink()}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with us on WhatsApp"
+        aria-label="Chat with Doctiva on WhatsApp"
         className="flex h-14 w-14 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-whatsapp text-whatsapp-ink shadow-[0_6px_20px_rgba(0,0,0,0.18)] transition-transform motion-safe:hover:scale-105 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base"
       >
         <svg viewBox="0 0 24 24" className="h-9 w-9" aria-hidden="true" fill="currentColor" shapeRendering="geometricPrecision">

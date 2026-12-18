@@ -170,10 +170,10 @@ export function DoctorDirectory({ doctors, aiAnalysis, symptomsDescription, sess
             )}
           </div>
           <PresenceBadge presence={doctor.presence} />
-          <Link href={`/doctors/${doctor.id}`} data-testid="book-doctor" className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-accent px-4 text-sm font-semibold text-white hover:opacity-90 sm:w-auto sm:self-start">Book</Link>
+          <Link href={`/doctors/${doctor.id}`} data-testid="book-doctor" className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-cta px-4 text-sm font-semibold text-cta-fg hover:opacity-90 sm:w-auto sm:self-start">Book</Link>
           {doctor.clinic_name && <p className="text-xs text-text-muted">{doctor.clinic_name}, {doctor.city}</p>}
           <p className="text-xs text-text-secondary">
-            {doctor.consultation_fee_pkr > 0 ? `Fee: PKR ${doctor.consultation_fee_pkr.toLocaleString("en-GB")} by bank transfer` : "No consultation fee"}
+            {doctor.consultation_fee_pkr > 0 ? `Fee: PKR ${doctor.consultation_fee_pkr.toLocaleString("en-GB")} by Easypaisa, JazzCash, or bank transfer` : "No consultation fee"}
             {" · "}
             {doctor.accepts_online && doctor.accepts_walk_in ? "Online & Walk-in" : doctor.accepts_online ? "Online only" : "Walk-in only"}
           </p>

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, ShieldAlert, CheckCircle2, XCircle, Loader2, ChevronDown, ChevronRight } from "lucide-react";
-import { supabase } from "@/lib/supabaseClient";
-import { SignaturePad, type SignaturePadHandle } from "@/components/doctor/SignaturePad";
+import { AlertTriangle, ShieldAlert, CheckCircle2, XCircle, Loader2, ChevronDown, ChevronRight, HelpCircle } from "lucide-react";
+import { SignatureField, type SignatureFieldHandle } from "@/components/doctor/SignatureField";
 import { CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
-import type { Appointment, Consultation, Doctor, Medication, Prescription, PrescriptionData } from "@/types";
+import type { Appointment, AppointmentIntake, Consultation, Doctor, Medication, Prescription, PrescriptionData } from "@/types";
+import { IntakeSummary } from "@/components/doctor/IntakeSummary";
 
 interface PrescriptionReviewPanelProps {
   prescription: Prescription;
@@ -19,8 +19,8 @@ function emptyMed(): Medication {
   return { name: "", dosage: "", frequency: "", duration: "", route: "oral", instructions: "", quantity: 1, warnings: [] };
 }
 
-function CollapsiblePanel({ title, children }: { title: string; children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
+function CollapsiblePanel({ title, children, defaultOpen = false }: { title: string; children: React.ReactNode; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   return (
     <div className="rounded-xl border border-border bg-bg-elevated">
       <button onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-1.5 px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
@@ -31,18 +31,6 @@ function CollapsiblePanel({ title, children }: { title: string; children: React.
   );
 }
 
-// Converts a fetched image Blob to a base64 data URL, same shape the
-// SignaturePad's own canvas.toDataURL() already produces, so "use my saved
-// signature" and "draw a new one" both feed the review route identically.
-function blobToDataUrl(blob: Blob): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
-}
-
 export function PrescriptionReviewPanel({ prescription, doctor, accessToken, onReviewed, onSignatureSaved }: PrescriptionReviewPanelProps) {
   const source = prescription.doctor_edited_prescription || prescription.ai_generated_prescription;
   const [draft, setDraft] = useState<PrescriptionData>(source);
@@ -51,59 +39,18 @@ export function PrescriptionReviewPanel({ prescription, doctor, accessToken, onR
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [responsibilityChecked, setResponsibilityChecked] = useState(false);
-  const [useSavedSignature, setUseSavedSignature] = useState(!!doctor.signature_url);
-  const [savedSignaturePreview, setSavedSignaturePreview] = useState<string | null>(null);
-  const [saveSignatureForNextTime, setSaveSignatureForNextTime] = useState(!doctor.signature_url);
-  const sigRef = useRef<SignaturePadHandle>(null);
+  const sigRef = useRef<SignatureFieldHandle>(null);
 
-  const [context, setContext] = useState<{ consultation: Consultation | null; appointment: Appointment | null } | null>(null);
+  const [context, setContext] = useState<{ consultation: Consultation | null; appointment: Appointment | null; intake: AppointmentIntake | null } | null>(null);
+  const [labText, setLabText] = useState(() => (source.lab_tests || []).map((t) => (t.reason ? `${t.name} — ${t.reason}` : t.name)).join("\n"));
+  const askList = prescription.ai_generated_prescription?.information_to_ask || [];
 
   useEffect(() => {
     fetch(`/api/doctor/prescription/${prescription.id}/context`, { headers: { authorization: `Bearer ${accessToken}` } })
       .then((r) => r.json())
-      .then((d) => setContext({ consultation: d.consultation || null, appointment: d.appointment || null }))
-      .catch(() => setContext({ consultation: null, appointment: null }));
+      .then((d) => setContext({ consultation: d.consultation || null, appointment: d.appointment || null, intake: d.intake || null }))
+      .catch(() => setContext({ consultation: null, appointment: null, intake: null }));
   }, [prescription.id, accessToken]);
-
-  useEffect(() => {
-    if (!doctor.signature_url || !useSavedSignature) {
-      setSavedSignaturePreview(null);
-      return;
-    }
-    supabase.storage
-      .from("signatures")
-      .createSignedUrl(doctor.signature_url, 300)
-      .then(({ data }) => setSavedSignaturePreview(data?.signedUrl || null));
-  }, [doctor.signature_url, useSavedSignature]);
-
-  async function getSignatureDataUrl(): Promise<string | null> {
-    if (useSavedSignature && doctor.signature_url) {
-      const { data } = await supabase.storage.from("signatures").createSignedUrl(doctor.signature_url, 60);
-      if (!data?.signedUrl) return null;
-      const blob = await (await fetch(data.signedUrl)).blob();
-      return blobToDataUrl(blob);
-    }
-    return sigRef.current?.getDataUrl() || null;
-  }
-
-  async function maybeSaveSignature(dataUrl: string) {
-    if (useSavedSignature || !saveSignatureForNextTime) return;
-    try {
-      const blob = await (await fetch(dataUrl)).blob();
-      const path = `${doctor.user_id}/signature.png`;
-      const { error: uploadError } = await supabase.storage.from("signatures").upload(path, blob, { upsert: true, contentType: "image/png" });
-      if (uploadError) return;
-      const res = await fetch("/api/doctor/signature", {
-        method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${accessToken}` },
-        body: JSON.stringify({ signature_path: path }),
-      });
-      const data = await res.json();
-      if (res.ok) onSignatureSaved?.(data.signature_url);
-    } catch {
-      // signature reuse is a convenience — a failed save doesn't block approval
-    }
-  }
 
   async function review(action: "approve" | "reject") {
     setError(null);
@@ -116,15 +63,27 @@ export function PrescriptionReviewPanel({ prescription, doctor, accessToken, onR
           setSubmitting(false);
           return;
         }
-        const signatureData = await getSignatureDataUrl();
-        if (!signatureData) {
-          setError("Please sign before approving.");
+        const choice = sigRef.current?.resolve() ?? null;
+        if (!choice) {
+          setError("Please sign first: tap the signature box above and draw your signature.");
           setSubmitting(false);
+          document.querySelector('[data-testid="signature-field"]')?.scrollIntoView({ block: "center", behavior: "smooth" });
           return;
         }
-        body.edited_prescription = { ...draft, advice: draft.advice.map((a) => a.trim()).filter(Boolean), medications: draft.medications.filter((m) => m.name.trim()) };
-        body.signature_data = signatureData;
-        await maybeSaveSignature(signatureData);
+        body.edited_prescription = {
+          ...draft,
+          advice: draft.advice.map((a) => a.trim()).filter(Boolean),
+          medications: draft.medications.filter((m) => m.name.trim()),
+          lab_tests: labText
+            .split("\n")
+            .map((l) => l.trim())
+            .filter(Boolean)
+            .map((l) => {
+              const [name, ...rest] = l.split(/\s+[—-]\s+/);
+              return { name: name.trim(), reason: rest.join(" - ").trim() };
+            }),
+        };
+        Object.assign(body, choice);
       } else {
         if (!rejectReason.trim()) {
           setError("A rejection reason is required.");
@@ -140,6 +99,7 @@ export function PrescriptionReviewPanel({ prescription, doctor, accessToken, onR
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not submit review.");
+      if (data.signature_url) onSignatureSaved?.(data.signature_url);
       onReviewed(data.prescription);
     } catch (e) {
       setError((e as Error).message);
@@ -154,17 +114,38 @@ export function PrescriptionReviewPanel({ prescription, doctor, accessToken, onR
   const isRevision = (prescription.version ?? 1) > 1;
   return (
     <div data-testid="rx-review" className="flex flex-col gap-3">
-      <div data-testid="ai-draft-banner" className="flex items-start gap-2 rounded-xl border-2 border-amber-500 bg-amber-500/10 px-3 py-2.5 text-sm text-amber-900">
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+      <div data-testid="ai-draft-banner" role="note" className="flex items-start gap-2 rounded-xl border-2 border-amber-500 bg-amber-500/10 px-3 py-2.5 text-sm text-amber-900">
+        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
         <span>
-          <b>AI draft – needs doctor review.</b> Grok generated this from the visit. Check and edit every field; nothing reaches the patient until you approve &amp; sign.
+          <b className="block text-base">AI draft — must be reviewed by the doctor</b>
+          Grok drafted this from the patient&apos;s intake and visit notes. Check and edit every field. Only you can see this draft; the patient sees nothing until you approve &amp; sign, and then only your signed prescription.
           {isRevision && <> This is <b>version {prescription.version}</b>; signing it replaces the earlier signed version.</>}
         </span>
       </div>
-      {context?.appointment?.ai_symptom_analysis && Object.keys(context.appointment.ai_symptom_analysis).length > 0 && (
-        <CollapsiblePanel title="Patient intake">
-          <pre className="whitespace-pre-wrap break-words font-sans">{JSON.stringify(context.appointment.ai_symptom_analysis, null, 2)}</pre>
+      {context?.intake ? (
+        <CollapsiblePanel title="Patient intake form" defaultOpen>
+          <IntakeSummary intake={context.intake} />
         </CollapsiblePanel>
+      ) : (
+        context?.appointment?.ai_symptom_analysis &&
+        Object.keys(context.appointment.ai_symptom_analysis).length > 0 && (
+          <CollapsiblePanel title="Patient intake">
+            <pre className="whitespace-pre-wrap break-words font-sans">{JSON.stringify(context.appointment.ai_symptom_analysis, null, 2)}</pre>
+          </CollapsiblePanel>
+        )
+      )}
+      {askList.length > 0 && (
+        <div data-testid="rx-info-to-ask" className="flex items-start gap-2 rounded-xl border border-blue-500/40 bg-blue-500/5 px-3 py-2.5 text-sm text-text-primary">
+          <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+          <div className="min-w-0">
+            <p className="font-semibold">Information you should still ask</p>
+            <ul className="mt-1 list-disc pl-4 text-text-secondary">
+              {askList.map((q, i) => (
+                <li key={i}>{q}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       )}
       {context?.consultation?.ai_transcript && (
         <CollapsiblePanel title="Call transcript">
@@ -183,6 +164,16 @@ export function PrescriptionReviewPanel({ prescription, doctor, accessToken, onR
               </li>
             ))}
           </ul>
+          {source.lab_tests?.length > 0 && (
+            <p className="text-sm text-text-secondary"><span className="font-medium text-text-primary">Tests:</span> {source.lab_tests.map((t) => t.name).join(", ")}</p>
+          )}
+          {source.advice?.length > 0 && (
+            <p className="text-sm text-text-secondary"><span className="font-medium text-text-primary">Advice:</span> {source.advice.join("; ")}</p>
+          )}
+          {source.follow_up && <p className="text-sm text-text-secondary"><span className="font-medium text-text-primary">Follow-up:</span> {source.follow_up}</p>}
+          {source.emergency_instructions && (
+            <p className="text-sm text-red-700"><span className="font-medium">Red flags:</span> {source.emergency_instructions}</p>
+          )}
           {prescription.drug_interactions.length > 0 && (
             <div className="mt-1 flex items-start gap-1.5 rounded-lg bg-yellow-500/10 px-2.5 py-2 text-xs text-yellow-700">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -231,6 +222,10 @@ export function PrescriptionReviewPanel({ prescription, doctor, accessToken, onR
           </div>
 
           <label className="flex flex-col gap-1 text-xs text-text-secondary">
+            Tests (one per line, e.g. &quot;CBC — rule out infection&quot;)
+            <textarea data-testid="rx-tests-input" rows={2} value={labText} onChange={(e) => setLabText(e.target.value)} className="rounded-md border border-border bg-bg-elevated px-2.5 py-2 text-sm text-text-primary outline-none focus-visible:border-accent" />
+          </label>
+          <label className="flex flex-col gap-1 text-xs text-text-secondary">
             Treatment plan
             <textarea data-testid="rx-plan-input" rows={3} value={draft.treatment_plan || ""} onChange={(e) => setDraft((d) => ({ ...d, treatment_plan: e.target.value }))} className="rounded-md border border-border bg-bg-elevated px-2.5 py-2 text-sm text-text-primary outline-none focus-visible:border-accent" />
           </label>
@@ -243,46 +238,19 @@ export function PrescriptionReviewPanel({ prescription, doctor, accessToken, onR
             <input data-testid="rx-followup-input" value={draft.follow_up} onChange={(e) => setDraft((d) => ({ ...d, follow_up: e.target.value }))} className="h-9 rounded-md border border-border bg-bg-elevated px-2.5 text-sm text-text-primary outline-none focus-visible:border-accent" />
           </label>
           <label className="flex flex-col gap-1 text-xs text-text-secondary">
-            Go to emergency if…
+            Red flags: go to hospital if…
             <input value={draft.emergency_instructions} onChange={(e) => setDraft((d) => ({ ...d, emergency_instructions: e.target.value }))} className="h-9 rounded-md border border-border bg-bg-elevated px-2.5 text-sm text-text-primary outline-none focus-visible:border-accent" />
           </label>
 
-          <div>
-            <p className="mb-1 text-xs text-text-secondary">Signature</p>
-            {doctor.signature_url && (
-              <div className="mb-2 flex items-center gap-2 text-xs">
-                <label className="flex items-center gap-1.5">
-                  <input type="radio" checked={useSavedSignature} onChange={() => setUseSavedSignature(true)} className="accent-accent" /> Use saved signature
-                </label>
-                <label className="flex items-center gap-1.5">
-                  <input type="radio" checked={!useSavedSignature} onChange={() => setUseSavedSignature(false)} className="accent-accent" /> Draw a new one
-                </label>
-              </div>
-            )}
-            {useSavedSignature && doctor.signature_url ? (
-              savedSignaturePreview ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={savedSignaturePreview} alt="Saved signature" className="h-[120px] w-full max-w-[320px] rounded-lg border border-border bg-white object-contain" />
-              ) : (
-                <div className="flex h-[120px] w-full max-w-[320px] items-center justify-center rounded-lg border border-border bg-white text-xs text-text-muted">Loading…</div>
-              )
-            ) : (
-              <>
-                <SignaturePad ref={sigRef} width={320} height={120} />
-                <label className="mt-1.5 flex items-center gap-1.5 text-xs text-text-secondary">
-                  <input type="checkbox" checked={saveSignatureForNextTime} onChange={(e) => setSaveSignatureForNextTime(e.target.checked)} className="accent-accent" />
-                  Save this signature for next time
-                </label>
-              </>
-            )}
-          </div>
+          <SignatureField ref={sigRef} accessToken={accessToken} hasSavedSignature={!!doctor.signature_url} onChange={() => setError(null)} />
 
           <label className="flex items-start gap-2 rounded-lg border border-border bg-bg-elevated p-2.5 text-xs text-text-primary">
             <input data-testid="rx-responsibility" type="checkbox" checked={responsibilityChecked} onChange={(e) => setResponsibilityChecked(e.target.checked)} className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-accent" />
             I have reviewed this prescription and take responsibility for it.
           </label>
 
-          {error && <p className="text-xs text-red-500">{error}</p>}
+          {error && <p role="alert" data-testid="rx-error" className="text-xs text-red-500">{error}</p>}
+          {!responsibilityChecked && !rejecting && <p className="text-xs text-text-muted">To approve: sign above, tick the box, then press Approve &amp; Sign.</p>}
 
           {rejecting ? (
             <div className="flex flex-col gap-2">
@@ -305,8 +273,8 @@ export function PrescriptionReviewPanel({ prescription, doctor, accessToken, onR
               <button
                 data-testid="rx-approve"
                 onClick={() => review("approve")}
-                disabled={submitting || !responsibilityChecked}
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+                disabled={submitting}
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />} Approve & Sign
               </button>

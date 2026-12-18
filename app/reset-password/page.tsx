@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
@@ -53,7 +53,7 @@ export default function ResetPassword() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-mesh px-6 py-10">
-      <OstrixLogo size="sm" withWordmark />
+      <Logo size="sm" withWordmark />
       <div className="w-full max-w-sm rounded-2xl border border-border bg-bg-surface/90 p-8 shadow-lift backdrop-blur">
         <h2 className="font-display text-lg font-bold text-text-primary">Set a new password</h2>
         {ready === null && <p className="mt-2 text-sm text-text-secondary">Checking your reset link…</p>}

@@ -14,6 +14,11 @@ const config: Config = {
           elevated: "var(--bg-elevated)",
           overlay: "var(--bg-overlay)",
         },
+        cta: {
+          DEFAULT: "var(--cta)",
+          hover: "var(--cta-hover)",
+          fg: "var(--cta-fg)",
+        },
         accent: {
           DEFAULT: "var(--accent)",
           hover: "var(--accent-hover)",
@@ -30,6 +35,14 @@ const config: Config = {
           DEFAULT: "var(--whatsapp)",
           ink: "var(--whatsapp-ink)",
           ring: "var(--whatsapp-ring)",
+        },
+        footer: {
+          bg: "var(--footer-bg)",
+          text: "var(--footer-text)",
+          muted: "var(--footer-muted)",
+          heading: "var(--footer-heading)",
+          accent: "var(--footer-accent)",
+          line: "var(--footer-line)",
         },
         text: {
           primary: "var(--text-primary)",

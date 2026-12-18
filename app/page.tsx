@@ -3,17 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight, Baby, BadgeCheck, Bone, Brain, Check, Eye, FileSignature, Flower2,
-  HeartPulse, Lock, Siren, Smile, Stethoscope, Utensils, Video,
+  HeartPulse, Lock, Search, Siren, Smile, Stethoscope, Utensils, Video,
 } from "lucide-react";
 
 import { BRAND } from "@/lib/brand";
 import { EMERGENCY_NOTICE } from "@/lib/emergency";
 import { siteUrl } from "@/lib/site";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
-import { Button } from "@/components/ui/button";
-import { LICENSING_NOTE } from "@/lib/company";
+import { LICENSING_NOTE, whatsappLink } from "@/lib/company";
 import { CompanyInfo } from "@/components/home/CompanyInfo";
-import { HeaderActions, QuickActions } from "@/components/home/QuickActions";
+import { QuickActions } from "@/components/home/QuickActions";
+import { DiscoverDoctors } from "@/components/home/DiscoverDoctors";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 
 const DESCRIPTION =
   "See a doctor online, from home. Describe your symptoms, book a video visit, and receive a prescription your doctor signs.";
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 
 const STEPS = [
   {
-    title: "Tell us what is going on",
+    title: "Describe your symptoms",
     body: "Describe your symptoms in your own words. If something sounds like an emergency, we stop and point you to local emergency care.",
     src: "/images/stock/laptop-home.webp",
     width: 1600,
@@ -52,7 +53,7 @@ const STEPS = [
     alt: "A clinician at a desk on a laptop video call.",
   },
   {
-    title: "Leave with a signed prescription",
+    title: "Get a signed prescription",
     body: "Your doctor reviews and digitally signs the prescription. You can download it, and a pharmacy can check the code.",
     src: "/images/stock/medicine.webp",
     width: 1400,
@@ -75,15 +76,15 @@ const CARE = [
 
 const OUTCOMES = [
   { icon: FileSignature, title: "A signed prescription", body: "Your doctor reviews it and signs it digitally. Each one has a code a pharmacy can check on our verify page." },
-  { icon: Lock, title: "Your record in My care", body: "Appointments and signed prescriptions stay in your account, for you and the doctors you book." },
-  { icon: Video, title: "A follow-up when you need one", body: "Book another video visit if you need to be seen again. There is no separate follow-up plan to join." },
+  { icon: Lock, title: "Your records in My Care", body: "Appointments and signed prescriptions stay in your account, for you and the doctors you book." },
+  { icon: Video, title: "Follow-up visits when you need them", body: "Book another video visit if you need to be seen again. There is no separate follow-up plan to join." },
 ];
 
 const FAQS = [
-  { q: "What is Ostrix?", a: "Ostrix is an online doctor service. You describe your symptoms, book a video visit, and receive a prescription your doctor has signed." },
+  { q: "What is Doctiva?", a: "Doctiva is an online doctor service. You describe your symptoms, book a video visit, and receive a prescription your doctor has signed." },
   { q: "Is the AI my doctor?", a: "No. AI helps sort what you wrote and suggest a specialty. It does not diagnose, and it does not issue a prescription. A licensed doctor reviews, edits, and signs every prescription." },
-  { q: "What does it cost?", a: "The symptom check is free. You pay the consultation fee shown on that doctor's profile. Ostrix does not add a separate platform fee on top." },
-  { q: "How do I pay?", a: "By bank transfer. After you book, My care shows the account details. Upload your transfer receipt and the team confirms it. Card payments are not available." },
+  { q: "What does it cost?", a: "The symptom check is free. You pay the consultation fee shown on that doctor's profile. Doctiva does not add a separate platform fee on top." },
+  { q: "How do I pay?", a: "By Easypaisa, JazzCash, or bank transfer. After you book, My care shows the payment details. Submit your transaction reference or ID and upload your receipt or screenshot, and the team confirms it. Card payments are not available." },
   { q: "Who are the doctors?", a: LICENSING_NOTE },
   { q: "What if it is an emergency?", a: EMERGENCY_NOTICE },
   { q: "Which devices work?", a: "A current browser on a phone, tablet, or computer. For the visit, allow the microphone, and the camera if you want video." },
@@ -99,82 +100,111 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-const NAV = [
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#care", label: "What we help with" },
-  { href: "#what-you-get", label: "What you get" },
-  { href: "#for-doctors", label: "For doctors" },
-  { href: "#faq", label: "FAQ" },
-];
 
 export default function Landing() {
   return (
-    <div className="min-h-screen pb-24 text-text-primary sm:pb-8">
+    <div className="home-readable min-h-screen bg-bg-base text-text-primary">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-bg-surface focus:px-3 focus:py-2">Skip to content</a>
 
-      <header className="sticky top-0 z-40 border-b border-border-subtle/70 bg-bg-base/80 backdrop-blur-lg">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-          <Link href="/" aria-label={`${BRAND.name} home`}><OstrixLogo size="sm" withWordmark /></Link>
-          <nav aria-label="Main" className="hidden items-center gap-6 text-sm font-medium text-text-secondary lg:flex">
-            {NAV.map((item) => (
-              <a key={item.href} href={item.href} className="transition-colors hover:text-accent">{item.label}</a>
-            ))}
-          </nav>
-          <HeaderActions />
-        </div>
-        <nav aria-label="On this page" className="flex flex-wrap gap-x-4 gap-y-1 px-5 pb-3 text-sm font-medium text-text-secondary lg:hidden">
-          {NAV.map((item) => (
-            <a key={item.href} href={item.href} className="shrink-0 py-1 hover:text-accent">{item.label}</a>
-          ))}
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="main">
-        <section className="relative overflow-hidden bg-mesh px-5 pb-16 pt-10 sm:pb-24 sm:pt-16">
-          <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <div className="home-reveal">
-              <h1 className="font-display text-[2.5rem] font-extrabold sm:text-6xl">
-                See a doctor online, <span className="text-gradient">from home.</span>
-              </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-secondary">
-                Describe your symptoms, book a video visit, and leave with a prescription your doctor has signed.
+        <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-bg-base lg:flex lg:min-h-[540px] lg:items-center xl:min-h-[560px]">
+          {/* Full-bleed photo on desktop (edge to edge). On mobile it is a full-width band above the text. */}
+          <div className="relative h-[190px] w-full sm:h-[260px] lg:absolute lg:inset-0 lg:h-auto">
+            <Image
+              src="/images/stock/hero-online-consultation.webp"
+              alt="A patient at home on a sofa during an online video consultation, with a doctor wearing a headset visible on the laptop screen."
+              fill
+              priority
+              quality={90}
+              sizes="100vw"
+              className="object-cover object-[62%_40%] lg:object-[50%_50%]"
+            />
+          </div>
+
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 pt-6 sm:px-8 sm:pt-8 lg:px-10 lg:py-12">
+            {/* Desktop: solid white card sits in the calm gap between the patient and the laptop, so it never covers her face or the doctor on the screen. */}
+            <div className="home-reveal lg:ml-[33%] lg:w-[36%] lg:min-w-[400px] lg:max-w-[520px] lg:rounded-[24px] lg:border lg:border-border lg:bg-bg-base lg:p-6 lg:shadow-[0_20px_50px_-24px_rgba(17,24,39,0.35)] xl:p-7">
+              <p className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+                <Video className="h-3.5 w-3.5" aria-hidden /> Online doctor consultations
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button asChild size="lg">
-                  <Link href="/triage">Start with symptoms <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/doctors">Browse doctors</Link>
-                </Button>
+              <h1 id="hero-title" className="font-display mt-4 text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] text-text-primary sm:text-4xl lg:mt-4 lg:text-[2.2rem] xl:text-[2.4rem]">
+                See a doctor online, <span className="text-accent">from home.</span>
+              </h1>
+              <p className="mt-4 max-w-lg text-base leading-[1.7] text-text-secondary lg:mt-3 lg:text-[15px]">
+                Describe your symptoms, book a video visit with a licensed doctor, and receive a prescription your doctor has signed.
+              </p>
+
+              <form action="/doctors" method="get" role="search" aria-label="Search for a doctor" className="mt-6 sm:max-w-xl lg:mt-5 lg:max-w-none">
+                <label htmlFor="hero-search" className="sr-only">Doctor name, specialty or city</label>
+                <div className="flex h-[52px] items-center rounded-full border border-border bg-bg-surface pl-4 pr-1.5 shadow-sm focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/40">
+                  <Search className="h-4 w-4 shrink-0 text-text-muted" aria-hidden />
+                  <input
+                    id="hero-search"
+                    name="q"
+                    type="search"
+                    enterKeyHint="search"
+                    autoComplete="off"
+                    maxLength={80}
+                    placeholder="Doctor, specialty or city"
+                    className="h-full min-w-0 flex-1 bg-transparent px-3 text-base text-text-primary placeholder:text-text-muted focus:outline-none"
+                  />
+                  <button type="submit" className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-cta px-4 text-sm font-semibold text-cta-fg transition-colors hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+                    Search
+                  </button>
+                </div>
+              </form>
+
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-4 lg:items-stretch">
+                <Link
+                  href="/triage"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-cta px-6 text-[15px] font-semibold text-cta-fg shadow-sm transition-colors hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-w-[190px] lg:min-w-0 lg:flex-1"
+                >
+                  Book a Visit <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+                <Link
+                  href="/doctors"
+                  className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-full border border-border bg-bg-surface px-6 text-[15px] font-semibold text-text-primary transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-w-[190px] lg:min-w-0 lg:flex-1"
+                >
+                  Find a Doctor
+                </Link>
               </div>
-              <p className="mt-6 text-sm text-text-secondary">Licensed doctors · Video visits · Signed prescriptions</p>
+
+              <p className="mt-4 text-sm text-text-secondary lg:mt-3">
+                Prefer to chat?{" "}
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  Message us on WhatsApp
+                </a>
+              </p>
+
+              <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-border-subtle pt-5 text-sm font-medium text-text-primary lg:mt-4 lg:pt-3" aria-label="Why patients use Doctiva">
+                <li className="inline-flex items-center gap-2"><BadgeCheck className="h-[18px] w-[18px] text-accent" aria-hidden /> PMDC-verified doctors</li>
+                <li className="inline-flex items-center gap-2"><Video className="h-[18px] w-[18px] text-accent" aria-hidden /> Video visits</li>
+                <li className="inline-flex items-center gap-2"><FileSignature className="h-[18px] w-[18px] text-accent" aria-hidden /> Doctor-signed prescriptions</li>
+              </ul>
               <QuickActions />
-            </div>
-            <div className="home-reveal home-delay-2 relative mx-auto w-full max-w-[560px]">
-              <Image
-                src="/images/stock/hero-consult.webp"
-                alt="A clinician on a laptop video call with someone who is at home, in a bright room."
-                width={1800}
-                height={1350}
-                priority
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift"
-              />
             </div>
           </div>
         </section>
 
-        <section id="how-it-works" aria-labelledby="hiw-title" className="scroll-mt-24 border-y border-border-subtle bg-bg-surface px-5 py-20 sm:py-28">
+        <DiscoverDoctors />
+
+        <section id="how-it-works" aria-labelledby="hiw-title" className="scroll-mt-24 border-y border-border-subtle bg-bg-surface px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
           <div className="mx-auto max-w-6xl">
             <Eyebrow>How it works</Eyebrow>
-            <h2 id="hiw-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">Three steps. A real doctor at the end.</h2>
-            <p className="mt-4 max-w-xl text-text-secondary">AI only helps organise what you wrote. The doctor makes every medical decision.</p>
-            <ol className="mt-12 grid gap-6 lg:grid-cols-3">
+            <h2 id="hiw-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">See a doctor in three simple steps</h2>
+            <p className="mt-4 max-w-xl text-text-secondary">AI only helps organise what you write. Your doctor makes every medical decision.</p>
+            <ol className="mt-12 grid gap-6 lg:gap-8 lg:grid-cols-3">
               {STEPS.map((step, i) => (
                 <li key={step.title} className="home-card overflow-hidden rounded-3xl border border-border bg-bg-base shadow-card">
                   <Image src={step.src} alt={step.alt} width={step.width} height={step.height} sizes="(min-width: 1024px) 30vw, 100vw" loading="eager" className="aspect-[3/2] w-full object-cover" />
-                  <div className="p-6">
+                  <div className="p-6 sm:p-7">
                     <p className="text-xs font-semibold text-accent">Step {i + 1}</p>
                     <h3 className="font-display mt-1 text-xl font-bold">{step.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-text-secondary">{step.body}</p>
@@ -185,21 +215,21 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="care" aria-labelledby="care-title" className="scroll-mt-24 px-5 py-20 sm:py-28">
+        <section id="care" aria-labelledby="care-title" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
           <div className="mx-auto max-w-6xl">
             <div className="grid items-end gap-8 lg:grid-cols-[1fr_1fr]">
               <div>
-                <Eyebrow>What we can help with</Eyebrow>
-                <h2 id="care-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">The kinds of visit people book</h2>
-                <p className="mt-4 max-w-xl text-text-secondary">Tell us the problem and we suggest a specialty. You still choose the doctor. This is not a diagnosis.</p>
+                <Eyebrow>Conditions we help with</Eyebrow>
+                <h2 id="care-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Care for everyday health concerns</h2>
+                <p className="mt-4 max-w-xl text-text-secondary">Describe the problem and we suggest a specialty. You choose the doctor. This is not a diagnosis.</p>
               </div>
               <div className="overflow-hidden rounded-3xl border border-border shadow-card">
                 <Image src="/images/stock/family-care.webp" alt="An older woman and her adult daughter smiling together outdoors." width={1800} height={1200} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" className="aspect-[16/9] w-full object-cover" />
               </div>
             </div>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {CARE.map(({ icon: Icon, title, body }) => (
-                <li key={title} className="home-card rounded-2xl border border-border bg-bg-surface p-5 shadow-card">
+                <li key={title} className="home-card rounded-2xl border border-border bg-bg-surface p-6 shadow-card">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent"><Icon className="h-5 w-5" aria-hidden /></span>
                   <h3 className="font-display mt-4 text-lg font-semibold">{title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">{body}</p>
@@ -213,14 +243,14 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="what-you-get" aria-labelledby="get-title" className="scroll-mt-24 bg-bg-surface px-5 py-20 sm:py-28">
+        <section id="what-you-get" aria-labelledby="get-title" className="scroll-mt-24 bg-bg-surface px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="overflow-hidden rounded-3xl border border-border shadow-card">
               <Image src="/images/stock/stethoscope.webp" alt="Close-up of a stethoscope on teal medical scrubs." width={1400} height={1000} sizes="(min-width: 1024px) 36vw, 100vw" loading="eager" className="aspect-[4/3] w-full object-cover" />
             </div>
             <div>
-              <Eyebrow>What you get</Eyebrow>
-              <h2 id="get-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">A visit you can take with you</h2>
+              <Eyebrow>What is included</Eyebrow>
+              <h2 id="get-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">What you receive after your visit</h2>
               <ul className="mt-8 space-y-5">
                 {OUTCOMES.map(({ icon: Icon, title, body }) => (
                   <li key={title} className="flex gap-4">
@@ -236,20 +266,20 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="trust" aria-labelledby="trust-title" className="scroll-mt-24 px-5 py-20 sm:py-28">
+        <section id="trust" aria-labelledby="trust-title" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
           <div className="mx-auto max-w-6xl">
-            <Eyebrow>Why you can trust it</Eyebrow>
-            <h2 id="trust-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">Clear about who the doctors are</h2>
-            <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            <Eyebrow>Trust and safety</Eyebrow>
+            <h2 id="trust-title" className="font-display mt-3 max-w-2xl text-3xl font-bold sm:text-5xl">Verified doctors, clear safety guidance</h2>
+            <ul className="mt-12 grid gap-5 md:grid-cols-3">
               <li className="home-card rounded-3xl border border-border bg-bg-surface p-6 shadow-card">
                 <BadgeCheck className="h-6 w-6 text-accent" aria-hidden />
-                <h3 className="font-display mt-4 text-xl font-bold">Checked before they consult</h3>
+                <h3 className="font-display mt-4 text-xl font-bold">Registration checked before going live</h3>
                 <p className="mt-2 text-sm leading-relaxed text-text-secondary">We check each doctor&apos;s registration before their profile goes live. Your visits and prescriptions stay in your account.</p>
               </li>
               <li className="home-card rounded-3xl border border-border bg-bg-surface p-6 shadow-card">
                 <Lock className="h-6 w-6 text-accent" aria-hidden />
-                <h3 className="font-display mt-4 text-xl font-bold">A UK company</h3>
-                <p className="mt-2 text-sm leading-relaxed text-text-secondary">Ostrix is based in the United Kingdom. Your visits and prescriptions stay in your account.</p>
+                <h3 className="font-display mt-4 text-xl font-bold">Support when you need it</h3>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">Email or call if you have a question about a visit or your account.</p>
                 <CompanyInfo className="mt-4" />
               </li>
               <li className="home-card rounded-3xl border border-border bg-warm-soft p-6">
@@ -261,11 +291,11 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="for-doctors" aria-labelledby="for-doctors-title" className="scroll-mt-24 px-5 pb-20 sm:pb-28">
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-3xl bg-accent p-8 text-accent-fg shadow-lift sm:p-14 lg:grid-cols-[1.3fr_0.7fr]">
+        <section id="for-doctors" aria-labelledby="for-doctors-title" className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-28 lg:pb-32">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-3xl bg-accent p-8 text-accent-fg shadow-lift sm:p-14 lg:p-16 lg:grid-cols-[1.3fr_0.7fr]">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-80">For doctors</p>
-              <h2 id="for-doctors-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">See patients by video, on the hours you set</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-95">For doctors</p>
+              <h2 id="for-doctors-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Join Doctiva and see patients by video, on your own schedule</h2>
               <ul className="mt-6 space-y-3 text-[15px] leading-relaxed opacity-90">
                 {[
                   "Register with your medical registration. We verify it before you go live.",
@@ -280,21 +310,21 @@ export default function Landing() {
               <Link href="/doctor/register" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-bg-surface px-7 text-[15px] font-semibold text-text-primary shadow-card transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bg-surface">
                 Register as a doctor <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-              <Link href="/doctor/dashboard" className="text-sm underline-offset-4 opacity-80 hover:underline">Already registered? Doctor dashboard</Link>
+              <Link href="/doctor/dashboard" className="text-sm underline-offset-4 opacity-95 hover:underline">Already registered? Doctor dashboard</Link>
             </div>
           </div>
         </section>
 
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 border-t border-border-subtle bg-bg-surface px-5 py-20 sm:py-28">
+        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 border-t border-border-subtle bg-bg-surface px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.7fr_1.3fr]">
             <div>
               <Eyebrow>FAQ</Eyebrow>
-              <h2 id="faq-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Questions, before you book</h2>
-              <p className="mt-4 text-text-secondary">Written for patients wherever they are.</p>
+              <h2 id="faq-title" className="font-display mt-3 text-3xl font-bold sm:text-5xl">Frequently asked questions</h2>
+              <p className="mt-4 text-text-secondary">Answers about visits, payment, prescriptions and safety.</p>
             </div>
-            <div className="space-y-3 md:pr-36">
+            <div className="space-y-4 md:pr-36">
               {FAQS.map(({ q, a }) => (
-                <details key={q} className="group rounded-2xl border border-border bg-bg-base p-5 open:border-accent/40 open:bg-accent-soft/40">
+                <details key={q} className="group rounded-2xl border border-border bg-bg-base p-5 sm:p-6 open:border-accent/40 open:bg-accent-soft/40">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden">
                     {q}
                     <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-bg-surface text-lg leading-none text-accent shadow-card transition-transform group-open:rotate-45">+</span>
@@ -306,12 +336,12 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="px-5 py-20">
+        <section className="px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
           <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-accent px-6 py-16 text-center text-accent-fg shadow-lift sm:py-20">
             <div aria-hidden className="bg-grid absolute inset-0 opacity-20" />
             <div className="relative">
-              <h2 className="font-display text-3xl font-bold sm:text-5xl">Ready to talk to a doctor?</h2>
-              <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed opacity-90">Start with your symptoms. It does not book a visit until you choose a doctor, and the symptom check is free.</p>
+              <h2 className="font-display text-3xl font-bold sm:text-5xl">Ready to see a doctor?</h2>
+              <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed opacity-90">Start with your symptoms. Nothing is booked until you choose a doctor, and the symptom check is free.</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link href="/triage" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-bg-surface px-7 text-[15px] font-semibold text-text-primary shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bg-surface">
                   Start with symptoms <ArrowRight className="h-4 w-4" aria-hidden />
@@ -325,30 +355,7 @@ export default function Landing() {
         </section>
       </main>
 
-      <footer className="border-t border-border-subtle bg-bg-surface px-5 py-12">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <OstrixLogo size="sm" withWordmark />
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-text-muted">Online doctor visits, from home. {EMERGENCY_NOTICE}</p>
-            <CompanyInfo className="mt-4 max-w-sm" />
-          </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-2.5 text-sm text-text-secondary sm:grid-cols-3">
-            <Link href="/triage" className="hover:text-accent">Check symptoms</Link>
-            <Link href="/doctors" className="hover:text-accent">Browse doctors</Link>
-            <Link href="/studio" className="hover:text-accent">Book a doctor</Link>
-            <Link href="/my-care" className="hover:text-accent">My care</Link>
-            <Link href="/login" className="hover:text-accent">Sign in</Link>
-            <Link href="/doctor/register" className="hover:text-accent">For doctors</Link>
-            <Link href="/about" className="hover:text-accent">About Ostrix</Link>
-            <a href="#faq" className="hover:text-accent">FAQ</a>
-            <Link href="/privacy" className="hover:text-accent">Privacy</Link>
-            <Link href="/terms" className="hover:text-accent">Terms</Link>
-            <Link href="/refund" className="hover:text-accent">Refunds</Link>
-          </nav>
-        </div>
-        <p className="mx-auto mt-10 max-w-6xl border-t border-border-subtle pt-6 text-xs text-text-muted">Photos are illustrative and do not show Ostrix doctors or patients.</p>
-        <p className="mx-auto mt-2 max-w-6xl text-xs text-text-muted">© {new Date().getFullYear()} {BRAND.name}. United Kingdom.</p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

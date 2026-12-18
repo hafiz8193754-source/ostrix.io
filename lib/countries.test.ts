@@ -68,41 +68,24 @@ describe("country-specific phone and license", () => {
     expect(cnicError("Kenya", "")).toBeNull();
   });
 
-  it("accepts a non-Pakistani registration that would have failed the old PMDC and phone rules", () => {
+  it("accepts a short doctor registration and rejects a payout account that is too short", () => {
     const parsed = doctorRegisterSchema.safeParse({
-      full_name: "Amelia Khan",
-      cnic: "",
-      email: "amelia@example.com",
-      phone: "07123456789",
-      whatsapp: "",
-      country: "UK",
-      pmdc_number: "GMC7654321",
-      pmdc_registration_type: "full",
-      pmdc_expiry_date: "2030-01-01",
-      specialization: "general_physician",
-      sub_specialization: "",
+      pmdc_number: "12345-P",
       qualifications: "MBBS",
-      year_of_graduation: 2012,
-      experience_years: 8,
-      languages: ["English"],
-      clinic_name: "High Street Clinic",
-      clinic_address: "1 High Street",
-      city: "London",
-      accepts_online: true,
-      accepts_walk_in: false,
-      consultation_fee_pkr: 0,
-      max_daily_appointments: 10,
-      bio: "",
-      pmdc_certificate_url: "docs/license.pdf",
-      degree_certificate_url: "docs/degree.pdf",
-      cnic_front_url: "",
-      profile_photo_url: "",
-      schedule: [{ day_of_week: 1, start_time: "09:00", end_time: "17:00", consultation_type: "online", slot_duration_minutes: 20 }],
-      declaration_pmdc_valid: true,
-      declaration_ai_responsibility: true,
-      declaration_terms: true,
+      specialization: "general_physician",
+      account_holder_name: "Amelia Khan",
+      bank_name: "Example Bank",
+      account_number: "GB29 NWBK 6016 1331 9268 19",
     });
     expect(parsed.success).toBe(true);
-    if (parsed.success) expect(parsed.data.country).toBe("UK");
+    if (parsed.success) expect(parsed.data.account_number).toBe("GB29NWBK60161331926819");
+    expect(doctorRegisterSchema.safeParse({
+      pmdc_number: "12345-P",
+      qualifications: "MBBS",
+      specialization: "general_physician",
+      account_holder_name: "Amelia Khan",
+      bank_name: "Example Bank",
+      account_number: "12",
+    }).success).toBe(false);
   });
 });

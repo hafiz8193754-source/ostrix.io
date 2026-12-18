@@ -31,7 +31,7 @@ export function ApiKeysSection({ profile, onSave }: ApiKeysSectionProps) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-xs text-text-muted">
-        Saved to your account, masked here. Ostrix's agents currently run on the platform's own keys — per-user keys aren't wired
+        Saved to your account, masked here. Doctiva's agents currently run on the platform's own keys — per-user keys aren't wired
         into any agent call yet, so adding one here doesn't change billing or usage today.
       </p>
       {PROVIDERS.map((p) => (
@@ -55,7 +55,7 @@ export function ApiKeysSection({ profile, onSave }: ApiKeysSectionProps) {
                 {visible[p.key] ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               </button>
             </div>
-            <button onClick={() => save(p.key)} className="h-9 shrink-0 rounded-md bg-accent px-3 text-xs font-medium text-accent-fg">
+            <button onClick={() => save(p.key)} className="h-9 shrink-0 rounded-md bg-cta px-3 text-xs font-medium text-cta-fg">
               {saved === p.key ? "Saved" : "Save"}
             </button>
           </div>

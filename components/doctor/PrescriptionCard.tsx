@@ -86,7 +86,7 @@ export function PrescriptionCard({ prescription, doctor, patient, accessToken, p
           {doctor.clinic_name && <p className="text-xs text-neutral-500 sm:text-sm">{doctor.clinic_name}{doctor.city ? `, ${doctor.city}` : ""}</p>}
         </div>
         <div className="shrink-0 text-right">
-          <p className="text-sm font-extrabold tracking-[0.2em] text-teal-700">OSTRIX</p>
+          <p className="text-sm font-extrabold tracking-[0.2em] text-teal-700">DOCTIVA</p>
           <p className="mt-1 text-xs text-neutral-600">{dateText}</p>
           {(prescription.version ?? 1) > 1 && <p className="text-[11px] text-neutral-500">Version {prescription.version}</p>}
         </div>
@@ -160,7 +160,7 @@ export function PrescriptionCard({ prescription, doctor, patient, accessToken, p
 
       <div className="flex flex-wrap gap-2 print:hidden">
         {printable ? (
-          <button onClick={() => window.print()} className="flex items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-xs font-medium text-accent-fg">
+          <button onClick={() => window.print()} className="flex items-center gap-1.5 rounded-lg bg-cta px-3 py-2 text-xs font-medium text-cta-fg">
             <Printer className="h-3.5 w-3.5" /> Print / Save as PDF
           </button>
         ) : (

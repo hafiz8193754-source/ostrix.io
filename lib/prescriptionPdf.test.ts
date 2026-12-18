@@ -40,7 +40,7 @@ describe("prescription PDF (clean clinic layout)", () => {
     for (const s of ["Dr. Test", "Reg. No.", "Pat", "Dyspepsia", "Omeprazole 20 mg", "Avoid oily food", "2 weeks", "Digitally signed", "ABCDE-12345"]) expect(t).toContain(s);
   });
 
-  it("has no disclaimers, AI notes, 1122/ER block or raw hashes", async () => {
+  it("has no disclaimers, AI notes, old emergency-number block or raw hashes", async () => {
     const t = await pdfText();
     for (const bad of [/disclaimer/i, /AI assistance|AI-assisted|AI Ref/i, /1122/, /Go to ER/i, /vomiting blood/, /hash/i, /abcdef0123/, /deadbeef/, /pmdc\.org\.pk/i]) expect(t).not.toMatch(bad);
   });

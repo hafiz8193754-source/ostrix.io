@@ -3,6 +3,7 @@ import { requireVerifiedDoctor } from "@/lib/doctorGuard";
 import { prescriptionDraftSchema } from "@/lib/schemas";
 import { getConsultation, getPatientById, savePrescriptionDraft, logClinicalAudit } from "@/lib/clinical";
 import { generatePrescriptionDraft } from "@/lib/clinicalAI";
+import { formatIntakeForAI, getIntake, intakeAllergies, intakeMedicines } from "@/lib/intake";
 
 export const maxDuration = 300;
 
@@ -23,14 +24,18 @@ export async function POST(request: Request) {
   const patient = await getPatientById(guard.db, consultation.patient_id);
   if (!patient) return NextResponse.json({ error: "Could not load consultation details." }, { status: 500 });
 
+  // The patient's intake form (if filled) goes in alongside the visit notes.
+  const intake = await getIntake(guard.db, consultation.appointment_id);
+
   try {
     const draft = await generatePrescriptionDraft({
+      intakeSummary: intake ? formatIntakeForAI(intake) : null,
       visitSummary: consultation.ai_visit_summary,
       doctorNotes: consultation.doctor_notes,
-      knownAllergies: patient.known_allergies,
-      currentMedications: patient.current_medications,
-      patientAge: patient.age,
-      patientGender: patient.gender,
+      knownAllergies: Array.from(new Set([...(patient.known_allergies || []), ...intakeAllergies(intake)])),
+      currentMedications: Array.from(new Set([...(patient.current_medications || []), ...intakeMedicines(intake)])),
+      patientAge: intake?.age ?? patient.age,
+      patientGender: intake?.gender ?? patient.gender,
     });
 
     const prescription = await savePrescriptionDraft(guard.db, 

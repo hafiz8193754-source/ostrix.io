@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { hasServiceRoleKey, requireServiceClient } from "@/lib/serverAuth";
+import { siteUrl } from "@/lib/site";
 import { twilioClient } from "@/lib/twilio";
 import { normalizePhone, pkNowParts, toMinutes } from "@/lib/slots";
 
@@ -14,10 +15,10 @@ export type ReminderKind = "booked" | "confirmed" | "one_hour";
 export type ReminderChannel = "sms" | "whatsapp";
 
 // Approved-template body. Variables: 1 headline, 2 doctor, 3 date and time, 4 next step.
-export const REMINDER_TEMPLATE = "Ostrix: {{1}} with {{2}} on {{3}} (PKT). {{4}}";
+export const REMINDER_TEMPLATE = "Doctiva: {{1}} with {{2}} on {{3}} (PKT). {{4}}";
 
 function appUrl(): string {
-  return (process.env.NEXT_PUBLIC_APP_URL || "https://ostrix-io.vercel.app").replace(/\/$/, "");
+  return siteUrl();
 }
 
 function doctorTitle(name: string): string {
@@ -32,7 +33,7 @@ export function reminderVariables(kind: ReminderKind, a: ReminderFacts): Record<
   const care = `${appUrl()}/my-care`;
   let headline = "Your visit is booked";
   let next = `Details: ${care}`;
-  if (kind === "booked" && a.fee > 0 && !a.paid) next = `Pay PKR ${a.fee} by bank transfer in My care to confirm: ${care}`;
+  if (kind === "booked" && a.fee > 0 && !a.paid) next = `Pay PKR ${a.fee} by Easypaisa, JazzCash, or bank transfer in My care to confirm: ${care}`;
   if (kind === "confirmed") headline = "Your visit is confirmed";
   if (kind === "one_hour") {
     headline = "Your visit starts in about 1 hour";

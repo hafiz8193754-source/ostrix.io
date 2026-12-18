@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getUserFromRequest } from "@/lib/serverAuth";
-import { getPrescription, getDoctorById, getPatientById, logClinicalAudit } from "@/lib/clinical";
+import { getPrescription, getDoctorById, getPatientById, logClinicalAudit, downloadSignaturePng } from "@/lib/clinical";
 import { buildPrescriptionPdf } from "@/lib/prescriptionPdf";
 
 export const maxDuration = 30;
@@ -30,7 +30,8 @@ export async function GET(request: Request) {
   if (user.id !== doctor.user_id && user.id !== patient.user_id)
     return NextResponse.json({ error: "You don't have access to this prescription." }, { status: 403 });
 
-  const pdfBytes = await buildPrescriptionPdf(prescription, doctor, patient);
+  const signaturePng = await downloadSignaturePng(db, prescription.signature_path);
+  const pdfBytes = await buildPrescriptionPdf(prescription, doctor, patient, signaturePng);
   await logClinicalAudit(db, null, prescription.id, "patient", "prescription_pdf_downloaded", {});
 
   return new NextResponse(Buffer.from(pdfBytes), {

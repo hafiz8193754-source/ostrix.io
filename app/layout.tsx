@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 import localFont from "next/font/local";
@@ -8,6 +8,9 @@ import { BRAND } from "@/lib/brand";
 import { organizationJsonLd } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
+import { InstallPrompt } from "@/components/pwa/InstallPrompt";
+import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
+import { INSTALL_MODE_SCRIPT } from "@/lib/installStore";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 // Self-hosted Latin subsets so production builds do not download Google Fonts.
@@ -32,7 +35,15 @@ const mono = localFont({
 
 const DESCRIPTION = "See a doctor online, from home. Describe your symptoms, book a video visit, and receive a prescription your doctor signs.";
 
+export const viewport: Viewport = {
+  themeColor: "#2563EB",
+};
+
 export const metadata: Metadata = {
+  applicationName: BRAND.name,
+  appleWebApp: { capable: true, title: BRAND.name, statusBarStyle: "default" },
+  formatDetection: { telephone: false },
+  other: { "mobile-web-app-capable": "yes" },
   metadataBase: new URL(siteUrl()),
   title: {
     default: `${BRAND.name} — ${BRAND.tagline}`,
@@ -78,15 +89,18 @@ const WHATSAPP_SCRIPT = `(function(){try{
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" data-palette="clean" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: WHATSAPP_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_MODE_SCRIPT }} />
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }} />
         <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
         <WhatsAppButton />
+        <InstallPrompt />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

@@ -2,6 +2,9 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import QRCode from "qrcode";
 import type { Doctor, Patient, Prescription } from "@/types";
 
+import { BRAND } from "@/lib/brand";
+import { siteUrl } from "@/lib/site";
+
 const PAGE_WIDTH = 595; // A4 in points
 const PAGE_HEIGHT = 842;
 const MARGIN = 50;
@@ -11,8 +14,7 @@ const MARGIN = 50;
 // (app/api/doctor/prescription/review/route.ts) — extracted so there's a
 // single source of truth for what a signed prescription PDF looks like.
 export function verifyUrl(code: string): string {
-  const base = (process.env.NEXT_PUBLIC_APP_URL || "https://ostrix-io.vercel.app").replace(/\/$/, "");
-  return `${base}/verify/${code}`;
+  return `${siteUrl()}/verify/${code}`;
 }
 
 export function formatVerifyCode(c: string): string {
@@ -21,7 +23,7 @@ export function formatVerifyCode(c: string): string {
 
 const withDr = (n: string) => (/^dr\.?\s/i.test(n.trim()) ? n.trim() : `Dr. ${n.trim()}`);
 
-export async function buildPrescriptionPdf(prescription: Prescription, doctor: Doctor, patient: Patient): Promise<Uint8Array> {
+export async function buildPrescriptionPdf(prescription: Prescription, doctor: Doctor, patient: Patient, signaturePng?: Uint8Array | null): Promise<Uint8Array> {
   if (!prescription.final_prescription) throw new Error("Prescription has not been approved yet.");
   const rx = prescription.final_prescription;
 
@@ -73,7 +75,7 @@ export async function buildPrescriptionPdf(prescription: Prescription, doctor: D
   // Header
   let y = PAGE_HEIGHT - MARGIN;
   text(name, MARGIN, y - 4, 18, bold);
-  textRight("OSTRIX", y - 4, 11, bold, brand);
+  textRight(BRAND.name.toUpperCase(), y - 4, 11, bold, brand);
   y -= 22;
   text([specialty, doctor.qualifications].filter(Boolean).join("  |  "), MARGIN, y, 9.5, font, muted);
   textRight(date, y, 9.5, font, muted);
@@ -154,6 +156,18 @@ export async function buildPrescriptionPdf(prescription: Prescription, doctor: D
   const baseY = MARGIN + 10;
   const sigX = right - 190;
   page.drawLine({ start: { x: sigX, y: baseY + 52 }, end: { x: right, y: baseY + 52 }, thickness: 0.75, color: muted });
+  if (signaturePng && signaturePng.length > 0) {
+    // The doctor's drawn signature, sitting on the line above their name. Best effort: a bad image never blocks the PDF.
+    try {
+      const img = await doc.embedPng(signaturePng);
+      const maxW = 170;
+      const maxH = 40;
+      const k = Math.min(maxW / img.width, maxH / img.height);
+      page.drawImage(img, { x: sigX, y: baseY + 56, width: img.width * k, height: img.height * k });
+    } catch {
+      /* ignore */
+    }
+  }
   text(name, sigX, baseY + 38, 10, bold);
   text(`${specialty}  |  Reg. ${pmdc}`, sigX, baseY + 25, 8.5, font, muted);
   text(`Digitally signed  ${date}`, sigX, baseY + 12, 8.5, bold, brand);

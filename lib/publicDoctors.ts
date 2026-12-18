@@ -1,5 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { createServiceClient, hasServiceRoleKey } from "@/lib/serverAuth";
+
 import { generateSlots, pkNowParts, type DaySlots } from "@/lib/slots";
 import type { AvailabilityException, DoctorSchedule } from "@/types";
 
@@ -63,13 +65,18 @@ export async function getApprovedDoctor(db: SupabaseClient, id: string): Promise
 }
 
 export async function getDoctorSlots(db: SupabaseClient, doctorId: string, days = 14, now = new Date()): Promise<DaySlots[]> {
+  // Since the launch-security change, anon has no SELECT on doctors, and the public-read policies on
+  // doctor_schedules / doctor_availability_exceptions look doctors up in a subquery, so anon reads fail
+  // with "permission denied" and every doctor showed no slots. Read the schedule server-side with the
+  // service role instead; only slot times leave this function, never private doctor data.
+  const reader = hasServiceRoleKey() ? createServiceClient() : db;
   const { date: today } = pkNowParts(now);
   const end = new Date(`${today}T00:00:00Z`);
   end.setUTCDate(end.getUTCDate() + days);
   const to = end.toISOString().slice(0, 10);
   const [{ data: schedules }, { data: exceptions }, { data: booked }] = await Promise.all([
-    db.from("doctor_schedules").select("day_of_week, start_time, end_time, slot_duration_minutes, is_active").eq("doctor_id", doctorId).eq("is_active", true),
-    db.from("doctor_availability_exceptions").select("exception_date, is_available, start_time, end_time").eq("doctor_id", doctorId).gte("exception_date", today).lte("exception_date", to),
+    reader.from("doctor_schedules").select("day_of_week, start_time, end_time, slot_duration_minutes, is_active").eq("doctor_id", doctorId).eq("is_active", true),
+    reader.from("doctor_availability_exceptions").select("exception_date, is_available, start_time, end_time").eq("doctor_id", doctorId).gte("exception_date", today).lte("exception_date", to),
     db.rpc("doctor_booked_slots", { p_doctor_id: doctorId, p_from: today, p_to: to }),
   ]);
   return generateSlots({

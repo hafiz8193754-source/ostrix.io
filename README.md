@@ -1,4 +1,4 @@
-# Ostrix
+# Doctiva
 
 See a doctor from home. A patient describes symptoms, books a PMDC-verified doctor, joins a call, and downloads a prescription that doctor has signed.
 

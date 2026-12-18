@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 
 import { detectEmergency, CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
+import { EMERGENCY_NOTICE } from "@/lib/emergency";
 import { EmergencyBanner } from "@/components/doctor/EmergencyBanner";
 import { SpecialistCard } from "@/components/doctor/SpecialistCard";
 import { DoctorDirectory } from "@/components/doctor/DoctorDirectory";
@@ -60,7 +61,7 @@ export function DoctorHealthAssistant({ api, accessToken, firstName, sessionId, 
     if (clientCheck.isEmergency) {
       setMatchedKeyword(clientCheck.matchedKeyword);
       setStep("emergency");
-      onResult?.({ role: "agent", text: "Emergency detected. Call the local emergency number where you are — 999 in the UK, 112 in the EU, or 1122 in Pakistan — or go to the nearest emergency department. Do not wait for an online visit." });
+      onResult?.({ role: "agent", text: `Emergency detected. ${EMERGENCY_NOTICE} Do not wait for an online visit.` });
       api("/api/doctor/analyze", { symptoms: text, patientAge, patientAgeMonths }).catch(() => {});
       return;
     }
@@ -71,7 +72,7 @@ export function DoctorHealthAssistant({ api, accessToken, firstName, sessionId, 
       if (result.emergency) {
         setMatchedKeyword(result.matched_keyword ?? null);
         setStep("emergency");
-        onResult?.({ role: "agent", text: "Emergency detected. Call the local emergency number where you are — 999 in the UK, 112 in the EU, or 1122 in Pakistan — or go to the nearest emergency department. Do not wait for an online visit." });
+        onResult?.({ role: "agent", text: `Emergency detected. ${EMERGENCY_NOTICE} Do not wait for an online visit.` });
         return;
       }
       setAnalysis(result);

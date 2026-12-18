@@ -62,7 +62,7 @@ export function AppointmentConfirmation({ appointment, confirmationMessage, doct
           data-testid="pay-bank-transfer"
           className="flex items-center justify-between rounded-xl border border-border bg-bg-surface p-3.5 text-sm hover:border-accent"
         >
-          <span className="text-text-primary">Pay PKR {appointment.fee_pkr.toLocaleString()} by bank transfer</span>
+          <span className="text-text-primary">Pay PKR {appointment.fee_pkr.toLocaleString()} by Easypaisa, JazzCash, or bank transfer</span>
           <span className="text-xs font-medium text-accent">Pay now →</span>
         </a>
       )}
@@ -72,7 +72,7 @@ export function AppointmentConfirmation({ appointment, confirmationMessage, doct
           <button
             onClick={startCall}
             disabled={calling || called}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-xs font-medium text-accent-fg disabled:opacity-60"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-cta px-3 py-2 text-xs font-medium text-cta-fg disabled:opacity-60"
           >
             {calling ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <PhoneCall className="h-3.5 w-3.5" />}
             {called ? "Calling you now…" : calling ? "Starting call…" : "Start Call"}

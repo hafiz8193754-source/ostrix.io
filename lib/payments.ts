@@ -126,8 +126,8 @@ export async function reviewPayment(
         approved ? "payment_approved" : "payment_rejected",
         approved ? "Payment received" : "Payment not verified",
         approved
-          ? `Your bank transfer (ref ${payment.transfer_reference}) is confirmed${appt ? ` for ${appt.appointment_date} at ${String(appt.appointment_time).slice(0, 5)}` : ""}.`
-          : `We couldn't verify your bank transfer (ref ${payment.transfer_reference}).${note ? ` ${note}` : ""} Please check and submit again.`,
+          ? `Your payment (ref ${payment.transfer_reference}) is confirmed${appt ? ` for ${appt.appointment_date} at ${String(appt.appointment_time).slice(0, 5)}` : ""}.`
+          : `We couldn't verify your payment (ref ${payment.transfer_reference}).${note ? ` ${note}` : ""} Please check and submit again.`,
         "/my-care"
       );
     } catch {

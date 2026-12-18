@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FileText, Link2 } from "lucide-react";
 
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 
 function LazyMarkdown({ content }: { content: string }) {
   const [Renderer, setRenderer] = useState<((props: { content: string }) => JSX.Element) | null>(null);
@@ -41,7 +41,7 @@ export function MessageBubble({ role, text, photo, attachments, sourceUrl }: Mes
     >
       {!isUser && (
         <div className="mt-1 shrink-0">
-          <OstrixLogo size="xs" />
+          <Logo size="xs" />
         </div>
       )}
       <div

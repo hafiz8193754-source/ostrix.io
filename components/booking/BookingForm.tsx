@@ -9,6 +9,7 @@ import { SlotPicker } from "@/components/booking/SlotPicker";
 import { formatClinicDateTimeLocal, normalizePhone, type DaySlots } from "@/lib/slots";
 import type { PublicDoctor } from "@/lib/publicDoctors";
 import { doctorName } from "@/lib/doctorDisplay";
+import { IntakeForm } from "@/components/intake/IntakeForm";
 
 const input =
   "h-12 w-full min-w-0 rounded-xl border border-border bg-bg-elevated px-3 text-base text-text-primary placeholder:text-text-muted outline-none focus-visible:border-accent";
@@ -23,7 +24,7 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [done, setDone] = useState<{ message: string; date: string; time: string } | null>(null);
+  const [done, setDone] = useState<{ message: string; date: string; time: string; appointmentId: string | null } | null>(null);
 
   async function submit() {
     setError(null);
@@ -53,7 +54,7 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
         }
         throw new Error(j.error || "Could not book.");
       }
-      setDone({ message: j.confirmation_message, date: slot.date, time: slot.time });
+      setDone({ message: j.confirmation_message, date: slot.date, time: slot.time, appointmentId: j.appointment?.id ?? null });
     } catch (e) {
       setError((e as Error).message);
     }
@@ -62,6 +63,7 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
 
   if (done)
     return (
+      <div className="flex min-w-0 flex-col gap-4">
       <div data-testid="booking-confirmation" className="flex flex-col gap-3 rounded-2xl border border-accent bg-accent-soft p-5">
         <p className="flex items-center gap-2 text-lg font-semibold text-text-primary">
           <CheckCircle2 className="h-6 w-6 text-accent" /> Booking received
@@ -70,9 +72,15 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
         <p className="text-sm text-text-secondary">
           We&apos;ll text you on {normalizePhone(phone)} when it&apos;s confirmed and about 1 hour before your visit.
         </p>
-        <Link href="/my-care" className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-accent px-5 text-base font-semibold text-accent-fg">
+        <Link href="/my-care" className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-cta px-5 text-base font-semibold text-cta-fg">
           Go to My care to pay &amp; join
         </Link>
+      </div>
+      {done.appointmentId && session && (
+        <div className="rounded-2xl border border-border bg-bg-surface p-4">
+          <IntakeForm appointmentId={done.appointmentId} accessToken={session.access_token} initialSymptoms={symptoms.trim() || null} />
+        </div>
+      )}
       </div>
     );
 
@@ -102,7 +110,7 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
           {status === "loading" ? null : !session ? (
             <Link
               href={`/login?next=/doctors/${doctor.id}`}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-accent px-5 text-base font-semibold text-accent-fg"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-cta px-5 text-base font-semibold text-cta-fg"
             >
               Sign in to book
             </Link>
@@ -126,7 +134,7 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
               {slot && (
                 <p className="text-sm text-text-secondary">
                   {doctorName(doctor.full_name)} · {formatClinicDateTimeLocal(slot.date, slot.time)}
-                  {doctor.consultation_fee_pkr > 0 ? ` · PKR ${doctor.consultation_fee_pkr.toLocaleString("en-GB")} by bank transfer` : " · No fee listed"}
+                  {doctor.consultation_fee_pkr > 0 ? ` · PKR ${doctor.consultation_fee_pkr.toLocaleString("en-GB")} by Easypaisa, JazzCash, or bank transfer` : " · No fee listed"}
                 </p>
               )}
               {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
@@ -134,11 +142,11 @@ export function BookingForm({ doctor, initialDays }: { doctor: PublicDoctor; ini
                 type="button"
                 onClick={submit}
                 disabled={submitting}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent px-5 text-base font-semibold text-accent-fg disabled:opacity-60"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-cta px-5 text-base font-semibold text-cta-fg disabled:opacity-60"
               >
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" />} Confirm booking
               </button>
-              <p className="text-xs text-text-muted">The doctor confirms once your bank-transfer payment is approved.</p>
+              <p className="text-xs text-text-muted">The doctor confirms once your Easypaisa, JazzCash, or bank-transfer payment is approved.</p>
             </>
           )}
         </>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUp, Brain, Utensils, Sparkles, Bone, Baby, Flower2, Eye, Smile, HeartPulse, Lock, type LucideIcon } from "lucide-react";
 
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 import { VoiceRecordButton } from "@/components/shared/VoiceRecordButton";
 import { CLINICAL_DISCLAIMER } from "@/lib/clinicalSafety";
 import { cn } from "@/lib/utils";
@@ -61,7 +61,7 @@ function Bubble({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex w-full items-start gap-2.5">
       <div className="flex h-8 w-8 shrink-0 items-center justify-center">
-        <OstrixLogo size="xs" />
+        <Logo size="xs" />
       </div>
       <div
         data-testid="intake-question"
@@ -149,7 +149,7 @@ function Composer({
         aria-label={disabled ? "Send, enter a problem first" : "Send"}
         className={cn(
           "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
-          disabled ? "cursor-not-allowed bg-accent-soft text-accent" : "bg-accent text-white hover:bg-accent-hover"
+          disabled ? "cursor-not-allowed bg-accent-soft text-accent" : "bg-cta text-cta-fg hover:bg-cta-hover"
         )}
       >
         <ArrowUp className="h-5 w-5" aria-hidden />

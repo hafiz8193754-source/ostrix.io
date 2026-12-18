@@ -80,7 +80,7 @@ export async function POST(request: Request) {
     appointment,
     confirmation_message:
       appointment.fee_pkr > 0
-        ? `Booked with ${doctorTitle(doctor.full_name)} on ${date} at ${time}. Please pay the PKR ${appointment.fee_pkr.toLocaleString()} fee by bank transfer from My care — your booking is confirmed once the transfer is verified.`
+        ? `Booked with ${doctorTitle(doctor.full_name)} on ${date} at ${time}. Please pay the PKR ${appointment.fee_pkr.toLocaleString()} fee by Easypaisa, JazzCash, or bank transfer from My care — your booking is confirmed once the payment is verified.`
         : `Booked with ${doctorTitle(doctor.full_name)} on ${date} at ${time}. The clinic will confirm via WhatsApp/phone shortly.`,
   });
 }

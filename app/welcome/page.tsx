@@ -6,7 +6,7 @@ import { HeartPulse, Stethoscope, ArrowRight } from "lucide-react";
 
 import { safeNext } from "@/lib/authRedirect";
 import { useRequireSession } from "@/lib/useAuthSession";
-import { OstrixLogo } from "@/components/brand/OstrixLogo";
+import { Logo } from "@/components/brand/Logo";
 
 type Choice = "patient" | "doctor";
 
@@ -61,9 +61,9 @@ export default function Welcome() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-mesh px-5 py-10">
-      <OstrixLogo size="sm" withWordmark />
+      <Logo size="sm" withWordmark />
       <main className="w-full max-w-xl">
-        <h1 className="text-center font-display text-2xl font-bold text-text-primary">How will you use Ostrix?</h1>
+        <h1 className="text-center font-display text-2xl font-bold text-text-primary">How will you use Doctiva?</h1>
         <p className="mt-2 text-center text-sm text-text-secondary">Pick one to continue. You only need to do this once.</p>
         {!ready ? (
           <p className="mt-8 text-center text-sm text-text-secondary">One moment…</p>

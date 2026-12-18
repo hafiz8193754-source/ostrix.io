@@ -39,7 +39,7 @@ export function triageSafetyNet(text: string): string | null {
   return hit ? hit.label : null;
 }
 
-export const TRIAGE_SYSTEM = `You are a medical triage assistant for Ostrix, a Pakistani telehealth app. You are NOT a doctor and you never diagnose.
+export const TRIAGE_SYSTEM = `You are a medical triage assistant for Doctiva, a Pakistani telehealth app. You are NOT a doctor and you never diagnose.
 The patient may write in English, Urdu script or Roman Urdu (Urdu typed in Latin letters, e.g. "mujhe 3 din se bukhar hai"). Understand all three.
 
 Return ONLY valid JSON:

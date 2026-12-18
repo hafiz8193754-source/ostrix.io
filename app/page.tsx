@@ -111,31 +111,32 @@ export default function Landing() {
       <main id="main">
         <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-bg-base lg:flex lg:min-h-[540px] lg:items-center xl:min-h-[560px]">
           {/* Full-bleed photo on desktop (edge to edge). On mobile it is a full-width band above the text. */}
-          <div className="relative h-[150px] w-full sm:h-[240px] lg:absolute lg:inset-0 lg:h-auto">
+          <div className="relative h-[190px] w-full sm:h-[260px] lg:absolute lg:inset-0 lg:h-auto">
             <Image
               src="/images/stock/hero-online-consultation.webp"
               alt="A patient at home on a sofa during an online video consultation, with a doctor wearing a headset visible on the laptop screen."
               fill
               priority
+              quality={90}
               sizes="100vw"
               className="object-cover object-[62%_40%] lg:object-[50%_50%]"
             />
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 pt-6 sm:px-8 sm:pt-8 lg:px-10 lg:py-12">
-            {/* Desktop: frosted panel sits in the calm gap between the patient and the laptop, so it never covers her face or the doctor on the screen. */}
-            <div className="home-reveal lg:ml-[33%] lg:w-[36%] lg:min-w-[400px] lg:max-w-[520px] lg:rounded-[28px] lg:border lg:border-white/60 lg:bg-white/[0.88] lg:p-8 lg:shadow-[0_30px_70px_-30px_rgba(17,24,39,0.40)] lg:backdrop-blur-xl xl:p-9">
+            {/* Desktop: solid white card sits in the calm gap between the patient and the laptop, so it never covers her face or the doctor on the screen. */}
+            <div className="home-reveal lg:ml-[33%] lg:w-[36%] lg:min-w-[400px] lg:max-w-[520px] lg:rounded-[24px] lg:border lg:border-border lg:bg-bg-base lg:p-6 lg:shadow-[0_20px_50px_-24px_rgba(17,24,39,0.35)] xl:p-7">
               <p className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                 <Video className="h-3.5 w-3.5" aria-hidden /> Online doctor consultations
               </p>
-              <h1 id="hero-title" className="font-display mt-4 text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] text-text-primary sm:text-4xl lg:mt-5 lg:text-[2.2rem] xl:text-[2.4rem]">
+              <h1 id="hero-title" className="font-display mt-4 text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] text-text-primary sm:text-4xl lg:mt-4 lg:text-[2.2rem] xl:text-[2.4rem]">
                 See a doctor online, <span className="text-accent">from home.</span>
               </h1>
-              <p className="mt-4 max-w-lg text-base leading-[1.7] text-text-secondary lg:text-[15px]">
+              <p className="mt-4 max-w-lg text-base leading-[1.7] text-text-secondary lg:mt-3 lg:text-[15px]">
                 Describe your symptoms, book a video visit with a licensed doctor, and receive a prescription your doctor has signed.
               </p>
 
-              <form action="/doctors" method="get" role="search" aria-label="Search for a doctor" className="mt-6 sm:max-w-xl lg:max-w-none">
+              <form action="/doctors" method="get" role="search" aria-label="Search for a doctor" className="mt-6 sm:max-w-xl lg:mt-5 lg:max-w-none">
                 <label htmlFor="hero-search" className="sr-only">Doctor name, specialty or city</label>
                 <div className="flex h-[52px] items-center rounded-full border border-border bg-bg-surface pl-4 pr-1.5 shadow-sm focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/40">
                   <Search className="h-4 w-4 shrink-0 text-text-muted" aria-hidden />
@@ -170,7 +171,7 @@ export default function Landing() {
                 </Link>
               </div>
 
-              <p className="mt-4 text-sm text-text-secondary">
+              <p className="mt-4 text-sm text-text-secondary lg:mt-3">
                 Prefer to chat?{" "}
                 <a
                   href={whatsappLink()}
@@ -182,7 +183,7 @@ export default function Landing() {
                 </a>
               </p>
 
-              <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-border-subtle pt-5 text-sm font-medium text-text-primary lg:mt-5 lg:pt-4" aria-label="Why patients use Doctiva">
+              <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-border-subtle pt-5 text-sm font-medium text-text-primary lg:mt-4 lg:pt-3" aria-label="Why patients use Doctiva">
                 <li className="inline-flex items-center gap-2"><BadgeCheck className="h-[18px] w-[18px] text-accent" aria-hidden /> PMDC-verified doctors</li>
                 <li className="inline-flex items-center gap-2"><Video className="h-[18px] w-[18px] text-accent" aria-hidden /> Video visits</li>
                 <li className="inline-flex items-center gap-2"><FileSignature className="h-[18px] w-[18px] text-accent" aria-hidden /> Doctor-signed prescriptions</li>
